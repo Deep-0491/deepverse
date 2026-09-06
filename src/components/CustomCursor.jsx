@@ -55,7 +55,6 @@ export const CustomCursor = () => {
                     filter: blur(20px);
                     opacity: 0.6;
                     z-index: 9998;
-                    mix-blend-mode: screen;
                 }
                 .nex-pointer {
                     pointer-events: none;

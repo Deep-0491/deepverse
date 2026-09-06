@@ -9,11 +9,6 @@ import { HoverMenu } from './HoverMenu';
 export const HeroSection = () => {
     return (
         <section className="h-screen w-full flex flex-col relative overflow-x-clip px-6 md:px-10 bg-[#0C0C0C]">
-            {/* Navbar */}
-            <FadeIn delay={0} y={-20} className="w-full flex justify-between items-start pt-6 md:pt-8 z-50">
-                <img src="/logo.png" alt="Deepverse Logo" className="h-[40px] sm:h-[50px] md:h-[60px] w-auto object-contain cursor-none transform origin-left hover:scale-105 transition-transform duration-300" />
-                <HoverMenu />
-            </FadeIn>
 
             {/* Hero Heading */}
             <div className="flex-1 flex flex-col justify-center w-full relative z-10">

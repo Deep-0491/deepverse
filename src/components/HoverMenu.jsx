@@ -6,9 +6,8 @@ export const HoverMenu = () => {
 
     const menuItems = [
         { name: "ABOUT ME", link: "about" },
-        { name: "PROJECTS", link: "projects" },
+        { name: "PROJECTS", link: "projects-horizontal-track" },
         { name: "TECH", link: "tech" },
-        { name: "CERTIFICATION", link: "certification" },
         { name: "RESUME", link: "resume" },
         { name: "CONTACT", link: "contact" }
     ];
@@ -19,7 +18,7 @@ export const HoverMenu = () => {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <div className="flex items-center gap-1.5 pb-2">
+            <div className="flex items-center gap-1.5 pb-2 mix-blend-difference pointer-events-auto">
                 <span>MENU</span>
                 <span className="text-xs md:text-sm lg:text-base mt-0.5">❖</span>
             </div>
@@ -39,7 +38,7 @@ export const HoverMenu = () => {
                                 stiffness: 300,
                                 damping: 20
                             }}
-                            className="pointer-events-auto hover:text-[#B600A8] transition-colors duration-200"
+                            className="pointer-events-auto mix-blend-difference hover:mix-blend-normal hover:text-[#B600A8] transition-colors duration-200"
                             style={{ transformOrigin: 'top right', cursor: 'grab' }}
                             onClick={() => {
                                 const section = document.getElementById(item.link);
