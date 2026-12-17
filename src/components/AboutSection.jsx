@@ -121,20 +121,35 @@ export const AboutSection = () => {
                         dragSnapToOrigin={true}
                         dragElastic={0.5}
                         style={{ x: cardX, y: cardY, rotate: cardRotate, marginTop: 120 }}
-                        className="w-[240px] bg-[#E5E5E5] rounded-[2rem] shadow-2xl flex flex-col p-4 relative z-30 cursor-grab active:cursor-grabbing border-4 border-[#B600A8] hover:shadow-[0_0_50px_rgba(182,0,168,0.4)] transition-shadow duration-300"
+                        className="w-[248px] rounded-[2rem] p-[4px] shadow-2xl relative z-30 cursor-grab active:cursor-grabbing overflow-hidden hover:shadow-[0_0_50px_rgba(182,0,168,0.45)] transition-shadow duration-300"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <div className="w-12 h-2.5 bg-[#0C0C0C] rounded-full mx-auto mb-4 shadow-inner"></div>
+                        {/* Animated Black & Pink vertical glimpse border layer */}
+                        <motion.div
+                            aria-hidden="true"
+                            className="absolute inset-0 pointer-events-none"
+                            style={{
+                                background: 'linear-gradient(180deg, #0C0C0C 0%, #1F041B 20%, #B600A8 42%, #FF007F 50%, #B600A8 58%, #1F041B 80%, #0C0C0C 100%)',
+                                backgroundSize: '100% 300%',
+                            }}
+                            animate={{ backgroundPosition: ['0% 0%', '0% 100%', '0% 0%'] }}
+                            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                        />
 
-                        <div className="w-full h-[220px] bg-gradient-to-tr from-[#18011F] to-[#7621B0] rounded-xl overflow-hidden mb-4 relative drop-shadow-md border-2 border-black/10">
-                            <img src={deeepImg} className="w-full h-full object-cover object-center" alt="ID Photo" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
-                        </div>
+                        {/* Inner white ID card surface */}
+                        <div className="w-full bg-[#E5E5E5] rounded-[calc(2rem-4px)] flex flex-col p-4 relative z-10">
+                            <div className="w-12 h-2.5 bg-[#0C0C0C] rounded-full mx-auto mb-4 shadow-inner"></div>
 
-                        <div className="flex flex-col items-center text-center pb-2 text-[#0C0C0C]">
-                            <h3 className="hero-heading font-black text-2xl uppercase">Deep</h3>
-                            <p className="text-xs font-bold text-[#BE4C00] uppercase tracking-wider mt-1">3D Creator / Nex</p>
+                            <div className="w-full h-[220px] bg-gradient-to-tr from-[#18011F] to-[#7621B0] rounded-xl overflow-hidden mb-4 relative drop-shadow-md border-2 border-black/10">
+                                <img src={deeepImg} className="w-full h-full object-cover object-center" alt="ID Photo" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+                            </div>
+
+                            <div className="flex flex-col items-center text-center pb-2 text-[#0C0C0C]">
+                                <h3 className="hero-heading font-black text-[14px] uppercase whitespace-nowrap tracking-tight">Deep Sadanand Varkute</h3>
+                                <p className="text-[11px] font-bold text-[#BE4C00] uppercase tracking-wider mt-1 whitespace-nowrap">Full Stack &amp; AI Developer</p>
+                            </div>
                         </div>
                     </motion.div>
                 </div>
