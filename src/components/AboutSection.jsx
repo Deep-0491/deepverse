@@ -91,7 +91,7 @@ export const AboutSection = () => {
             </motion.div>
 
             {/* Interactive Box */}
-            <div className="w-full max-w-[1200px] min-h-[60vh] flex flex-col md:flex-row relative z-20 mt-4 rounded-[30px] sm:rounded-[50px] border border-white/5 bg-white/5 p-4 sm:p-14 overflow-hidden shadow-2xl backdrop-blur-md">
+            <div className="w-full max-w-[1200px] min-h-[60vh] flex flex-col md:flex-row relative z-20 mt-4 rounded-[30px] sm:rounded-[50px] border border-white/5 bg-white/5 p-5 sm:p-8 lg:p-12 overflow-hidden shadow-2xl backdrop-blur-md">
 
                 {/* LEFT SIDE: Lanyard & Draggable ID */}
                 <div className="w-full md:w-1/2 flex items-start justify-center relative h-full min-h-[450px]">
@@ -155,24 +155,56 @@ export const AboutSection = () => {
                 </div>
 
                 {/* RIGHT SIDE: Info Reveal */}
-                <div className="w-full md:w-1/2 flex flex-col justify-center items-start pt-10 md:pt-0 pl-0 md:pl-10 relative z-0 pointer-events-auto min-h-[400px]">
+                <div className="w-full md:w-1/2 flex flex-col justify-center items-start pt-8 md:pt-0 pl-0 md:pl-8 lg:pl-10 relative z-0 pointer-events-auto min-h-[380px]">
                     <motion.div
                         style={{ opacity: textOpacity, y: textYOffset }}
-                        className="flex flex-col w-full max-h-[480px] overflow-y-auto justify-start pr-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                        className="flex flex-col w-full justify-start"
                     >
-                        <div className="text-white border-l-4 border-[#B600A8] pl-4 sm:pl-5 py-2 space-y-3">
-                            <p className="font-medium text-[13px] sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
-                                I’m a Software Engineer and Product Builder passionate about turning ideas into thoughtful, scalable, and impactful digital products. I combine strong interests in product design, frontend engineering, backend development, DevOps, and AI to work across the complete software development lifecycle.
-                            </p>
-                            <p className="font-medium text-[13px] sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
-                                I enjoy taking a product from concept to execution understanding the problem, shaping the user experience, designing intuitive interfaces, building responsive applications, developing APIs and backend systems, and taking products through testing, deployment, and continuous improvement.
-                            </p>
-                            <p className="font-medium text-[13px] sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
-                                My technical toolkit includes React, Next.js, TypeScript, JavaScript, Node.js, Express.js, Python, FastAPI, PostgreSQL, MongoDB, Firebase, Docker, Git, and GitHub Actions, along with design tools such as Figma. I focus on creating interfaces with strong visual hierarchy and usability while ensuring the underlying systems are clean, maintainable, secure, and scalable.
-                            </p>
-                            <p className="font-medium text-[13px] sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
-                                For me, great software is where design, engineering, and problem-solving come together. I’m constantly learning, experimenting, and building to create products that are not only visually polished, but also technically solid and ready for real-world use.
-                            </p>
+                        <div className="text-white border-l-4 border-[#B600A8] pl-4 sm:pl-5 py-1.5 space-y-3">
+                            <div>
+                                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF007F] bg-[#B600A8]/15 border border-[#B600A8]/40 px-2.5 py-0.5 rounded-full mb-2">
+                                    Available for Freelance &amp; Select Builds
+                                </span>
+                                <h3 className="text-base sm:text-lg lg:text-xl font-black tracking-tight text-white leading-snug">
+                                    I’m Deep Varkute — building products that command attention.
+                                </h3>
+                                <p className="font-medium text-[12.5px] sm:text-[13px] text-white/80 leading-relaxed mt-1.5">
+                                    Full Stack &amp; AI Developer turning raw ideas into high-converting web platforms, interactive 3D experiences, and production AI systems — engineered end-to-end.
+                                </p>
+                            </div>
+
+                            <div className="bg-white/[0.03] border border-white/10 rounded-xl p-2.5 sm:p-3">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-1">
+                                    Personality &amp; Obsession
+                                </p>
+                                <p className="font-medium text-[12px] sm:text-[12.5px] text-white/85 leading-relaxed">
+                                    Half engineer, half visual director. With a cinematography eye and systems mindset, I’m addicted to buttery motion, clean APIs, and obsessing over every pixel until a product feels unforgettable.
+                                </p>
+                            </div>
+
+                            <div>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-1.5">
+                                    What I Deliver for Clients
+                                </p>
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 text-[11.5px] sm:text-[12px]">
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
+                                        <span className="font-bold text-white block">Full-Stack Web &amp; SaaS</span>
+                                        <span className="text-white/65">React, Next.js, Node &amp; FastAPI</span>
+                                    </div>
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
+                                        <span className="font-bold text-white block">3D &amp; Motion-First UI</span>
+                                        <span className="text-white/65">GSAP, Framer Motion &amp; Three.js</span>
+                                    </div>
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
+                                        <span className="font-bold text-white block">AI-Powered Solutions</span>
+                                        <span className="text-white/65">Custom AI workflows &amp; Python APIs</span>
+                                    </div>
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
+                                        <span className="font-bold text-white block">Launch, Cloud &amp; Security</span>
+                                        <span className="text-white/65">Docker, Firebase &amp; CI/CD</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </motion.div>
                 </div>
