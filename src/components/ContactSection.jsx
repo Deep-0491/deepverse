@@ -38,7 +38,11 @@ const ContactSection = () => {
 
         const text = `Hi Deep, my name is ${name}.\n\n${message}`;
         const encodedText = encodeURIComponent(text);
-        window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodedText}`, '_blank');
+        const whatsappUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodedText}`;
+        const openedWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        if (!openedWindow) {
+            window.location.href = whatsappUrl;
+        }
     };
 
     return (
