@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import React, { useRef, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import React, { useRef, useState, useEffect, useMemo } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Text } from "@react-three/drei";
 import {
     BallCollider,
@@ -9,44 +9,93 @@ import {
     CylinderCollider,
 } from "@react-three/rapier";
 
-const techNames = [
-    "React",
-    "Node.js",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "MongoDB",
-    "Tailwind",
-    "GSAP",
-    "Three.js",
-    "Framer",
-    "Python",
-    "Java",
-    "Express"
+const TECH_CATEGORIES = [
+    {
+        id: "languages",
+        label: "Programming Languages",
+        accent: "#FF007F",
+        items: ["Java", "Python", "JavaScript", "TypeScript"],
+    },
+    {
+        id: "frontend",
+        label: "Frontend Development",
+        accent: "#B600A8",
+        items: ["React", "Next.js", "Tailwind", "GSAP", "Three.js", "Framer"],
+    },
+    {
+        id: "backend",
+        label: "Backend Development",
+        accent: "#7621B0",
+        items: ["Node.js", "Express", "FastAPI"],
+    },
+    {
+        id: "design",
+        label: "UI/UX Design",
+        accent: "#BE4C00",
+        items: ["Figma", "UI Systems", "Prototyping"],
+    },
+    {
+        id: "databases",
+        label: "Databases",
+        accent: "#00B894",
+        items: ["MongoDB", "MySQL", "Firebase"],
+    },
+    {
+        id: "tools",
+        label: "Developer Tools",
+        accent: "#0984E3",
+        items: ["Git", "GitHub", "Docker", "VS Code"],
+    },
+    {
+        id: "deployment",
+        label: "Deployment",
+        accent: "#E17055",
+        items: ["Vercel", "Netlify", "Firebase Hosting"],
+    },
 ];
+
+// Build unique, non-repeating sphere list mapped cleanly to each category
+const buildUniqueSpheres = () => {
+    const seen = new Set();
+    const list = [];
+
+    TECH_CATEGORIES.forEach((category) => {
+        category.items.forEach((item) => {
+            if (!seen.has(item)) {
+                seen.add(item);
+                list.push({
+                    scale: 0.8,
+                    text: item,
+                    categoryId: category.id,
+                    accent: category.accent,
+                    color: "#ffffff",
+                });
+            }
+        });
+    });
+
+    return list;
+};
 
 // Optimize geometry: lower polygon count for massive performance boost
 const sphereGeometry = new THREE.SphereGeometry(1, 16, 16);
-
-const generateSpheres = (count = 25) => {
-    return [...Array(count)].map((_, i) => ({
-        scale: 0.8,
-        text: techNames[Math.floor(Math.random() * techNames.length)],
-        color: "#ffffff",
-    }));
-};
-
-const spheres = generateSpheres();
+const spheres = buildUniqueSpheres();
 
 function SphereGeo({
     vec = new THREE.Vector3(),
+    targetPos = new THREE.Vector3(),
+    impulseVec = new THREE.Vector3(),
     scale,
     text,
-    color,
+    categoryId,
+    activeCategory,
+    spawnPos,
+    centerY = -0.8,
     r = THREE.MathUtils.randFloatSpread,
     isActive,
 }) {
     const api = useRef(null);
+    const isHighlighted = activeCategory === "all" || activeCategory === categoryId;
 
     useFrame((_state, delta) => {
         if (!isActive) return;
@@ -54,27 +103,28 @@ function SphereGeo({
             delta = Math.min(0.1, delta);
 
             if (api.current) {
+                targetPos.set(0, centerY, 0);
+                impulseVec.set(
+                    -45 * delta * scale,
+                    -65 * delta * scale,
+                    -45 * delta * scale
+                );
                 const impulse = vec
                     .copy(api.current.translation())
+                    .sub(targetPos)
                     .normalize()
-                    .multiply(
-                        new THREE.Vector3(
-                            -50 * delta * scale,
-                            -150 * delta * scale,
-                            -50 * delta * scale
-                        )
-                    );
+                    .multiply(impulseVec);
                 api.current.applyImpulse(impulse, true);
             }
-        } catch (e) { }
+        } catch (_e) {}
     });
 
     return (
         <RigidBody
-            linearDamping={0.75}
+            linearDamping={0.85}
             angularDamping={0.15}
             friction={0.2}
-            position={[r(20), r(20) - 25, r(20) - 10]}
+            position={spawnPos || [r(10), r(6) - 2, r(6) - 2]}
             ref={api}
             colliders={false}
             enabledRotations={[false, false, false]}
@@ -87,27 +137,29 @@ function SphereGeo({
             />
 
             <mesh
-                scale={scale}
+                scale={isHighlighted ? scale : scale * 0.82}
                 geometry={sphereGeometry}
             >
-                {/* Black matte balloon */}
+                {/* Black matte balloon (mutes subtly when another category is focused) */}
                 <meshPhysicalMaterial
-                    color={"#1A1A1A"}
+                    color={isHighlighted ? "#1A1A1A" : "#D4D4D8"}
                     metalness={0.05}
                     roughness={0.4}
-                    clearcoat={0.3}
+                    clearcoat={isHighlighted ? 0.3 : 0.1}
                     clearcoatRoughness={0.15}
                 />
             </mesh>
 
             <Text
-                position={[0, 0, scale + 0.05]}
-                fontSize={0.22}
-                color="#ffffff"
+                position={[0, 0, (isHighlighted ? scale : scale * 0.82) + 0.05]}
+                fontSize={text.length > 11 ? 0.15 : text.length > 8 ? 0.18 : 0.22}
+                maxWidth={scale * 1.5}
+                textAlign="center"
+                color={isHighlighted ? "#ffffff" : "#52525B"}
                 anchorX="center"
                 anchorY="middle"
                 fontWeight={800}
-                letterSpacing={0.1}
+                letterSpacing={0.08}
             >
                 {text}
             </Text>
@@ -115,22 +167,20 @@ function SphereGeo({
     );
 }
 
-function Pointer({ vec = new THREE.Vector3(), isActive }) {
+function Pointer({ vec = new THREE.Vector3(), targetVec = new THREE.Vector3(), isActive }) {
     const ref = useRef(null);
 
     useFrame(({ pointer, viewport }) => {
         if (!isActive) return;
         try {
-            const targetVec = vec.lerp(
-                new THREE.Vector3(
-                    (pointer.x * viewport.width) / 2,
-                    (pointer.y * viewport.height) / 2,
-                    0
-                ),
-                0.2
+            targetVec.set(
+                (pointer.x * viewport.width) / 2,
+                (pointer.y * viewport.height) / 2,
+                0
             );
-            ref.current?.setNextKinematicTranslation(targetVec);
-        } catch (e) { }
+            vec.lerp(targetVec, 0.2);
+            ref.current?.setNextKinematicTranslation(vec);
+        } catch (_e) {}
     });
 
     return (
@@ -145,9 +195,47 @@ function Pointer({ vec = new THREE.Vector3(), isActive }) {
     );
 }
 
+function ResponsiveSpheres({ activeCategory, isActive }) {
+    const viewport = useThree((state) => state.viewport);
+    const isNarrow = viewport.width < 8;
+    const scaleFactor = isNarrow ? 0.56 : 1;
+    const centerY = isNarrow ? -2.0 : -0.8;
+
+    const spawnPositions = useMemo(
+        () =>
+            spheres.map((_, idx) => {
+                const spreadX = isNarrow ? 3.2 : 10;
+                const spreadY = isNarrow ? 4.5 : 6;
+                const offsetX = ((idx % 5) - 2) * (spreadX / 3);
+                const offsetY = centerY - 1.5 + ((idx % 4) - 1.5) * (spreadY / 3);
+                const offsetZ = ((idx % 3) - 1) * 1.6;
+                return [offsetX, offsetY, offsetZ];
+            }),
+        [isNarrow, centerY]
+    );
+
+    return spheres.map((props, idx) => (
+        <SphereGeo
+            key={props.text}
+            {...props}
+            scale={props.scale * scaleFactor}
+            spawnPos={spawnPositions[idx]}
+            centerY={centerY}
+            activeCategory={activeCategory}
+            isActive={isActive}
+        />
+    ));
+}
+
 const TechStackSection = () => {
     const [isActive, setIsActive] = useState(false);
+    const [activeCategory, setActiveCategory] = useState("all");
     const sectionRef = useRef(null);
+
+    const selectedCategoryObj = useMemo(
+        () => TECH_CATEGORIES.find((cat) => cat.id === activeCategory) || null,
+        [activeCategory]
+    );
 
     // Activates physics only when section is visible
     useEffect(() => {
@@ -166,23 +254,80 @@ const TechStackSection = () => {
     }, []);
 
     return (
-        <div id="tech" ref={sectionRef} className="w-full h-full relative overflow-hidden bg-white">
+        <section id="tech" ref={sectionRef} className="w-full h-screen min-h-[700px] relative overflow-hidden bg-white z-20 border-t border-black/10">
 
             {/* Matched Abstract Ambient Elements - Inverted to Black over White */}
-            <div className="absolute top-[30%] left-[10%] w-[350px] h-[350px] rounded-full mix-blend-multiply opacity-20 blur-[100px] animate-pulse pointer-events-none z-0" style={{ background: 'radial-gradient(circle, #000000 0%, #222222 40%, transparent 70%)' }}></div>
-            <div className="absolute bottom-[20%] right-[5%] w-[450px] h-[450px] rounded-full mix-blend-multiply opacity-10 blur-[120px] pointer-events-none z-0" style={{ background: 'radial-gradient(circle, #000000 0%, #111111 40%, transparent 70%)' }}></div>
+            <div className="absolute top-[30%] left-[10%] w-[350px] h-[350px] rounded-full mix-blend-multiply opacity-20 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #000000 0%, #222222 40%, transparent 70%)' }}></div>
+            <div className="absolute bottom-[20%] right-[5%] w-[450px] h-[450px] rounded-full mix-blend-multiply opacity-10 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #000000 0%, #111111 40%, transparent 70%)' }}></div>
             <div className="absolute top-[15%] right-[20%] w-24 h-48 rounded-full border border-black/10 shadow-[0_0_30px_rgba(0,0,0,0.05)] bg-gradient-to-b from-transparent to-black/5 backdrop-blur-[2px] pointer-events-none opacity-40 z-0"></div>
 
-            <div className="absolute inset-x-0 top-16 z-10 flex flex-col items-center pointer-events-none">
-                <div className="text-[#0C0C0C]/70 uppercase tracking-[0.3em] text-xs font-bold mb-4">
+            {/* Header + Clear 7-Category Bar */}
+            <div className="absolute inset-x-0 top-20 sm:top-24 z-20 flex flex-col items-center px-4 sm:px-8 pointer-events-none">
+                <div className="text-[#0C0C0C]/70 uppercase tracking-[0.3em] text-[10px] sm:text-xs font-bold mb-2">
                     Our Technology
                 </div>
-                <h2 className="text-[#0C0C0C] font-sans font-black tracking-tight text-[clamp(2.5rem,5vw,80px)] text-center leading-none">
+                <h2 className="text-[#0C0C0C] font-sans font-black tracking-tight text-[clamp(2rem,4.5vw,68px)] text-center leading-none max-w-full">
                     Tools that build worlds.
                 </h2>
+
+                {/* Interactive Category Filter Pills */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl pointer-events-auto">
+                    <button
+                        type="button"
+                        onClick={() => setActiveCategory("all")}
+                        className={`px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all ${
+                            activeCategory === "all"
+                                ? "bg-[#0C0C0C] text-white shadow-sm"
+                                : "bg-white/85 backdrop-blur-md text-[#0C0C0C]/70 border border-black/10 hover:border-black/30 hover:text-[#0C0C0C]"
+                        }`}
+                    >
+                        All ({spheres.length})
+                    </button>
+
+                    {TECH_CATEGORIES.map((category) => {
+                        const isSelected = activeCategory === category.id;
+                        return (
+                            <button
+                                key={category.id}
+                                type="button"
+                                onClick={() => setActiveCategory(category.id)}
+                                className={`px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all flex items-center gap-1.5 ${
+                                    isSelected
+                                        ? "bg-[#0C0C0C] text-white shadow-sm"
+                                        : "bg-white/85 backdrop-blur-md text-[#0C0C0C]/75 border border-black/10 hover:border-[#B600A8]/50 hover:text-[#0C0C0C]"
+                                }`}
+                            >
+                                <span
+                                    className="w-2 h-2 rounded-full flex-shrink-0"
+                                    style={{ backgroundColor: category.accent }}
+                                />
+                                <span>{category.label}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* Selected Category Tech Chips */}
+                {selectedCategoryObj && (
+                    <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 max-w-2xl bg-white/90 backdrop-blur-md border border-black/10 rounded-2xl px-4 py-2 shadow-sm pointer-events-auto">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#0C0C0C]/50 mr-1">
+                            {selectedCategoryObj.label}:
+                        </span>
+                        {selectedCategoryObj.items.map((tech) => (
+                            <span
+                                key={tech}
+                                className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0C0C0C] text-white"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
+                )}
             </div>
 
             <Canvas
+                dpr={[1, 1.5]}
+                resize={{ scroll: false, debounce: { scroll: 50, resize: 100 } }}
                 gl={{ powerPreference: "high-performance", antialias: false }}
                 camera={{ position: [0, 0, 20], fov: 35, near: 1, far: 100 }}
                 onCreated={(state) => (state.gl.toneMappingExposure = 1.2)}
@@ -198,19 +343,13 @@ const TechStackSection = () => {
                     />
                     <directionalLight position={[0, 5, -4]} intensity={2.5} />
 
-                    <Physics gravity={[0, 2, 0]}> {/* Slight upward antigravity for balloons */}
+                    <Physics paused={!isActive} gravity={[0, 0.3, 0]}> {/* Paused off-screen to prevent lag */}
                         <Pointer isActive={isActive} />
-                        {spheres.map((props, i) => (
-                            <SphereGeo
-                                key={i}
-                                {...props}
-                                isActive={isActive}
-                            />
-                        ))}
+                        <ResponsiveSpheres activeCategory={activeCategory} isActive={isActive} />
                     </Physics>
                 </React.Suspense>
             </Canvas>
-        </div>
+        </section>
     );
 };
 

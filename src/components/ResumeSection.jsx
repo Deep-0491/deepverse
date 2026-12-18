@@ -42,6 +42,8 @@ const ResumeSection = () => {
                         <img
                             src={DeepResume}
                             alt="Deep Official Resume"
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-auto object-contain hover:scale-[1.02] transition-transform duration-700 ease-out"
                         />
                         <div className="absolute inset-x-0 bottom-0 h-1/6 bg-gradient-to-t from-black/10 to-transparent pointer-events-none"></div>
@@ -60,18 +62,20 @@ const ResumeSection = () => {
                 {/* Right Side: Suit Photo */}
                 <div className="w-full md:w-[50%] flex items-start justify-center relative min-h-[50vh] md:min-h-0 z-10 group mt-10 md:mt-0">
 
-                    {/* SUIT PHOTO - Excatly matching the structural dimensions of the left CV container to ensure 1:1 parity for the user's A4 crop */}
+                    {/* SUIT PHOTO - Exactly matching the structural dimensions of the left CV container to ensure 1:1 parity for the user's A4 crop */}
                     <div className="w-full max-w-[95%] sm:max-w-[85%] md:max-w-[700px] rounded-[1rem] bg-white overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] relative group border border-black/5 z-20">
                         <img
                             src={DeepPhoto}
                             alt="Deep in Suit"
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-auto object-contain origin-bottom filter grayscale hover:grayscale-0 hover:scale-[1.02] transition-all duration-[1s] ease-out"
                         />
                     </div>
 
                     {/* Ambient Background Effects - Retained strictly to Multiply for White */}
-                    <div className="absolute top-[10%] right-[10%] w-64 h-64 bg-[#B600A8] rounded-full mix-blend-multiply filter blur-[100px] opacity-15 z-0 animate-pulse transition-opacity duration-1000 group-hover:opacity-40 pointer-events-none"></div>
-                    <div className="absolute bottom-[20%] left-[5%] w-80 h-80 bg-[#FF007F] rounded-full mix-blend-multiply filter blur-[120px] opacity-10 z-0 transition-opacity duration-1000 group-hover:opacity-20 pointer-events-none"></div>
+                    <div className="absolute top-[10%] right-[10%] w-64 h-64 bg-[#B600A8] rounded-full mix-blend-multiply filter blur-3xl opacity-15 z-0 transform-gpu transition-opacity duration-700 group-hover:opacity-35 pointer-events-none"></div>
+                    <div className="absolute bottom-[20%] left-[5%] w-80 h-80 bg-[#FF007F] rounded-full mix-blend-multiply filter blur-3xl opacity-10 z-0 transform-gpu transition-opacity duration-700 group-hover:opacity-20 pointer-events-none"></div>
 
                     {/* Vertical Side Text */}
                     <div className="absolute top-1/4 right-0 z-20 hidden lg:block select-none pointer-events-none">

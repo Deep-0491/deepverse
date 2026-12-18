@@ -10,9 +10,9 @@ export const Navbar = () => {
     };
 
     return (
-        <header className="fixed top-0 left-0 w-full px-6 py-6 sm:px-10 md:py-8 z-[100] flex justify-between items-center pointer-events-none mix-blend-difference text-white">
+        <>
             <div
-                className="flex items-center gap-2 pointer-events-auto"
+                className="fixed top-6 left-6 sm:left-10 md:top-8 z-[100] flex items-center gap-2 pointer-events-auto mix-blend-difference text-white"
                 onClick={handleLogoClick}
             >
                 <img
@@ -22,9 +22,7 @@ export const Navbar = () => {
                 />
             </div>
 
-            <div className="pointer-events-auto flex items-center gap-4">
-                <HoverMenu />
-            </div>
-        </header>
+            <HoverMenu />
+        </>
     );
 };

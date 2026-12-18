@@ -1,16 +1,23 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { HeroSection } from '../components/HeroSection';
 import { AboutSection } from '../components/AboutSection';
+import ServicesSection from '../components/ServicesSection';
 import { ProjectsSection } from '../components/ProjectsSection';
+import ProcessSection from '../components/ProcessSection';
+import TechStackSection from '../components/TechStackSection';
 import { CustomCursor } from '../components/CustomCursor';
 import { Navbar } from '../components/Navbar';
 import ResumeSection from '../components/ResumeSection';
+import FaqSection from '../components/FaqSection';
 import ContactSection from '../components/ContactSection';
 
 const Home = () => {
     const { scrollY } = useScroll();
     const [vh, setVh] = useState(800);
+    const [selectedService, setSelectedService] = useState('');
+    const location = useLocation();
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -20,6 +27,23 @@ const Home = () => {
             return () => window.removeEventListener('resize', handleResize);
         }
     }, []);
+
+    useEffect(() => {
+        if (location.hash) {
+            const targetId = location.hash.replace('#', '');
+            const scrollToHash = () => {
+                const el = document.getElementById(targetId);
+                if (el) {
+                    const targetEl = el.closest('.pin-spacer') || el;
+                    const top = window.scrollY + targetEl.getBoundingClientRect().top;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            };
+            // Wait until GSAP ScrollTrigger finishes pin-spacer layout refresh
+            const timer = setTimeout(scrollToHash, 550);
+            return () => clearTimeout(timer);
+        }
+    }, [location.hash]);
 
     // 1. HERO PARALLAX (Active from 0 to 100vh scroll)
     const heroY = useTransform(scrollY, [0, vh], [0, vh * 0.4]);
@@ -48,15 +72,28 @@ const Home = () => {
                 <AboutSection />
             </div>
 
+            {/* 3. SERVICES SECTION - What We Do */}
+            <ServicesSection onSelectService={setSelectedService} />
 
-            {/* 3. PROJECTS SECTION - Top Layer (Ends horizontal pin) */}
+            {/* 4. SELECTED WORK - Horizontal Pin Showcase */}
             <div id="project-container" className="relative z-20 w-full min-h-screen bg-[#E5E5E5] shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
                 <ProjectsSection />
             </div>
 
-            {/* 4. POST-HORIZONTAL VERTICAL FLOW */}
+            {/* 5. OUR PROCESS - Alternating Left/Right Workflow */}
+            <ProcessSection />
+
+            {/* 6. TECHNOLOGIES - Interactive 3D Toolkit */}
+            <TechStackSection />
+
+            {/* 7. EXPERIENCE & RESUME */}
             <ResumeSection />
-            <ContactSection />
+
+            {/* 8. FAQ */}
+            <FaqSection />
+
+            {/* 9. CONTACT */}
+            <ContactSection selectedService={selectedService} />
 
         </main>
     );

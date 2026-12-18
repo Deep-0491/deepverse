@@ -1,36 +1,50 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 
-export const Magnet = ({ children, padding = 150, strength = 3, activeTransition = "transform 0.3s ease-out", inactiveTransition = "transform 0.6s ease-in-out", className = "" }) => {
+export const Magnet = ({
+    children,
+    padding = 150,
+    strength = 3,
+    activeTransition = "transform 0.3s ease-out",
+    inactiveTransition = "transform 0.6s ease-in-out",
+    className = ""
+}) => {
     const ref = useRef(null);
-    const [position, setPosition] = useState({ x: 0, y: 0 });
-    const [isActive, setIsActive] = useState(false);
 
-    const handleMouseMove = (e) => {
-        if (!ref.current) return;
-        const { left, top, width, height } = ref.current.getBoundingClientRect();
-        const centerX = left + width / 2;
-        const centerY = top + height / 2;
-        const distanceX = e.clientX - centerX;
-        const distanceY = e.clientY - centerY;
+    useEffect(() => {
+        let rafId = null;
 
-        if (Math.abs(distanceX) < width / 2 + padding && Math.abs(distanceY) < height / 2 + padding) {
-            setIsActive(true);
-            setPosition({ x: distanceX / strength, y: distanceY / strength });
-        } else {
-            setIsActive(false);
-            setPosition({ x: 0, y: 0 });
-        }
-    };
+        const handleMouseMove = (e) => {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+                if (!ref.current) return;
+                const { left, top, width, height } = ref.current.getBoundingClientRect();
+                const centerX = left + width / 2;
+                const centerY = top + height / 2;
+                const distanceX = e.clientX - centerX;
+                const distanceY = e.clientY - centerY;
+
+                if (Math.abs(distanceX) < width / 2 + padding && Math.abs(distanceY) < height / 2 + padding) {
+                    ref.current.style.transition = activeTransition;
+                    ref.current.style.transform = `translate3d(${distanceX / strength}px, ${distanceY / strength}px, 0)`;
+                } else {
+                    ref.current.style.transition = inactiveTransition;
+                    ref.current.style.transform = 'translate3d(0px, 0px, 0)';
+                }
+            });
+        };
+
+        window.addEventListener("mousemove", handleMouseMove, { passive: true });
+        return () => {
+            window.removeEventListener("mousemove", handleMouseMove);
+            if (rafId) cancelAnimationFrame(rafId);
+        };
+    }, [padding, strength, activeTransition, inactiveTransition]);
 
     const handleMouseLeave = () => {
-        setIsActive(false);
-        setPosition({ x: 0, y: 0 });
+        if (!ref.current) return;
+        ref.current.style.transition = inactiveTransition;
+        ref.current.style.transform = 'translate3d(0px, 0px, 0)';
     };
-
-    React.useEffect(() => {
-        window.addEventListener("mousemove", handleMouseMove);
-        return () => window.removeEventListener("mousemove", handleMouseMove);
-    }, []);
 
     return (
         <div
@@ -38,8 +52,8 @@ export const Magnet = ({ children, padding = 150, strength = 3, activeTransition
             onMouseLeave={handleMouseLeave}
             className={className}
             style={{
-                transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-                transition: isActive ? activeTransition : inactiveTransition,
+                transform: 'translate3d(0px, 0px, 0)',
+                transition: inactiveTransition,
                 willChange: 'transform'
             }}
         >

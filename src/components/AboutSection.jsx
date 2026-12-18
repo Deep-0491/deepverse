@@ -80,7 +80,7 @@ export const AboutSection = () => {
 
             {/* 5. Deep Ambient Energy Core */}
             <FadeIn delay={0.6} x={0} y={0} duration={2} className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] pointer-events-none z-0">
-                <div className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full mix-blend-screen opacity-20 blur-[100px] animate-pulse" style={{ background: 'radial-gradient(circle, #B600A8 0%, #FF007F 40%, transparent 70%)' }}></div>
+                <div className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full mix-blend-screen opacity-20 blur-3xl transform-gpu" style={{ background: 'radial-gradient(circle, #B600A8 0%, #FF007F 40%, transparent 70%)' }}></div>
             </FadeIn>
 
             {/* Title */}
@@ -91,7 +91,7 @@ export const AboutSection = () => {
             </motion.div>
 
             {/* Interactive Box */}
-            <div className="w-full max-w-[1200px] min-h-[60vh] flex flex-col md:flex-row relative z-20 mt-4 rounded-[30px] sm:rounded-[50px] border border-white/5 bg-white/5 p-5 sm:p-8 lg:p-12 overflow-hidden shadow-2xl backdrop-blur-md">
+            <div className="w-full max-w-[1200px] min-h-[60vh] flex flex-col md:flex-row relative z-20 mt-4 rounded-[30px] sm:rounded-[50px] border border-white/10 bg-[#151218]/90 p-5 sm:p-8 lg:p-12 overflow-hidden shadow-2xl">
 
                 {/* LEFT SIDE: Lanyard & Draggable ID */}
                 <div className="w-full md:w-1/2 flex items-start justify-center relative h-full min-h-[450px]">
@@ -148,7 +148,7 @@ export const AboutSection = () => {
 
                             <div className="flex flex-col items-center text-center pb-2 text-[#0C0C0C]">
                                 <h3 className="hero-heading font-black text-[14px] uppercase whitespace-nowrap tracking-tight">Deep Sadanand Varkute</h3>
-                                <p className="text-[11px] font-bold text-[#BE4C00] uppercase tracking-wider mt-1 whitespace-nowrap">Full Stack &amp; AI Developer</p>
+                                <p className="text-[11px] font-bold text-[#BE4C00] uppercase tracking-wider mt-1 whitespace-nowrap">Web &amp; Full Stack Developer</p>
                             </div>
                         </div>
                     </motion.div>
@@ -160,48 +160,44 @@ export const AboutSection = () => {
                         style={{ opacity: textOpacity, y: textYOffset }}
                         className="flex flex-col w-full justify-start"
                     >
-                        <div className="text-white border-l-4 border-[#B600A8] pl-4 sm:pl-5 py-1.5 space-y-3">
+                        <div className="text-white border-l-4 border-[#B600A8] pl-4 sm:pl-5 py-1.5 space-y-3.5">
                             <div>
-                                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF007F] bg-[#B600A8]/15 border border-[#B600A8]/40 px-2.5 py-0.5 rounded-full mb-2">
-                                    Available for Freelance &amp; Select Builds
-                                </span>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF007F] mb-1">
+                                    About Deep Varkute
+                                </p>
                                 <h3 className="text-base sm:text-lg lg:text-xl font-black tracking-tight text-white leading-snug">
-                                    I’m Deep Varkute — building products that command attention.
+                                    Web Developer &amp; UI/UX Builder.
                                 </h3>
-                                <p className="font-medium text-[12.5px] sm:text-[13px] text-white/80 leading-relaxed mt-1.5">
-                                    Full Stack &amp; AI Developer turning raw ideas into high-converting web platforms, interactive 3D experiences, and production AI systems — engineered end-to-end.
+                                <p className="font-medium text-[12.5px] sm:text-[13px] text-white/85 leading-relaxed mt-1.5">
+                                    I&apos;m an IT Engineering student and hands-on developer experienced in building responsive web applications with React.js, JavaScript, TypeScript, Tailwind CSS, Node.js, Firebase, and MongoDB. Combining frontend engineering with UI/UX design thinking, my goal is to build digital products that are clean, fast, and easy to use.
                                 </p>
                             </div>
 
                             <div className="bg-white/[0.03] border border-white/10 rounded-xl p-2.5 sm:p-3">
                                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-1">
-                                    Personality &amp; Obsession
+                                    About DeepVerse
                                 </p>
                                 <p className="font-medium text-[12px] sm:text-[12.5px] text-white/85 leading-relaxed">
-                                    Half engineer, half visual director. With a cinematography eye and systems mindset, I’m addicted to buttery motion, clean APIs, and obsessing over every pixel until a product feels unforgettable.
+                                    A digital studio founded by Deep Varkute, focused on creating modern websites and user-friendly digital experiences for startups, creators, and growing businesses.
                                 </p>
                             </div>
 
                             <div>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-1.5">
-                                    What I Deliver for Clients
+                                    My Approach
                                 </p>
-                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 text-[11.5px] sm:text-[12px]">
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
-                                        <span className="font-bold text-white block">Full-Stack Web &amp; SaaS</span>
-                                        <span className="text-white/65">React, Next.js, Node &amp; FastAPI</span>
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 text-[11px] sm:text-[11.5px]">
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-2">
+                                        <span className="font-bold text-white block">Design Clarity</span>
+                                        <span className="text-white/65">Intuitive flows &amp; clean visual hierarchy</span>
                                     </div>
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
-                                        <span className="font-bold text-white block">3D &amp; Motion-First UI</span>
-                                        <span className="text-white/65">GSAP, Framer Motion &amp; Three.js</span>
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-2">
+                                        <span className="font-bold text-white block">Reliable Code</span>
+                                        <span className="text-white/65">Responsive UIs &amp; scalable backends</span>
                                     </div>
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
-                                        <span className="font-bold text-white block">AI-Powered Solutions</span>
-                                        <span className="text-white/65">Custom AI workflows &amp; Python APIs</span>
-                                    </div>
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-1.5">
-                                        <span className="font-bold text-white block">Launch, Cloud &amp; Security</span>
-                                        <span className="text-white/65">Docker, Firebase &amp; CI/CD</span>
+                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-2">
+                                        <span className="font-bold text-white block">Real Impact</span>
+                                        <span className="text-white/65">Fast sites built for user trust</span>
                                     </div>
                                 </div>
                             </div>

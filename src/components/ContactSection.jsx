@@ -1,32 +1,73 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 
 const MailIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect width="20" height="16" x="2" y="4" rx="2"></rect>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
     </svg>
 );
 
 const WhatsAppIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
         <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
     </svg>
 );
 
 const LinkedInIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
         <rect x="2" y="9" width="4" height="12"></rect>
         <circle cx="4" cy="4" r="2"></circle>
     </svg>
 );
 
-const ContactSection = () => {
+const LocationIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+);
+
+const ENQUIRY_TYPES = [
+    'Project',
+    'Job Opportunity',
+    'Collaboration',
+    'Other Enquiry',
+];
+
+const SERVICE_OPTIONS = [
+    'Website Development',
+    'UI/UX Design',
+    'Landing Page Development',
+    'Website Redesign',
+    'Not Applicable / Role Enquiry',
+];
+
+const BUDGET_OPTIONS = [
+    'Not decided yet',
+    'Under ₹15,000',
+    '₹15,000 – ₹35,000',
+    '₹35,000 – ₹75,000',
+    '₹75,000+ / Custom',
+];
+
+const ContactSection = ({ selectedService = '' }) => {
     const [name, setName] = useState('');
-    const [message, setMessage] = useState('');
+    const [email, setEmail] = useState('');
+    const [enquiryType, setEnquiryType] = useState('');
+    const [serviceRequired, setServiceRequired] = useState('');
+    const [budget, setBudget] = useState('');
+    const [description, setDescription] = useState('');
+
+    useEffect(() => {
+        if (selectedService) {
+            setEnquiryType('Project');
+            setServiceRequired(selectedService);
+        }
+    }, [selectedService]);
 
     const PHONE_NUMBER = "919699413814"; // Defaulting to India country code 91
     const EMAIL_ADDRESS = "deepvarkute04@gmail.com";
@@ -34,10 +75,19 @@ const ContactSection = () => {
 
     const handleWhatsAppSubmit = (e) => {
         e.preventDefault();
-        if (!name.trim() || !message.trim()) return;
+        if (!name.trim() || !enquiryType || !serviceRequired || !description.trim()) return;
 
-        const text = `Hi Deep, my name is ${name}.\n\n${message}`;
-        const encodedText = encodeURIComponent(text);
+        const lines = [
+            `Hi Deep, my name is ${name.trim()}.`,
+            email.trim() ? `Email: ${email.trim()}` : null,
+            `Enquiry Type: ${enquiryType}`,
+            `Service Required: ${serviceRequired}`,
+            budget ? `Budget Range: ${budget}` : null,
+            '',
+            description.trim(),
+        ].filter((line) => line !== null);
+
+        const encodedText = encodeURIComponent(lines.join('\n'));
         const whatsappUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodedText}`;
         const openedWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         if (!openedWindow) {
@@ -46,15 +96,15 @@ const ContactSection = () => {
     };
 
     return (
-        <section id="contact" className="w-full min-h-[100vh] bg-[#0C0C0C] text-[#E0E0E0] flex items-center justify-center relative z-50 overflow-hidden py-24 px-6 md:px-12 lg:px-24 border-t border-[rgba(182,0,168,0.2)]">
+        <section id="contact" className="w-full min-h-[100vh] bg-[#0C0C0C] text-[#E0E0E0] flex items-center justify-center relative z-50 overflow-hidden py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.2)]">
 
             {/* Ambient Background Glow Effects */}
-            <div className="absolute top-[20%] left-[10%] w-[400px] h-[400px] rounded-full mix-blend-screen opacity-10 blur-[120px] animate-pulse pointer-events-none z-0" style={{ background: 'radial-gradient(circle, #B600A8 0%, transparent 70%)' }}></div>
-            <div className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full mix-blend-screen opacity-10 blur-[150px] pointer-events-none z-0" style={{ background: 'radial-gradient(circle, #FF007F 0%, transparent 70%)' }}></div>
+            <div className="absolute top-[20%] left-[10%] w-[400px] h-[400px] rounded-full mix-blend-screen opacity-15 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #B600A8 0%, transparent 70%)' }}></div>
+            <div className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full mix-blend-screen opacity-15 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #FF007F 0%, transparent 70%)' }}></div>
 
-            {/* PORTED 3D DECORATIVE ELEMENTS FROM ABOUT SECTION */}
+            {/* PORTED 3D DECORATIVE ELEMENTS */}
             {/* 1. 3D Glass Sphere */}
-            <FadeIn delay={0.2} x={-50} y={50} duration={1} className="absolute top-[8%] left-[2%] md:left-[5%] pointer-events-none opacity-80 z-0 hidden sm:block">
+            <FadeIn delay={0.2} x={-50} y={50} duration={1} className="absolute top-[4%] left-[2%] pointer-events-none opacity-60 z-0 hidden lg:block">
                 <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="w-24 h-24 md:w-32 md:h-32 rounded-full relative overflow-hidden backdrop-blur-xl border border-white/30 shadow-[0_20px_50px_rgba(182,0,168,0.4),inset_0_10px_20px_rgba(255,255,255,0.6),inset_0_-10px_20px_rgba(0,0,0,0.8)] flex items-center justify-center">
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#7621B0]/60 to-[#FF007F]/60 mix-blend-color-burn"></div>
                     <div className="absolute top-2 left-4 w-6 h-3 bg-white/40 rounded-full rotate-[-45deg] blur-[2px]"></div>
@@ -91,100 +141,249 @@ const ContactSection = () => {
             </FadeIn>
             {/* END PORTED UI */}
 
-            <div className="w-full max-w-7xl relative z-10 flex flex-col md:flex-row items-center md:items-start justify-between gap-16 md:gap-10">
+            <div className="w-full max-w-7xl relative z-10 flex flex-col md:flex-row items-center md:items-start justify-between gap-12 md:gap-10">
 
-                {/* Left Side: Text and Direct Links */}
+                {/* Left Side: Heading + Get in Touch Card */}
                 <motion.div
-                    initial={{ opacity: 0, x: -50 }}
+                    initial={{ opacity: 0, x: -40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="w-full md:w-[45%] flex flex-col"
+                    transition={{ duration: 0.7, ease: "easeOut" }}
+                    className="w-full md:w-[46%] flex flex-col justify-between gap-8"
                 >
-                    <h2 className="text-[clamp(2.5rem,5vw,60px)] font-sans font-medium tracking-tight text-white leading-[1.1] mb-8">
-                        Have an idea, project, or collaboration in mind?
-                    </h2>
-                    <p className="text-[#a0a0a0] text-lg font-medium leading-relaxed max-w-md mb-12">
-                        Send me a message and let's create something clean, modern, and impactful together.
-                    </p>
+                    <div>
+                        <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF007F] bg-[#7621B0]/20 border border-[#B600A8]/40 px-3.5 py-1.5 rounded-full mb-5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF007F]" />
+                            Let&apos;s Build Together
+                        </span>
 
-                    <div className="flex items-center gap-4">
-                        <a
-                            href={`mailto:${EMAIL_ADDRESS}`}
-                            className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-110 transition-all duration-300 group"
-                            aria-label="Send Email"
-                        >
-                            <span className="text-white/60 group-hover:text-white transition-colors duration-300">
-                                <MailIcon />
-                            </span>
-                        </a>
-                        <a
-                            href={`https://wa.me/${PHONE_NUMBER}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-110 transition-all duration-300 group"
-                            aria-label="Direct WhatsApp Message"
-                        >
-                            <span className="text-white/60 group-hover:text-[#25D366] transition-colors duration-300">
-                                <WhatsAppIcon />
-                            </span>
-                        </a>
-                        <a
-                            href={LINKEDIN_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-110 transition-all duration-300 group"
-                            aria-label="LinkedIn Profile"
-                        >
-                            <span className="text-white/60 group-hover:text-[#0077b5] transition-colors duration-300">
-                                <LinkedInIcon />
-                            </span>
-                        </a>
+                        <h2 className="text-[clamp(2.4rem,4.6vw,58px)] font-sans font-extrabold tracking-tight text-white leading-[1.08] mb-5">
+                            Let&apos;s Build the{' '}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7621B0] via-[#B600A8] to-[#FF007F]">
+                                Future
+                            </span>{' '}
+                            Together
+                        </h2>
+
+                        <p className="text-[#a0a0a0] text-base sm:text-lg font-medium leading-relaxed max-w-md">
+                            Looking to launch a website, redesign your product, collaborate, or discuss a developer role? Reach out directly.
+                        </p>
+                    </div>
+
+                    {/* Get in touch Info Card */}
+                    <div className="bg-[#121212]/85 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-5">
+                        <h3 className="text-lg font-bold text-white tracking-tight">Get in touch</h3>
+
+                        <div className="space-y-4">
+                            <a
+                                href={`mailto:${EMAIL_ADDRESS}`}
+                                className="flex items-center gap-4 group"
+                            >
+                                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#7621B0] to-[#FF007F] flex items-center justify-center text-white shadow-[0_4px_15px_rgba(182,0,168,0.35)] group-hover:scale-105 transition-transform">
+                                    <MailIcon />
+                                </div>
+                                <div>
+                                    <span className="block text-xs font-bold text-white/50 uppercase tracking-wider">Email me</span>
+                                    <span className="text-sm font-semibold text-white group-hover:text-[#FF007F] transition-colors">
+                                        {EMAIL_ADDRESS}
+                                    </span>
+                                </div>
+                            </a>
+
+                            <a
+                                href={`https://wa.me/${PHONE_NUMBER}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-4 group"
+                            >
+                                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#7621B0] to-[#B600A8] flex items-center justify-center text-white shadow-[0_4px_15px_rgba(118,33,176,0.35)] group-hover:scale-105 transition-transform">
+                                    <WhatsAppIcon />
+                                </div>
+                                <div>
+                                    <span className="block text-xs font-bold text-white/50 uppercase tracking-wider">WhatsApp / Call</span>
+                                    <span className="text-sm font-semibold text-white group-hover:text-[#25D366] transition-colors">
+                                        +91 9699413814
+                                    </span>
+                                </div>
+                            </a>
+
+                            <a
+                                href={LINKEDIN_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-4 group"
+                            >
+                                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#B600A8] to-[#FF007F] flex items-center justify-center text-white shadow-[0_4px_15px_rgba(255,0,127,0.3)] group-hover:scale-105 transition-transform">
+                                    <LinkedInIcon />
+                                </div>
+                                <div>
+                                    <span className="block text-xs font-bold text-white/50 uppercase tracking-wider">LinkedIn</span>
+                                    <span className="text-sm font-semibold text-white group-hover:text-[#FF007F] transition-colors">
+                                        linkedin.com/in/deepvarkute04
+                                    </span>
+                                </div>
+                            </a>
+
+                            <div className="flex items-center gap-4 pt-1 border-t border-white/5">
+                                <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#FF007F]">
+                                    <LocationIcon />
+                                </div>
+                                <div>
+                                    <span className="block text-xs font-bold text-white/50 uppercase tracking-wider">Studio &amp; Location</span>
+                                    <span className="text-sm font-medium text-white/80">
+                                        DeepVerse • Thane, India
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </motion.div>
 
                 {/* Right Side: The Glass Form */}
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.96 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    className="w-full md:w-[50%] lg:w-[45%] bg-[#121212]/80 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 md:p-10 shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
+                    transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
+                    className="w-full md:w-[50%] lg:w-[48%] bg-[#121212]/85 backdrop-blur-xl border border-white/10 rounded-[2rem] p-7 sm:p-9 shadow-[0_30px_60px_rgba(0,0,0,0.5)] flex flex-col justify-center"
                 >
-                    <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-2xl font-bold tracking-tight text-white">Send Message</h3>
-                        <span className="text-[10px] uppercase font-bold tracking-widest bg-white/10 text-white/60 px-2 py-0.5 rounded-sm">Direct</span>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                        <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white whitespace-nowrap">Send a message</h3>
+                        <span className="text-[10px] uppercase font-bold tracking-widest bg-white/10 text-white/70 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+                            WhatsApp Direct
+                        </span>
                     </div>
-                    <p className="text-[#888888] text-sm mb-8 font-medium">
-                        Your message opens directly in WhatsApp — no spam, just real connection.
+                    <p className="text-[#888888] text-xs sm:text-sm mb-6 font-medium">
+                        Fill in your details below — opens directly in WhatsApp on +91 9699413814.
                     </p>
 
-                    <form onSubmit={handleWhatsAppSubmit} className="flex flex-col gap-5">
-                        <div className="relative group">
-                            <input
-                                type="text"
-                                required
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                placeholder="Your Name"
-                                className="w-full bg-[#1A1A1A] border border-white/5 rounded-xl px-5 py-4 text-white placeholder-white/30 outline-none focus:border-white/20 focus:bg-[#222222] transition-all duration-300 font-medium"
-                            />
+                    <form onSubmit={handleWhatsAppSubmit} className="flex flex-col gap-4">
+                        {/* Name & Email */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-semibold text-white/80 mb-1.5">
+                                    Name
+                                </label>
+                                <input
+                                    type="text"
+                                    required
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    placeholder="Your Name"
+                                    className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#B600A8]/70 focus:bg-[#202020] transition-all duration-300 font-medium"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-semibold text-white/80 mb-1.5">
+                                    Email
+                                </label>
+                                <input
+                                    type="email"
+                                    required
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="you@company.com"
+                                    className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#B600A8]/70 focus:bg-[#202020] transition-all duration-300 font-medium"
+                                />
+                            </div>
                         </div>
 
-                        <div className="relative group">
+                        {/* Enquiry Type & Service Required */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-xs font-semibold text-white/80 mb-1.5">
+                                    Enquiry Type
+                                </label>
+                                <select
+                                    required
+                                    value={enquiryType}
+                                    onChange={(e) => setEnquiryType(e.target.value)}
+                                    aria-label="Enquiry Type"
+                                    className={`w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#B600A8]/70 focus:bg-[#202020] transition-all duration-300 font-medium cursor-pointer ${
+                                        enquiryType ? 'text-white' : 'text-white/35'
+                                    }`}
+                                >
+                                    <option value="" disabled className="bg-[#1A1A1A] text-white/40">
+                                        Select type
+                                    </option>
+                                    {ENQUIRY_TYPES.map((option) => (
+                                        <option key={option} value={option} className="bg-[#1A1A1A] text-white">
+                                            {option}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            <div>
+                                <label className="block text-xs font-semibold text-white/80 mb-1.5">
+                                    Service Required
+                                </label>
+                                <select
+                                    required
+                                    value={serviceRequired}
+                                    onChange={(e) => setServiceRequired(e.target.value)}
+                                    aria-label="Service Required"
+                                    className={`w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#B600A8]/70 focus:bg-[#202020] transition-all duration-300 font-medium cursor-pointer ${
+                                        serviceRequired ? 'text-white' : 'text-white/35'
+                                    }`}
+                                >
+                                    <option value="" disabled className="bg-[#1A1A1A] text-white/40">
+                                        Select service
+                                    </option>
+                                    {SERVICE_OPTIONS.map((option) => (
+                                        <option key={option} value={option} className="bg-[#1A1A1A] text-white">
+                                            {option}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                        </div>
+
+                        {/* Budget Range (Optional) */}
+                        <div>
+                            <label className="block text-xs font-semibold text-white/80 mb-1.5">
+                                Budget Range <span className="text-white/35 font-normal">(Optional)</span>
+                            </label>
+                            <select
+                                value={budget}
+                                onChange={(e) => setBudget(e.target.value)}
+                                aria-label="Budget Range"
+                                className={`w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#B600A8]/70 focus:bg-[#202020] transition-all duration-300 font-medium cursor-pointer ${
+                                    budget ? 'text-white' : 'text-white/35'
+                                }`}
+                            >
+                                <option value="" className="bg-[#1A1A1A] text-white/40">
+                                    Select a budget range (optional)
+                                </option>
+                                {BUDGET_OPTIONS.map((option) => (
+                                    <option key={option} value={option} className="bg-[#1A1A1A] text-white">
+                                        {option}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Project Description */}
+                        <div>
+                            <label className="block text-xs font-semibold text-white/80 mb-1.5">
+                                Project Description
+                            </label>
                             <textarea
                                 required
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                placeholder="Write your message..."
-                                rows={5}
-                                className="w-full bg-[#1A1A1A] border border-white/5 rounded-xl px-5 py-4 text-white placeholder-white/30 outline-none focus:border-white/20 focus:bg-[#222222] transition-all duration-300 font-medium resize-none"
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                placeholder="Tell us about your project goals, role, or timeline..."
+                                rows={4}
+                                className="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#B600A8]/70 focus:bg-[#202020] transition-all duration-300 font-medium resize-none"
                             ></textarea>
                         </div>
 
                         <button
                             type="submit"
-                            className="w-full bg-[#E0E0E0] hover:bg-white text-[#0C0C0C] font-black uppercase tracking-widest text-sm py-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] mt-2"
+                            className="w-full text-white font-bold uppercase tracking-widest text-xs sm:text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] shadow-[0_8px_25px_rgba(182,0,168,0.35)] cursor-pointer mt-1"
+                            style={{
+                                background: 'linear-gradient(90deg, #7621B0 0%, #B600A8 50%, #FF007F 100%)',
+                            }}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -194,7 +393,7 @@ const ContactSection = () => {
                         </button>
                     </form>
 
-                    <div className="flex items-center gap-2 mt-6">
+                    <div className="flex items-center gap-2 mt-5">
                         <div className="w-2 h-2 rounded-full bg-[#25D366] shadow-[0_0_10px_#25D366]"></div>
                         <span className="text-white/40 text-xs font-medium tracking-wide">Usually replies within a few hours</span>
                     </div>

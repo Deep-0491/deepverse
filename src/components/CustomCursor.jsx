@@ -1,17 +1,44 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
+const CURSOR_STYLES = `
+@media (min-width: 1024px) {
+    body {
+        cursor: none !important;
+    }
+}
+.wave-trail {
+    pointer-events: none;
+    position: fixed;
+    top: -50px; left: -50px;
+    width: 100px; height: 100px;
+    background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0.6;
+    z-index: 9998;
+    will-change: transform;
+}
+.nex-pointer {
+    pointer-events: none;
+    position: fixed;
+    top: -15px; left: -15px;
+    width: 30px; height: 30px;
+    z-index: 9999;
+    will-change: transform;
+}
+`;
+
 export const CustomCursor = () => {
-    // Smoother spring tracking using Framer Motion's useSpring
+    // Smoother spring tracking using Framer Motion motion-values (zero React re-renders)
     const cursorX = useMotionValue(-100);
     const cursorY = useMotionValue(-100);
+    const angle = useMotionValue(0);
 
     // Spring physics for the trailing fluid wave
     const springConfig = { damping: 25, stiffness: 120, mass: 0.5 };
     const waveX = useSpring(cursorX, springConfig);
     const waveY = useSpring(cursorY, springConfig);
-
-    const [angle, setAngle] = useState(0);
 
     useEffect(() => {
         let lastX = -100;
@@ -24,7 +51,7 @@ export const CustomCursor = () => {
             // If mouse moved enough, rotate the pointer towards movement direction
             if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
                 const newAngle = Math.atan2(dy, dx) * (180 / Math.PI);
-                setAngle(newAngle);
+                angle.set(newAngle);
             }
 
             cursorX.set(e.clientX);
@@ -34,38 +61,13 @@ export const CustomCursor = () => {
             lastY = e.clientY;
         };
 
-        window.addEventListener('mousemove', updateMousePosition);
+        window.addEventListener('mousemove', updateMousePosition, { passive: true });
         return () => window.removeEventListener('mousemove', updateMousePosition);
-    }, [cursorX, cursorY]);
+    }, [cursorX, cursorY, angle]);
 
     return (
         <>
-            <style>
-                {`
-                body {
-                    cursor: none !important;
-                }
-                .wave-trail {
-                    pointer-events: none;
-                    position: fixed;
-                    top: -50px; left: -50px; /* Offset by half width/height */
-                    width: 100px; height: 100px;
-                    background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
-                    border-radius: 50%;
-                    filter: blur(20px);
-                    opacity: 0.6;
-                    z-index: 9998;
-                }
-                .nex-pointer {
-                    pointer-events: none;
-                    position: fixed;
-                    top: -15px; left: -15px; /* Offset by half width/height */
-                    width: 30px; height: 30px;
-                    z-index: 9999;
-                    /* Default rotation if not moving */
-                }
-                `}
-            </style>
+            <style>{CURSOR_STYLES}</style>
 
             {/* The Fluid Mixing Wave Trail */}
             <motion.div
@@ -82,9 +84,8 @@ export const CustomCursor = () => {
                 style={{
                     x: cursorX,
                     y: cursorY,
+                    rotate: angle,
                 }}
-                animate={{ rotate: angle }}
-                transition={{ type: "tween", ease: "linear", duration: 0.1 }}
             >
                 <svg width="30" height="30" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
