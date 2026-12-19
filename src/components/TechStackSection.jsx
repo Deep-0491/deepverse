@@ -12,63 +12,102 @@ import {
 const TECH_CATEGORIES = [
     {
         id: "languages",
-        label: "Programming Languages",
+        label: "Languages",
         accent: "#FF007F",
-        items: ["Java", "Python", "JavaScript", "TypeScript"],
+        items: [
+            { name: "Java", status: "core" },
+            { name: "Python", status: "core" },
+            { name: "JavaScript", status: "core" },
+            { name: "TypeScript", status: "learning" },
+        ],
     },
     {
         id: "frontend",
-        label: "Frontend Development",
+        label: "Frontend",
         accent: "#B600A8",
-        items: ["React", "Next.js", "Tailwind", "GSAP", "Three.js", "Framer"],
+        items: [
+            { name: "React", status: "core" },
+            { name: "HTML", status: "core" },
+            { name: "CSS", status: "core" },
+            { name: "Tailwind", status: "core" },
+        ],
     },
     {
         id: "backend",
-        label: "Backend Development",
+        label: "Backend",
         accent: "#7621B0",
-        items: ["Node.js", "Express", "FastAPI"],
-    },
-    {
-        id: "design",
-        label: "UI/UX Design",
-        accent: "#BE4C00",
-        items: ["Figma", "UI Systems", "Prototyping"],
+        items: [
+            { name: "Node.js", status: "core" },
+            { name: "Express", status: "core" },
+            { name: "FastAPI", status: "core" },
+        ],
     },
     {
         id: "databases",
         label: "Databases",
         accent: "#00B894",
-        items: ["MongoDB", "MySQL", "Firebase"],
+        items: [
+            { name: "MongoDB", status: "core" },
+            { name: "MySQL", status: "core" },
+            { name: "Firebase", status: "core" },
+            { name: "PostgreSQL", status: "learning" },
+        ],
+    },
+    {
+        id: "apis",
+        label: "APIs",
+        accent: "#0984E3",
+        items: [
+            { name: "REST API", status: "core" },
+            { name: "JSON", status: "core" },
+        ],
+    },
+    {
+        id: "auth",
+        label: "Authentication",
+        accent: "#E17055",
+        items: [
+            { name: "Firebase Auth", status: "core" },
+            { name: "JWT", status: "learning" },
+        ],
+    },
+    {
+        id: "uiux",
+        label: "UI/UX",
+        accent: "#BE4C00",
+        items: [
+            { name: "Figma", status: "core" },
+        ],
     },
     {
         id: "tools",
-        label: "Developer Tools",
-        accent: "#0984E3",
-        items: ["Git", "GitHub", "Docker", "VS Code"],
-    },
-    {
-        id: "deployment",
-        label: "Deployment",
-        accent: "#E17055",
-        items: ["Vercel", "Netlify", "Firebase Hosting"],
+        label: "Tools",
+        accent: "#6C5CE7",
+        items: [
+            { name: "Git", status: "core" },
+            { name: "GitHub", status: "core" },
+            { name: "Docker", status: "core" },
+        ],
     },
 ];
 
-// Build unique, non-repeating sphere list mapped cleanly to each category
+// Build unique, non-repeating sphere list distinguishing project-used core vs learning skills
 const buildUniqueSpheres = () => {
     const seen = new Set();
     const list = [];
 
     TECH_CATEGORIES.forEach((category) => {
         category.items.forEach((item) => {
-            if (!seen.has(item)) {
-                seen.add(item);
+            if (!seen.has(item.name)) {
+                seen.add(item.name);
+                const isCore = item.status === "core";
                 list.push({
                     scale: 0.8,
-                    text: item,
+                    text: item.name,
+                    status: item.status,
                     categoryId: category.id,
                     accent: category.accent,
-                    color: "#ffffff",
+                    isCore,
                 });
             }
         });
@@ -97,6 +136,9 @@ function SphereGeo({
     const api = useRef(null);
     const isHighlighted = activeCategory === "all" || activeCategory === categoryId;
 
+    const sphereColor = isHighlighted ? "#1A1A1A" : "#D4D4D8";
+    const textColor = isHighlighted ? "#ffffff" : "#52525B";
+
     useFrame((_state, delta) => {
         if (!isActive) return;
         try {
@@ -119,6 +161,8 @@ function SphereGeo({
         } catch (_e) {}
     });
 
+    const activeScale = isHighlighted ? scale : scale * 0.8;
+
     return (
         <RigidBody
             linearDamping={0.85}
@@ -137,12 +181,11 @@ function SphereGeo({
             />
 
             <mesh
-                scale={isHighlighted ? scale : scale * 0.82}
+                scale={activeScale}
                 geometry={sphereGeometry}
             >
-                {/* Black matte balloon (mutes subtly when another category is focused) */}
                 <meshPhysicalMaterial
-                    color={isHighlighted ? "#1A1A1A" : "#D4D4D8"}
+                    color={sphereColor}
                     metalness={0.05}
                     roughness={0.4}
                     clearcoat={isHighlighted ? 0.3 : 0.1}
@@ -151,15 +194,15 @@ function SphereGeo({
             </mesh>
 
             <Text
-                position={[0, 0, (isHighlighted ? scale : scale * 0.82) + 0.05]}
-                fontSize={text.length > 11 ? 0.15 : text.length > 8 ? 0.18 : 0.22}
+                position={[0, 0, activeScale + 0.05]}
+                fontSize={text.length > 11 ? 0.15 : text.length > 8 ? 0.18 : 0.21}
                 maxWidth={scale * 1.5}
                 textAlign="center"
-                color={isHighlighted ? "#ffffff" : "#52525B"}
+                color={textColor}
                 anchorX="center"
                 anchorY="middle"
                 fontWeight={800}
-                letterSpacing={0.08}
+                letterSpacing={0.06}
             >
                 {text}
             </Text>
@@ -199,15 +242,15 @@ function ResponsiveSpheres({ activeCategory, isActive }) {
     const viewport = useThree((state) => state.viewport);
     const isNarrow = viewport.width < 8;
     const scaleFactor = isNarrow ? 0.56 : 1;
-    const centerY = isNarrow ? -2.0 : -0.8;
+    const centerY = isNarrow ? -2.1 : -1.0;
 
     const spawnPositions = useMemo(
         () =>
             spheres.map((_, idx) => {
                 const spreadX = isNarrow ? 3.2 : 10;
-                const spreadY = isNarrow ? 4.5 : 6;
+                const spreadY = isNarrow ? 4.2 : 6;
                 const offsetX = ((idx % 5) - 2) * (spreadX / 3);
-                const offsetY = centerY - 1.5 + ((idx % 4) - 1.5) * (spreadY / 3);
+                const offsetY = centerY - 1.4 + ((idx % 4) - 1.5) * (spreadY / 3);
                 const offsetZ = ((idx % 3) - 1) * 1.6;
                 return [offsetX, offsetY, offsetZ];
             }),
@@ -254,14 +297,14 @@ const TechStackSection = () => {
     }, []);
 
     return (
-        <section id="tech" ref={sectionRef} className="w-full h-screen min-h-[700px] relative overflow-hidden bg-white z-20 border-t border-black/10">
+        <section id="tech" ref={sectionRef} className="w-full h-screen min-h-[760px] relative overflow-hidden bg-white z-20 border-t border-black/10">
 
             {/* Matched Abstract Ambient Elements - Inverted to Black over White */}
             <div className="absolute top-[30%] left-[10%] w-[350px] h-[350px] rounded-full mix-blend-multiply opacity-20 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #000000 0%, #222222 40%, transparent 70%)' }}></div>
             <div className="absolute bottom-[20%] right-[5%] w-[450px] h-[450px] rounded-full mix-blend-multiply opacity-10 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #000000 0%, #111111 40%, transparent 70%)' }}></div>
             <div className="absolute top-[15%] right-[20%] w-24 h-48 rounded-full border border-black/10 shadow-[0_0_30px_rgba(0,0,0,0.05)] bg-gradient-to-b from-transparent to-black/5 backdrop-blur-[2px] pointer-events-none opacity-40 z-0"></div>
 
-            {/* Header + Clear 7-Category Bar */}
+            {/* Header + Clear 8-Category Bar */}
             <div className="absolute inset-x-0 top-20 sm:top-24 z-20 flex flex-col items-center px-4 sm:px-8 pointer-events-none">
                 <div className="text-[#0C0C0C]/70 uppercase tracking-[0.3em] text-[10px] sm:text-xs font-bold mb-2">
                     Our Technology
@@ -270,12 +313,12 @@ const TechStackSection = () => {
                     Tools that build worlds.
                 </h2>
 
-                {/* Interactive Category Filter Pills */}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl pointer-events-auto">
+                {/* Interactive 8-Category Filter Pills - Symmetrical Balanced Layout */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-6xl pointer-events-auto">
                     <button
                         type="button"
                         onClick={() => setActiveCategory("all")}
-                        className={`px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all ${
+                        className={`px-3 py-1.5 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
                             activeCategory === "all"
                                 ? "bg-[#0C0C0C] text-white shadow-sm"
                                 : "bg-white/85 backdrop-blur-md text-[#0C0C0C]/70 border border-black/10 hover:border-black/30 hover:text-[#0C0C0C]"
@@ -291,7 +334,7 @@ const TechStackSection = () => {
                                 key={category.id}
                                 type="button"
                                 onClick={() => setActiveCategory(category.id)}
-                                className={`px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all flex items-center gap-1.5 ${
+                                className={`px-3 py-1.5 rounded-full text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider cursor-pointer transition-all flex items-center gap-1.5 whitespace-nowrap ${
                                     isSelected
                                         ? "bg-[#0C0C0C] text-white shadow-sm"
                                         : "bg-white/85 backdrop-blur-md text-[#0C0C0C]/75 border border-black/10 hover:border-[#B600A8]/50 hover:text-[#0C0C0C]"
@@ -307,18 +350,18 @@ const TechStackSection = () => {
                     })}
                 </div>
 
-                {/* Selected Category Tech Chips */}
+                {/* Selected Category Chips */}
                 {selectedCategoryObj && (
-                    <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 max-w-2xl bg-white/90 backdrop-blur-md border border-black/10 rounded-2xl px-4 py-2 shadow-sm pointer-events-auto">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#0C0C0C]/50 mr-1">
+                    <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 max-w-3xl bg-white/95 border border-black/10 rounded-2xl px-4 py-2 shadow-sm pointer-events-auto">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#0C0C0C]/55 mr-1">
                             {selectedCategoryObj.label}:
                         </span>
                         {selectedCategoryObj.items.map((tech) => (
                             <span
-                                key={tech}
+                                key={tech.name}
                                 className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0C0C0C] text-white"
                             >
-                                {tech}
+                                {tech.name}
                             </span>
                         ))}
                     </div>

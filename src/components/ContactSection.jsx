@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 
 const MailIcon = () => (
@@ -41,8 +41,9 @@ const ENQUIRY_TYPES = [
 const SERVICE_OPTIONS = [
     'Website Development',
     'UI/UX Design',
-    'Landing Page Development',
-    'Website Redesign',
+    'Full-Stack Development',
+    'Custom Web Applications',
+    'Website Maintenance & Redesign',
     'Not Applicable / Role Enquiry',
 ];
 
@@ -55,6 +56,8 @@ const BUDGET_OPTIONS = [
 ];
 
 const ContactSection = ({ selectedService = '' }) => {
+    const sectionRef = useRef(null);
+    const isInView = useInView(sectionRef, { margin: '250px 0px' });
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [enquiryType, setEnquiryType] = useState('');
@@ -70,7 +73,7 @@ const ContactSection = ({ selectedService = '' }) => {
     }, [selectedService]);
 
     const PHONE_NUMBER = "919699413814"; // Defaulting to India country code 91
-    const EMAIL_ADDRESS = "deepvarkute04@gmail.com";
+    const EMAIL_ADDRESS = "hello.deepverse@gmail.com";
     const LINKEDIN_URL = "https://linkedin.com/in/deepvarkute04";
 
     const handleWhatsAppSubmit = (e) => {
@@ -96,16 +99,16 @@ const ContactSection = ({ selectedService = '' }) => {
     };
 
     return (
-        <section id="contact" className="w-full min-h-[100vh] bg-[#0C0C0C] text-[#E0E0E0] flex items-center justify-center relative z-50 overflow-hidden py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.2)]">
+        <section ref={sectionRef} id="contact" className="w-full min-h-[100vh] bg-[#0C0C0C] text-[#E0E0E0] flex items-center justify-center relative z-50 overflow-hidden py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.2)] [contain:layout_style]">
 
-            {/* Ambient Background Glow Effects */}
-            <div className="absolute top-[20%] left-[10%] w-[400px] h-[400px] rounded-full mix-blend-screen opacity-15 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #B600A8 0%, transparent 70%)' }}></div>
-            <div className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full mix-blend-screen opacity-15 blur-3xl pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, #FF007F 0%, transparent 70%)' }}></div>
+            {/* Pre-feathered ambient background glow effects (no redundant multi-pass blur-3xl shader) */}
+            <div className="absolute top-[15%] left-[5%] w-[460px] h-[460px] rounded-full opacity-30 pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.55) 0%, rgba(182,0,168,0.18) 40%, transparent 72%)' }}></div>
+            <div className="absolute bottom-[5%] right-[5%] w-[560px] h-[560px] rounded-full opacity-30 pointer-events-none z-0 transform-gpu" style={{ background: 'radial-gradient(circle, rgba(255,0,127,0.5) 0%, rgba(255,0,127,0.15) 40%, transparent 72%)' }}></div>
 
-            {/* PORTED 3D DECORATIVE ELEMENTS */}
+            {/* PORTED 3D DECORATIVE ELEMENTS (Paused cleanly when Contact is off-screen) */}
             {/* 1. 3D Glass Sphere */}
             <FadeIn delay={0.2} x={-50} y={50} duration={1} className="absolute top-[4%] left-[2%] pointer-events-none opacity-60 z-0 hidden lg:block">
-                <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="w-24 h-24 md:w-32 md:h-32 rounded-full relative overflow-hidden backdrop-blur-xl border border-white/30 shadow-[0_20px_50px_rgba(182,0,168,0.4),inset_0_10px_20px_rgba(255,255,255,0.6),inset_0_-10px_20px_rgba(0,0,0,0.8)] flex items-center justify-center">
+                <motion.div animate={isInView ? { y: [0, -20, 0] } : { y: 0 }} transition={isInView ? { duration: 4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }} className="w-24 h-24 md:w-32 md:h-32 rounded-full relative overflow-hidden backdrop-blur-md border border-white/30 shadow-[0_20px_50px_rgba(182,0,168,0.4),inset_0_10px_20px_rgba(255,255,255,0.6),inset_0_-10px_20px_rgba(0,0,0,0.8)] flex items-center justify-center transform-gpu">
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#7621B0]/60 to-[#FF007F]/60 mix-blend-color-burn"></div>
                     <div className="absolute top-2 left-4 w-6 h-3 bg-white/40 rounded-full rotate-[-45deg] blur-[2px]"></div>
                 </motion.div>
@@ -113,31 +116,38 @@ const ContactSection = ({ selectedService = '' }) => {
 
             {/* 2. Holographic Neon Pill */}
             <FadeIn delay={0.4} x={50} y={-50} duration={1.2} className="absolute top-[30%] right-[3%] md:right-[8%] pointer-events-none opacity-70 z-0">
-                <motion.div animate={{ y: [0, 20, 0], rotate: [20, 30, 20] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="w-16 h-32 md:w-20 md:h-40 rounded-full border border-[#FF007F]/60 shadow-[0_0_40px_rgba(255,0,127,0.4),inset_0_0_20px_rgba(255,0,127,0.3)] bg-gradient-to-b from-transparent via-[#B600A8]/20 to-transparent backdrop-blur-sm relative overflow-hidden">
+                <motion.div animate={isInView ? { y: [0, 20, 0], rotate: [20, 30, 20] } : { y: 0, rotate: 20 }} transition={isInView ? { duration: 5, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }} className="w-16 h-32 md:w-20 md:h-40 rounded-full border border-[#FF007F]/60 shadow-[0_0_40px_rgba(255,0,127,0.4),inset_0_0_20px_rgba(255,0,127,0.3)] bg-gradient-to-b from-transparent via-[#B600A8]/20 to-transparent relative overflow-hidden transform-gpu">
                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
                 </motion.div>
             </FadeIn>
 
             {/* 3. Wireframe Orbit */}
             <FadeIn delay={0.5} x={0} y={50} duration={1} className="absolute bottom-[10%] left-[8%] md:left-[12%] pointer-events-none opacity-50 z-0 hidden md:block">
-                <div className="w-40 h-40 md:w-48 md:h-48 rounded-full border-[2px] border-dashed border-[#B600A8]/40 animate-[spin_20s_linear_infinite] flex items-center justify-center shadow-[0_0_30px_rgba(118,33,176,0.2)]">
+                <div className={`w-40 h-40 md:w-48 md:h-48 rounded-full border-[2px] border-dashed border-[#B600A8]/40 flex items-center justify-center shadow-[0_0_30px_rgba(118,33,176,0.2)] transform-gpu ${isInView ? 'animate-[spin_20s_linear_infinite]' : ''}`}>
                     <div className="w-full h-12 rounded-[50%] border-2 border-[#FF007F]/50 absolute rotate-45 shadow-[inset_0_0_15px_rgba(255,0,127,0.3)]"></div>
                     <div className="w-full h-12 rounded-[50%] border-2 border-[#7621B0]/50 absolute -rotate-45 shadow-[inset_0_0_15px_rgba(118,33,176,0.3)]"></div>
                 </div>
             </FadeIn>
 
-            {/* 4. Glowing 3D Pyramid/Prism */}
+            {/* 4. Glowing 3D Pyramid/Prism (CSS radial aura replaces slow per-frame SVG drop-shadow rasterizer) */}
             <FadeIn delay={0.3} x={0} y={-20} duration={1.5} className="absolute bottom-[15%] right-[10%] md:right-[15%] pointer-events-none opacity-80 z-0">
-                <motion.svg animate={{ rotateY: [0, 360], y: [0, -15, 0] }} transition={{ rotateY: { duration: 10, repeat: Infinity, ease: "linear" }, y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }} width="100" height="100" viewBox="0 0 100 100" className="drop-shadow-[0_0_25px_rgba(182,0,168,0.8)] w-[80px] h-[80px] md:w-[120px] md:h-[120px]">
-                    <polygon points="50,15 90,85 10,85" fill="url(#prismGrad2)" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinejoin="round" />
-                    <polygon points="50,15 50,85 10,85" fill="rgba(255,0,127,0.4)" stroke="none" />
-                    <defs>
-                        <linearGradient id="prismGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="rgba(255,0,127,0.6)" />
-                            <stop offset="100%" stopColor="rgba(118,33,176,0.2)" />
-                        </linearGradient>
-                    </defs>
-                </motion.svg>
+                <div className="relative flex items-center justify-center">
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full pointer-events-none"
+                        style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.55) 0%, transparent 70%)' }}
+                    />
+                    <motion.svg animate={isInView ? { rotateY: [0, 360], y: [0, -15, 0] } : { rotateY: 0, y: 0 }} transition={isInView ? { rotateY: { duration: 10, repeat: Infinity, ease: "linear" }, y: { duration: 3, repeat: Infinity, ease: "easeInOut" } } : { duration: 0.2 }} width="100" height="100" viewBox="0 0 100 100" className="w-[80px] h-[80px] md:w-[120px] md:h-[120px] transform-gpu relative z-10">
+                        <polygon points="50,15 90,85 10,85" fill="url(#prismGrad2)" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinejoin="round" />
+                        <polygon points="50,15 50,85 10,85" fill="rgba(255,0,127,0.4)" stroke="none" />
+                        <defs>
+                            <linearGradient id="prismGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stopColor="rgba(255,0,127,0.6)" />
+                                <stop offset="100%" stopColor="rgba(118,33,176,0.2)" />
+                            </linearGradient>
+                        </defs>
+                    </motion.svg>
+                </div>
             </FadeIn>
             {/* END PORTED UI */}
 
@@ -171,7 +181,7 @@ const ContactSection = ({ selectedService = '' }) => {
                     </div>
 
                     {/* Get in touch Info Card */}
-                    <div className="bg-[#121212]/85 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-5">
+                    <div className="bg-[#121212]/90 backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-5">
                         <h3 className="text-lg font-bold text-white tracking-tight">Get in touch</h3>
 
                         <div className="space-y-4">
@@ -245,7 +255,7 @@ const ContactSection = ({ selectedService = '' }) => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-                    className="w-full md:w-[50%] lg:w-[48%] bg-[#121212]/85 backdrop-blur-xl border border-white/10 rounded-[2rem] p-7 sm:p-9 shadow-[0_30px_60px_rgba(0,0,0,0.5)] flex flex-col justify-center"
+                    className="w-full md:w-[50%] lg:w-[48%] bg-[#121212]/90 backdrop-blur-md border border-white/10 rounded-[2rem] p-7 sm:p-9 shadow-[0_30px_60px_rgba(0,0,0,0.5)] flex flex-col justify-center"
                 >
                     <div className="flex items-center justify-between gap-2 mb-2">
                         <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white whitespace-nowrap">Send a message</h3>

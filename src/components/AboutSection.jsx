@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useTransform, useMotionValueEvent } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView, useMotionValue, useTransform, useMotionValueEvent } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 import deeepImg from '../assets/deeep.jpeg';
 
@@ -14,13 +14,24 @@ export const AboutSection = () => {
 
     const lineRef = useRef(null);
 
+    const [isRevealed, setIsRevealed] = useState(false);
+    const isRevealedRef = useRef(false);
+    const isDraggingRef = useRef(false);
+
+    useEffect(() => {
+        isRevealedRef.current = isRevealed;
+        animate(textOpacity, isRevealed ? 1 : 0, { duration: 0.35, ease: 'easeOut' });
+        animate(textYOffset, isRevealed ? 0 : 20, { duration: 0.35, ease: 'easeOut' });
+    }, [isRevealed, textOpacity, textYOffset]);
+
     // Calculate drag distance to reveal info
     const updateReveal = () => {
         const x = cardX.get();
         const y = cardY.get();
         const dist = Math.sqrt(x ** 2 + y ** 2);
 
-        const opacity = dist > 30 ? Math.min((dist - 30) / 100, 1) : 0;
+        const dragOpacity = dist > 30 ? Math.min((dist - 30) / 100, 1) : 0;
+        const opacity = isRevealedRef.current ? 1 : dragOpacity;
         textOpacity.set(opacity);
         textYOffset.set(20 - (opacity * 20));
 
@@ -30,20 +41,33 @@ export const AboutSection = () => {
         }
     };
 
+    const handleCardClick = () => {
+        if (isDraggingRef.current) return;
+        setIsRevealed((prev) => !prev);
+    };
+
+    const handleCardKeyDown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsRevealed((prev) => !prev);
+        }
+    };
+
     useMotionValueEvent(cardX, "change", updateReveal);
     useMotionValueEvent(cardY, "change", updateReveal);
 
     const cardRotate = useTransform(cardX, [-300, 300], [-35, 35]);
     const constraintsRef = useRef(null);
+    const isInView = useInView(constraintsRef, { margin: '250px 0px' });
 
     return (
-        <section id="about" className="min-h-[100vh] w-full relative flex flex-col items-center justify-start px-5 sm:px-8 md:px-10 py-20 bg-[#0C0C0C] overflow-hidden" ref={constraintsRef}>
+        <section id="about" className="min-h-[100vh] w-full relative flex flex-col items-center justify-start px-5 sm:px-8 md:px-10 py-20 bg-[#0C0C0C] overflow-hidden [contain:layout_style]" ref={constraintsRef}>
 
-            {/* ULTRA-PREMIUM 3D THEME ELEMENTS (Pink / Purple) */}
+            {/* ULTRA-PREMIUM 3D THEME ELEMENTS (Pink / Purple — paused off-screen via useInView) */}
 
             {/* 1. 3D Glass Sphere */}
             <FadeIn delay={0.2} x={-50} y={50} duration={1} className="absolute top-[8%] left-[2%] md:left-[5%] pointer-events-none opacity-80 z-0 hidden sm:block">
-                <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="w-24 h-24 md:w-32 md:h-32 rounded-full relative overflow-hidden backdrop-blur-xl border border-white/30 shadow-[0_20px_50px_rgba(182,0,168,0.4),inset_0_10px_20px_rgba(255,255,255,0.6),inset_0_-10px_20px_rgba(0,0,0,0.8)] flex items-center justify-center">
+                <motion.div animate={isInView ? { y: [0, -20, 0] } : { y: 0 }} transition={isInView ? { duration: 4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }} className="w-24 h-24 md:w-32 md:h-32 rounded-full relative overflow-hidden backdrop-blur-md border border-white/30 shadow-[0_20px_50px_rgba(182,0,168,0.4),inset_0_10px_20px_rgba(255,255,255,0.6),inset_0_-10px_20px_rgba(0,0,0,0.8)] flex items-center justify-center transform-gpu">
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#7621B0]/60 to-[#FF007F]/60 mix-blend-color-burn"></div>
                     <div className="absolute top-2 left-4 w-6 h-3 bg-white/40 rounded-full rotate-[-45deg] blur-[2px]"></div>
                 </motion.div>
@@ -51,14 +75,14 @@ export const AboutSection = () => {
 
             {/* 2. Holographic Neon Pill */}
             <FadeIn delay={0.4} x={50} y={-50} duration={1.2} className="absolute top-[30%] right-[3%] md:right-[8%] pointer-events-none opacity-70 z-0">
-                <motion.div animate={{ y: [0, 20, 0], rotate: [20, 30, 20] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="w-16 h-32 md:w-20 md:h-40 rounded-full border border-[#FF007F]/60 shadow-[0_0_40px_rgba(255,0,127,0.4),inset_0_0_20px_rgba(255,0,127,0.3)] bg-gradient-to-b from-transparent via-[#B600A8]/20 to-transparent backdrop-blur-sm relative overflow-hidden">
+                <motion.div animate={isInView ? { y: [0, 20, 0], rotate: [20, 30, 20] } : { y: 0, rotate: 20 }} transition={isInView ? { duration: 5, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }} className="w-16 h-32 md:w-20 md:h-40 rounded-full border border-[#FF007F]/60 shadow-[0_0_40px_rgba(255,0,127,0.4),inset_0_0_20px_rgba(255,0,127,0.3)] bg-gradient-to-b from-transparent via-[#B600A8]/20 to-transparent relative overflow-hidden transform-gpu">
                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
                 </motion.div>
             </FadeIn>
 
             {/* 3. Wireframe Orbit */}
             <FadeIn delay={0.5} x={0} y={50} duration={1} className="absolute bottom-[10%] left-[8%] md:left-[12%] pointer-events-none opacity-50 z-0 hidden md:block">
-                <div className="w-40 h-40 md:w-48 md:h-48 rounded-full border-[2px] border-dashed border-[#B600A8]/40 animate-[spin_20s_linear_infinite] flex items-center justify-center shadow-[0_0_30px_rgba(118,33,176,0.2)]">
+                <div className={`w-40 h-40 md:w-48 md:h-48 rounded-full border-[2px] border-dashed border-[#B600A8]/40 flex items-center justify-center shadow-[0_0_30px_rgba(118,33,176,0.2)] transform-gpu ${isInView ? 'animate-[spin_20s_linear_infinite]' : ''}`}>
                     <div className="w-full h-12 rounded-[50%] border-2 border-[#FF007F]/50 absolute rotate-45 shadow-[inset_0_0_15px_rgba(255,0,127,0.3)]"></div>
                     <div className="w-full h-12 rounded-[50%] border-2 border-[#7621B0]/50 absolute -rotate-45 shadow-[inset_0_0_15px_rgba(118,33,176,0.3)]"></div>
                 </div>
@@ -66,26 +90,36 @@ export const AboutSection = () => {
 
             {/* 4. Glowing 3D Pyramid/Prism */}
             <FadeIn delay={0.3} x={0} y={-20} duration={1.5} className="absolute bottom-[20%] right-[10%] md:right-[15%] pointer-events-none opacity-80 z-0">
-                <motion.svg animate={{ rotateY: [0, 360], y: [0, -15, 0] }} transition={{ rotateY: { duration: 10, repeat: Infinity, ease: "linear" }, y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }} width="100" height="100" viewBox="0 0 100 100" className="drop-shadow-[0_0_25px_rgba(182,0,168,0.8)] w-[80px] h-[80px] md:w-[120px] md:h-[120px]">
-                    <polygon points="50,15 90,85 10,85" fill="url(#prismGrad)" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinejoin="round" />
-                    <polygon points="50,15 50,85 10,85" fill="rgba(255,0,127,0.4)" stroke="none" />
-                    <defs>
-                        <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="rgba(255,0,127,0.6)" />
-                            <stop offset="100%" stopColor="rgba(118,33,176,0.2)" />
-                        </linearGradient>
-                    </defs>
-                </motion.svg>
+                <div className="relative flex items-center justify-center">
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full pointer-events-none"
+                        style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.55) 0%, transparent 70%)' }}
+                    />
+                    <motion.svg animate={isInView ? { rotateY: [0, 360], y: [0, -15, 0] } : { rotateY: 0, y: 0 }} transition={isInView ? { rotateY: { duration: 10, repeat: Infinity, ease: "linear" }, y: { duration: 3, repeat: Infinity, ease: "easeInOut" } } : { duration: 0.2 }} width="100" height="100" viewBox="0 0 100 100" className="w-[80px] h-[80px] md:w-[120px] md:h-[120px] transform-gpu relative z-10">
+                        <polygon points="50,15 90,85 10,85" fill="url(#prismGrad)" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinejoin="round" />
+                        <polygon points="50,15 50,85 10,85" fill="rgba(255,0,127,0.4)" stroke="none" />
+                        <defs>
+                            <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stopColor="rgba(255,0,127,0.6)" />
+                                <stop offset="100%" stopColor="rgba(118,33,176,0.2)" />
+                            </linearGradient>
+                        </defs>
+                    </motion.svg>
+                </div>
             </FadeIn>
 
-            {/* 5. Deep Ambient Energy Core */}
+            {/* 5. Deep Ambient Energy Core (pre-feathered radial gradient, no heavy blur-3xl shader) */}
             <FadeIn delay={0.6} x={0} y={0} duration={2} className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] pointer-events-none z-0">
-                <div className="w-[400px] h-[400px] md:w-[600px] md:h-[600px] rounded-full mix-blend-screen opacity-20 blur-3xl transform-gpu" style={{ background: 'radial-gradient(circle, #B600A8 0%, #FF007F 40%, transparent 70%)' }}></div>
+                <div className="w-[460px] h-[460px] md:w-[680px] md:h-[680px] rounded-full opacity-35 transform-gpu" style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.55) 0%, rgba(255,0,127,0.25) 38%, transparent 72%)' }}></div>
             </FadeIn>
 
             {/* Title */}
-            <motion.div className="w-full flex justify-center mb-6 z-10">
-                <h2 className="font-black uppercase leading-none tracking-tight text-center text-[clamp(2.5rem,8vw,100px)] mt-4 text-[#D7E2EA] font-sans">
+            <motion.div className="w-full flex flex-col items-center mb-6 z-10">
+                <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#FF007F] mb-2 text-center">
+                    Meet The Founder · Deep Varkute &amp; DeepVerse
+                </p>
+                <h2 className="font-black uppercase leading-none tracking-tight text-center text-[clamp(2.5rem,8vw,100px)] text-[#D7E2EA] font-sans">
                     About <span className="text-[#B600A8]">Me</span>
                 </h2>
             </motion.div>
@@ -97,7 +131,7 @@ export const AboutSection = () => {
                 <div className="w-full md:w-1/2 flex items-start justify-center relative h-full min-h-[450px]">
 
                     <div className="absolute top-[-20px] text-white/40 text-xs sm:text-sm font-bold uppercase tracking-widest text-center pointer-events-none z-0">
-                        <span className="block mb-2 text-white/70">DRAG TO REVEAL</span>
+                        <span className="block mb-2 text-white/70">DRAG OR CLICK TO REVEAL</span>
                         ⤬
                     </div>
 
@@ -120,8 +154,22 @@ export const AboutSection = () => {
                         dragConstraints={{ top: -20, bottom: 400, left: -250, right: 250 }}
                         dragSnapToOrigin={true}
                         dragElastic={0.5}
+                        onDragStart={() => {
+                            isDraggingRef.current = true;
+                        }}
+                        onDragEnd={() => {
+                            setTimeout(() => {
+                                isDraggingRef.current = false;
+                            }, 120);
+                        }}
+                        onClick={handleCardClick}
+                        onKeyDown={handleCardKeyDown}
+                        role="button"
+                        tabIndex={0}
+                        aria-expanded={isRevealed}
+                        aria-label="Toggle Deep Varkute and DeepVerse introduction"
                         style={{ x: cardX, y: cardY, rotate: cardRotate, marginTop: 120 }}
-                        className="w-[248px] rounded-[2rem] p-[4px] shadow-2xl relative z-30 cursor-grab active:cursor-grabbing overflow-hidden hover:shadow-[0_0_50px_rgba(182,0,168,0.45)] transition-shadow duration-300"
+                        className="w-[248px] rounded-[2rem] p-[4px] shadow-2xl relative z-30 cursor-grab active:cursor-grabbing overflow-hidden hover:shadow-[0_0_50px_rgba(182,0,168,0.45)] transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF007F]"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                     >
@@ -133,8 +181,8 @@ export const AboutSection = () => {
                                 background: 'linear-gradient(180deg, #0C0C0C 0%, #1F041B 20%, #B600A8 42%, #FF007F 50%, #B600A8 58%, #1F041B 80%, #0C0C0C 100%)',
                                 backgroundSize: '100% 300%',
                             }}
-                            animate={{ backgroundPosition: ['0% 0%', '0% 100%', '0% 0%'] }}
-                            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                            animate={isInView ? { backgroundPosition: ['0% 0%', '0% 100%', '0% 0%'] } : { backgroundPosition: '0% 0%' }}
+                            transition={isInView ? { duration: 3.5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.2 }}
                         />
 
                         {/* Inner white ID card surface */}
@@ -154,55 +202,215 @@ export const AboutSection = () => {
                     </motion.div>
                 </div>
 
-                {/* RIGHT SIDE: Info Reveal */}
+                {/* RIGHT SIDE: Interactive "At a Glance" Reveal */}
                 <div className="w-full md:w-1/2 flex flex-col justify-center items-start pt-8 md:pt-0 pl-0 md:pl-8 lg:pl-10 relative z-0 pointer-events-auto min-h-[380px]">
                     <motion.div
                         style={{ opacity: textOpacity, y: textYOffset }}
                         className="flex flex-col w-full justify-start"
                     >
-                        <div className="text-white border-l-4 border-[#B600A8] pl-4 sm:pl-5 py-1.5 space-y-3.5">
+                        <div className="text-white border-l-4 border-[#B600A8] pl-4 sm:pl-6 py-2 space-y-4">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF007F] mb-1">
-                                    About Deep Varkute
+                                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FF007F] mb-2">
+                                    At a Glance · Founder &amp; Studio
                                 </p>
-                                <h3 className="text-base sm:text-lg lg:text-xl font-black tracking-tight text-white leading-snug">
-                                    Web Developer &amp; UI/UX Builder.
-                                </h3>
-                                <p className="font-medium text-[12.5px] sm:text-[13px] text-white/85 leading-relaxed mt-1.5">
-                                    I&apos;m an IT Engineering student and hands-on developer experienced in building responsive web applications with React.js, JavaScript, TypeScript, Tailwind CSS, Node.js, Firebase, and MongoDB. Combining frontend engineering with UI/UX design thinking, my goal is to build digital products that are clean, fast, and easy to use.
-                                </p>
+                                <ul className="space-y-2.5">
+                                    <li className="flex items-baseline gap-2.5">
+                                        <span className="text-[#FF007F] text-xs shrink-0" aria-hidden="true">▶</span>
+                                        <div>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Full-Stack Developer</span>
+                                            <span className="block text-[12px] text-white/65">Frontend interfaces, REST APIs &amp; backend systems</span>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-baseline gap-2.5">
+                                        <span className="text-[#FF007F] text-xs shrink-0" aria-hidden="true">▶</span>
+                                        <div>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">UI/UX Design Enthusiast</span>
+                                            <span className="block text-[12px] text-white/65">Clean layouts, clarity &amp; human-friendly flows</span>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-baseline gap-2.5">
+                                        <span className="text-[#B600A8] text-xs shrink-0" aria-hidden="true">▶</span>
+                                        <div>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Founder @ DeepVerse</span>
+                                            <span className="block text-[12px] text-white/65">Turning ideas into functional digital products</span>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-baseline gap-2.5">
+                                        <span className="text-[#B600A8] text-xs shrink-0" aria-hidden="true">▶</span>
+                                        <div>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Complete Product Builder</span>
+                                            <span className="block text-[12px] text-white/65">From interface design to database &amp; deployment</span>
+                                        </div>
+                                    </li>
+                                </ul>
                             </div>
 
-                            <div className="bg-white/[0.03] border border-white/10 rounded-xl p-2.5 sm:p-3">
-                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-1">
-                                    About DeepVerse
+                            <div className="pt-2 border-t border-white/10">
+                                <p className="text-[11.5px] text-white/60 leading-relaxed">
+                                    Full breakdown of my background, DeepVerse Studio, and my engineering approach is right below.
                                 </p>
-                                <p className="font-medium text-[12px] sm:text-[12.5px] text-white/85 leading-relaxed">
-                                    A digital studio founded by Deep Varkute, focused on creating modern websites and user-friendly digital experiences for startups, creators, and growing businesses.
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-1.5">
-                                    My Approach
-                                </p>
-                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 text-[11px] sm:text-[11.5px]">
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-2">
-                                        <span className="font-bold text-white block">Design Clarity</span>
-                                        <span className="text-white/65">Intuitive flows &amp; clean visual hierarchy</span>
-                                    </div>
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-2">
-                                        <span className="font-bold text-white block">Reliable Code</span>
-                                        <span className="text-white/65">Responsive UIs &amp; scalable backends</span>
-                                    </div>
-                                    <div className="bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-2">
-                                        <span className="font-bold text-white block">Real Impact</span>
-                                        <span className="text-white/65">Fast sites built for user trust</span>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </motion.div>
+                </div>
+            </div>
+
+            {/* 3-PART EDITORIAL BREAKDOWN (Awwwards-inspired Split Grid) */}
+            <div className="w-full max-w-[1200px] relative z-20 mt-8 space-y-6">
+                {/* Part 1 & Part 2 */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* PART 1: About Deep Varkute */}
+                    <div className="rounded-[28px] border border-white/10 bg-[#151218]/95 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+                        <div>
+                            <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF007F]">
+                                    Part 01 · The Engineer
+                                </span>
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-white/45">
+                                    Personal Profile
+                                </span>
+                            </div>
+                            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-4">
+                                About Deep Varkute
+                            </h3>
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#B600A8] mt-1">
+                                Full-Stack Developer &amp; UI/UX Design Enthusiast
+                            </p>
+                            <p className="text-[13px] sm:text-sm text-white/80 leading-relaxed mt-3">
+                                I&apos;m an IT Engineering student and Full-Stack Developer with a deep interest in UI/UX design. I work across both frontend and backend development, connecting responsive React and Tailwind interfaces with Node.js, Express, FastAPI, REST APIs, and databases like MongoDB, MySQL, PostgreSQL, and Firebase.
+                            </p>
+                            <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed mt-3">
+                                I genuinely enjoy problem-solving and building practical applications that people can actually rely on. My goal is to keep growing as a full-stack product engineer while building impactful software and scaling DeepVerse with teams and clients who value thoughtful engineering.
+                            </p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                            {['Full-Stack Dev', 'UI/UX Design', 'Frontend & Backend', 'Problem-Solving', 'Practical Apps'].map((item) => (
+                                <span
+                                    key={item}
+                                    className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-white/80"
+                                >
+                                    {item}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* PART 2: About DeepVerse */}
+                    <div className="rounded-[28px] border border-white/10 bg-[#151218]/95 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+                        <div>
+                            <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B600A8]">
+                                    Part 02 · The Studio
+                                </span>
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-white/45">
+                                    Digital Studio
+                                </span>
+                            </div>
+                            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-4">
+                                About DeepVerse
+                            </h3>
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#FF007F] mt-1">
+                                Vision: Turning Ideas into Functional Digital Products
+                            </p>
+                            <p className="text-[13px] sm:text-sm text-white/80 leading-relaxed mt-3">
+                                DeepVerse is a digital studio founded by Deep Varkute to bridge modern interface design and full-stack software engineering. Instead of delivering static templates, DeepVerse builds custom business websites, UI/UX systems, landing pages, website redesigns, and complete full-stack web applications.
+                            </p>
+                            <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed mt-3">
+                                We partner with startups, founders, small businesses, local brands, and creators who want an online presence that looks sharp, communicates clearly, and works seamlessly with real backend workflows, forms, authentication, and databases.
+                            </p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                            {['Full-Stack Web Apps', 'Business Websites', 'UI/UX Design', 'Startups & Founders', 'Small Businesses'].map((item) => (
+                                <span
+                                    key={item}
+                                    className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#B600A8]/15 border border-[#B600A8]/35 text-[#F3B6F0]"
+                                >
+                                    {item}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                {/* PART 3: My Development Approach (Awwwards Split Layout) */}
+                <div className="rounded-[28px] border border-white/10 bg-[#151218]/95 p-6 sm:p-8 lg:p-10 shadow-xl">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                        {/* Left Column: At a Glance & Workflow */}
+                        <div className="lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-8">
+                            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF007F]">
+                                Part 03 · How It&apos;s Built
+                            </span>
+                            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-2">
+                                My Development Approach
+                            </h3>
+                            <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed mt-3">
+                                Great digital products need more than a good visual layout. Every project is built with equal attention to user experience, clean frontend code, and dependable backend architecture.
+                            </p>
+
+                            <div className="mt-5 pt-4 border-t border-white/10">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 mb-2.5">
+                                    End-to-End Execution
+                                </p>
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    {['Understand', 'Design', 'Develop', 'Test', 'Deploy'].map((step, index, arr) => (
+                                        <React.Fragment key={step}>
+                                            <span className="inline-flex items-center gap-1 bg-white/[0.04] border border-white/10 rounded-lg px-2 py-1 font-bold text-white whitespace-nowrap">
+                                                <span className="text-[9.5px] text-[#FF007F] font-mono">0{index + 1}</span>
+                                                {step}
+                                            </span>
+                                            {index < arr.length - 1 && (
+                                                <span className="text-white/40 font-bold" aria-hidden="true">→</span>
+                                            )}
+                                        </React.Fragment>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right Column: 5 Engineering Principles */}
+                        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            {[
+                                {
+                                    num: '01',
+                                    title: 'Clean & Maintainable Code',
+                                    desc: 'Modular components, clear structure, and readable code that stays easy to scale and update.',
+                                },
+                                {
+                                    num: '02',
+                                    title: 'User-Friendly Interfaces',
+                                    desc: 'Thoughtful visual hierarchy, intuitive navigation, and flows users understand right away.',
+                                },
+                                {
+                                    num: '03',
+                                    title: 'Functional Backend Systems',
+                                    desc: 'Structured REST APIs, authentication, validation, and dependable database integration.',
+                                },
+                                {
+                                    num: '04',
+                                    title: 'Responsive Design',
+                                    desc: 'Adaptive layouts crafted and verified across desktop, tablet, and mobile screens.',
+                                },
+                                {
+                                    num: '05',
+                                    title: 'Performance & Usability',
+                                    desc: 'Fast page loads, smooth interactions, and practical reliability for real-world usage.',
+                                    fullWidth: true,
+                                },
+                            ].map((pillar) => (
+                                <div
+                                    key={pillar.num}
+                                    className={`rounded-xl bg-white/[0.03] border border-white/10 p-4 ${pillar.fullWidth ? 'sm:col-span-2' : ''}`}
+                                >
+                                    <div className="flex items-center gap-2 mb-1.5">
+                                        <span className="text-[#FF007F] text-[10px]" aria-hidden="true">▶</span>
+                                        <span className="text-[10px] font-mono text-white/45">{pillar.num}</span>
+                                        <h4 className="text-sm font-black text-white tracking-tight">{pillar.title}</h4>
+                                    </div>
+                                    <p className="text-[12px] text-white/70 leading-relaxed">{pillar.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
 

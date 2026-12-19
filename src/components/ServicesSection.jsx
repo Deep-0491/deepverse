@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const WebsiteDevPreview = () => (
@@ -49,18 +50,18 @@ const WebsiteDevPreview = () => (
                 <div className="grid grid-cols-3 gap-2 mt-3">
                     <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
                         <div className="w-4 h-1 rounded-full bg-[#FF007F] mb-1.5" />
-                        <div className="text-[8px] font-bold text-white">React UI</div>
-                        <div className="text-[7px] text-white/45">Responsive</div>
+                        <div className="text-[8px] font-bold text-white">Frontend UI</div>
+                        <div className="text-[7px] text-white/45">React &amp; Tailwind</div>
                     </div>
                     <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
                         <div className="w-4 h-1 rounded-full bg-[#B600A8] mb-1.5" />
-                        <div className="text-[8px] font-bold text-white">Clean APIs</div>
+                        <div className="text-[8px] font-bold text-white">Backend APIs</div>
                         <div className="text-[7px] text-white/45">Node &amp; FastAPI</div>
                     </div>
                     <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
                         <div className="w-4 h-1 rounded-full bg-[#7621B0] mb-1.5" />
-                        <div className="text-[8px] font-bold text-white">Cloud Ready</div>
-                        <div className="text-[7px] text-white/45">Vercel &amp; Firebase</div>
+                        <div className="text-[8px] font-bold text-white">Auth &amp; DB</div>
+                        <div className="text-[7px] text-white/45">Mongo, MySQL, Firebase</div>
                     </div>
                 </div>
             </div>
@@ -190,6 +191,59 @@ const LandingPagePreview = () => (
     </div>
 );
 
+const CustomWebAppsPreview = () => (
+    <div className="w-full h-full bg-[#0A0D18] relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between text-white">
+        <div
+            className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full opacity-30 blur-2xl pointer-events-none"
+            style={{ background: 'radial-gradient(circle, #FF007F 0%, #7621B0 55%, transparent 80%)' }}
+        />
+        <div className="flex items-center justify-between relative z-10">
+            <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF007F]" />
+                <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/75">
+                    Custom Operations Portal
+                </span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-white/10 text-[7px] font-bold text-[#FF007F] uppercase">
+                Role-Based
+            </span>
+        </div>
+
+        <div className="flex-1 mt-3 rounded-xl bg-[#111629] border border-white/15 shadow-2xl p-3 sm:p-3.5 flex flex-col justify-between relative z-10 group-hover:-translate-y-1 transition-transform duration-500">
+            <div className="grid grid-cols-3 gap-2">
+                {[
+                    { label: 'Active Users', val: 'Portal Auth', accent: '#FF007F' },
+                    { label: 'Workflows', val: 'Automated', accent: '#B600A8' },
+                    { label: 'Database', val: 'Live Sync', accent: '#7621B0' },
+                ].map((stat) => (
+                    <div key={stat.label} className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
+                        <span className="text-[7px] uppercase tracking-wider text-white/50 block">{stat.label}</span>
+                        <span className="text-[9px] sm:text-[10px] font-extrabold text-white mt-0.5 block">{stat.val}</span>
+                        <div className="w-6 h-0.5 rounded-full mt-1" style={{ background: stat.accent }} />
+                    </div>
+                ))}
+            </div>
+
+            <div className="space-y-1.5 my-2">
+                {[
+                    { name: 'Booking & Schedule Module', badge: 'API Active' },
+                    { name: 'Client & Admin Dashboard', badge: 'Role Guard' },
+                ].map((row) => (
+                    <div
+                        key={row.name}
+                        className="flex items-center justify-between rounded-lg bg-white/[0.03] border border-white/10 px-2.5 py-1.5"
+                    >
+                        <span className="text-[8.5px] font-semibold text-white/85">{row.name}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#B600A8]/25 text-[#F3B6F0] text-[7px] font-bold">
+                            {row.badge}
+                        </span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+);
+
 const RedesignPreview = () => (
     <div className="w-full h-full bg-[#EAEAEF] relative overflow-hidden p-4 sm:p-5 flex items-center justify-between gap-3 text-[#0C0C0C]">
         {/* Left: Legacy screens */}
@@ -242,33 +296,87 @@ const SERVICES_DATA = [
     {
         id: 'website-development',
         title: 'Website Development',
-        subtitle: 'Business websites, portfolios and web applications.',
-        tag: 'Full-Stack & Frontend',
+        subtitle:
+            'Responsive business websites, portfolio sites, and focused landing pages built for speed, clarity, and enquiries.',
+        tag: 'Web & Landing Pages',
         serviceOption: 'Website Development',
-        Preview: WebsiteDevPreview,
+        projectsUrl: '/projects?category=frontend',
+        includes: [
+            'Responsive multi-device layouts',
+            'Business & landing page builds',
+            'Contact & WhatsApp enquiry flows',
+            'Fast performance & SEO structure',
+        ],
+        techs: ['React.js', 'Tailwind CSS', 'JavaScript', 'HTML5', 'CSS3'],
+        Preview: LandingPagePreview,
     },
     {
         id: 'ui-ux-design',
         title: 'UI/UX Design',
-        subtitle: 'Wireframes, prototypes and intuitive interfaces.',
-        tag: 'Figma & Interface Systems',
+        subtitle:
+            'Wireframes, interactive prototypes, and modern user interfaces crafted for clarity, trust, and smooth user journeys.',
+        tag: 'Figma & User Flows',
         serviceOption: 'UI/UX Design',
+        projectsUrl: '/projects?category=uiux',
+        includes: [
+            'User flow & sitemap planning',
+            'Wireframes & visual concepts',
+            'Interactive Figma prototypes',
+            'Reusable component systems',
+        ],
+        techs: ['Figma', 'UI Systems', 'Prototyping', 'Responsive Grids'],
         Preview: UiUxPreview,
     },
     {
-        id: 'landing-pages',
-        title: 'Landing Page Development',
-        subtitle: 'Clean, focused pages built to turn visitors into real enquiries.',
-        tag: 'Launches & Campaigns',
-        serviceOption: 'Landing Page Development',
-        Preview: LandingPagePreview,
+        id: 'full-stack-development',
+        title: 'Full-Stack Development',
+        subtitle:
+            'End-to-end web development connecting polished frontend interfaces with secure, scalable backend systems and databases.',
+        tag: 'Frontend + Backend',
+        serviceOption: 'Full-Stack Development',
+        projectsUrl: '/projects?category=fullstack',
+        includes: [
+            'REST API development',
+            'Database integration',
+            'Authentication',
+            'Admin dashboards',
+            'Backend business logic',
+        ],
+        techs: ['React.js', 'Node.js', 'Express', 'FastAPI', 'MongoDB', 'PostgreSQL', 'JWT'],
+        Preview: WebsiteDevPreview,
     },
     {
-        id: 'website-redesign',
-        title: 'Website Redesign',
-        subtitle: 'Updating outdated websites for better clarity, speed and customer trust.',
-        tag: 'Visual & UX Upgrade',
-        serviceOption: 'Website Redesign',
+        id: 'custom-web-applications',
+        title: 'Custom Web Applications',
+        subtitle:
+            'Tailored web applications built around custom business workflows, booking systems, client portals, and real-time data.',
+        tag: 'Tailored Platforms',
+        serviceOption: 'Custom Web Applications',
+        projectsUrl: '/projects?category=fullstack',
+        includes: [
+            'Role-based user & admin portals',
+            'Booking & workflow automation',
+            'Custom business dashboards',
+            'Cloud database sync & APIs',
+        ],
+        techs: ['React.js', 'TypeScript', 'Node.js', 'Firebase', 'MySQL', 'REST APIs'],
+        Preview: CustomWebAppsPreview,
+    },
+    {
+        id: 'website-maintenance-redesign',
+        title: 'Website Maintenance & Redesign',
+        subtitle:
+            'Modernizing outdated websites with cleaner UI/UX, responsive fixes, speed optimization, and ongoing backend upgrades.',
+        tag: 'Refresh & Support',
+        serviceOption: 'Website Maintenance & Redesign',
+        projectsUrl: '/projects?category=frontend',
+        includes: [
+            'Modern UI/UX & layout refresh',
+            'Mobile & speed optimization',
+            'Backend & database upgrades',
+            'Ongoing updates & bug fixes',
+        ],
+        techs: ['React.js', 'Tailwind CSS', 'Vite', 'Firebase', 'Git'],
         Preview: RedesignPreview,
     },
 ];
@@ -287,12 +395,12 @@ const ServicesSection = ({ onSelectService }) => {
     return (
         <section
             id="services"
-            className="w-full bg-[#0C0C0C] text-[#D7E2EA] relative z-10 py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.18)] overflow-hidden"
+            className="w-full bg-[#0C0C0C] text-[#D7E2EA] relative z-10 py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.18)] overflow-hidden [contain:layout_style]"
         >
-            {/* Subtle Ambient Purple/Pink Aura */}
+            {/* Pre-feathered Subtle Ambient Purple/Pink Aura */}
             <div
-                className="absolute top-[15%] right-[5%] w-[360px] h-[360px] rounded-full opacity-15 blur-[120px] pointer-events-none"
-                style={{ background: 'radial-gradient(circle, #B600A8 0%, transparent 70%)' }}
+                className="absolute top-[10%] right-[2%] w-[460px] h-[460px] rounded-full opacity-25 pointer-events-none transform-gpu"
+                style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.5) 0%, rgba(182,0,168,0.14) 42%, transparent 72%)' }}
             />
 
             <div className="max-w-7xl mx-auto relative z-10">
@@ -308,14 +416,16 @@ const ServicesSection = ({ onSelectService }) => {
                     </div>
 
                     <p className="text-sm sm:text-base text-white/65 max-w-md font-medium leading-relaxed">
-                        Thoughtful web development and UI/UX design tailored for startups, creators, and growing businesses.
+                        From custom business websites to full-stack web applications, we design and build digital products that work end-to-end.
                     </p>
                 </div>
 
-                {/* 2x2 Showcase Card Grid (matching reference visual layout) */}
+                {/* Showcase Card Grid (preserving original card frame & styling) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
                     {SERVICES_DATA.map((service, index) => {
                         const PreviewComponent = service.Preview;
+                        const isLastOddCard =
+                            SERVICES_DATA.length % 2 === 1 && index === SERVICES_DATA.length - 1;
                         return (
                             <motion.div
                                 key={service.id}
@@ -323,33 +433,106 @@ const ServicesSection = ({ onSelectService }) => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.15 }}
                                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                                onClick={() => handleServiceClick(service.serviceOption)}
-                                className="group cursor-pointer flex flex-col"
+                                className={`group flex flex-col ${
+                                    isLastOddCard ? 'md:col-span-2 md:w-[calc(50%-1rem)] lg:w-[calc(50%-1.25rem)] md:mx-auto' : ''
+                                }`}
                             >
                                 {/* Visual Preview Card */}
-                                <div className="w-full aspect-[16/10] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/10 group-hover:border-[#B600A8]/70 shadow-[0_20px_50px_rgba(0,0,0,0.45)] group-hover:shadow-[0_20px_55px_rgba(182,0,168,0.2)] transition-all duration-500 relative">
+                                <div
+                                    onClick={() => handleServiceClick(service.serviceOption)}
+                                    role="button"
+                                    tabIndex={0}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                            e.preventDefault();
+                                            handleServiceClick(service.serviceOption);
+                                        }
+                                    }}
+                                    aria-label={`Discuss ${service.title}`}
+                                    className="cursor-pointer w-full aspect-[16/10] rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/10 group-hover:border-[#B600A8]/70 shadow-[0_20px_50px_rgba(0,0,0,0.45)] group-hover:shadow-[0_20px_55px_rgba(182,0,168,0.2)] transition-all duration-500 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF007F]"
+                                >
                                     <PreviewComponent />
                                 </div>
 
-                                {/* Title + Subtitle below preview */}
-                                <div className="mt-4 sm:mt-5 flex items-start justify-between gap-4 px-1">
+                                {/* Title + Subtitle + Deliverables + Stack + CTAs below preview */}
+                                <div className="mt-4 sm:mt-5 flex flex-col gap-3.5 px-1 flex-1 justify-between">
                                     <div>
-                                        <div className="flex items-center gap-2.5 flex-wrap">
-                                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-[#FF007F] transition-colors">
-                                                {service.title}
-                                            </h3>
-                                            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60">
-                                                {service.tag}
-                                            </span>
+                                        <div className="flex items-start justify-between gap-4">
+                                            <div>
+                                                <div className="flex items-center gap-2.5 flex-wrap">
+                                                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-[#FF007F] transition-colors">
+                                                        {service.title}
+                                                    </h3>
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/60">
+                                                        {service.tag}
+                                                    </span>
+                                                </div>
+                                                <p className="text-sm text-white/65 font-medium mt-1.5 leading-relaxed">
+                                                    {service.subtitle}
+                                                </p>
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handleServiceClick(service.serviceOption)}
+                                                aria-label={`Select ${service.title} in contact form`}
+                                                className="w-9 h-9 rounded-full border border-white/15 bg-white/5 group-hover:bg-[#B600A8] group-hover:border-[#B600A8] flex items-center justify-center text-white/70 group-hover:text-white text-sm flex-shrink-0 transition-all duration-300 mt-0.5 cursor-pointer"
+                                            >
+                                                →
+                                            </button>
                                         </div>
-                                        <p className="text-sm text-white/60 font-medium mt-1 leading-relaxed">
-                                            {service.subtitle}
-                                        </p>
+
+                                        {/* What is included */}
+                                        <div className="mt-3.5 pt-3 border-t border-white/10">
+                                            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45 block mb-2">
+                                                What&apos;s Included
+                                            </span>
+                                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
+                                                {service.includes.map((item) => (
+                                                    <li
+                                                        key={item}
+                                                        className="flex items-center gap-1.5 text-[12px] text-white/80 font-medium"
+                                                    >
+                                                        <span className="text-[#FF007F] text-[10px] leading-none" aria-hidden="true">
+                                                            ✓
+                                                        </span>
+                                                        <span>{item}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+
+                                        {/* Relevant technologies */}
+                                        <div className="mt-3 flex flex-wrap gap-1.5">
+                                            {service.techs.map((tech) => (
+                                                <span
+                                                    key={tech}
+                                                    className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-white/70"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
                                     </div>
 
-                                    <span className="w-9 h-9 rounded-full border border-white/15 bg-white/5 group-hover:bg-[#B600A8] group-hover:border-[#B600A8] flex items-center justify-center text-white/70 group-hover:text-white text-sm flex-shrink-0 transition-all duration-300 mt-0.5">
-                                        →
-                                    </span>
+                                    {/* Dual CTAs: View Projects / Discuss Project */}
+                                    <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                                        <Link
+                                            to={service.projectsUrl}
+                                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-white text-[11px] font-bold uppercase tracking-wider transition-colors"
+                                        >
+                                            <span>View Projects</span>
+                                            <span aria-hidden="true">↗</span>
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleServiceClick(service.serviceOption)}
+                                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#B600A8] to-[#7621B0] hover:from-[#FF007F] hover:to-[#B600A8] text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-lg shadow-[#B600A8]/20"
+                                        >
+                                            <span>Discuss Project</span>
+                                            <span aria-hidden="true">→</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </motion.div>
                         );

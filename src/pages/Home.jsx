@@ -12,6 +12,7 @@ import { Navbar } from '../components/Navbar';
 import ResumeSection from '../components/ResumeSection';
 import FaqSection from '../components/FaqSection';
 import ContactSection from '../components/ContactSection';
+import FooterSection from '../components/FooterSection';
 
 const Home = () => {
     const { scrollY } = useScroll();
@@ -45,10 +46,11 @@ const Home = () => {
         }
     }, [location.hash]);
 
-    // 1. HERO PARALLAX (Active from 0 to 100vh scroll)
+    // 1. HERO PARALLAX (Active from 0 to 100vh scroll; hidden once completely scrolled out)
     const heroY = useTransform(scrollY, [0, vh], [0, vh * 0.4]);
     const heroOpacity = useTransform(scrollY, [0, vh], [1, 0]);
     const heroScale = useTransform(scrollY, [0, vh], [1, 0.9]);
+    const heroVisibility = useTransform(scrollY, (v) => (v > vh * 1.05 ? 'hidden' : 'visible'));
 
     // We removed the intensive About parallax because it caused lag alongside heavy background CSS orbs.
     // Native document flow is 60fps locked.
@@ -61,8 +63,8 @@ const Home = () => {
 
             {/* 1. HERO SECTION - Lowest Layer */}
             <motion.div
-                className="w-full relative z-0 origin-top h-[100vh]"
-                style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
+                className="w-full relative z-0 origin-top h-[100vh] will-change-transform"
+                style={{ y: heroY, opacity: heroOpacity, scale: heroScale, visibility: heroVisibility }}
             >
                 <HeroSection />
             </motion.div>
@@ -94,6 +96,9 @@ const Home = () => {
 
             {/* 9. CONTACT */}
             <ContactSection selectedService={selectedService} />
+
+            {/* 10. FOOTER */}
+            <FooterSection onSelectService={setSelectedService} />
 
         </main>
     );

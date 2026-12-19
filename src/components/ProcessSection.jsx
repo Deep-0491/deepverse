@@ -1,58 +1,58 @@
-import React, { useRef, useState } from 'react';
+import React, { memo, useCallback, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 const PROCESS_STEPS = [
     {
         number: '01',
         title: 'Discover',
-        tagline: 'We listen first and learn what your business actually needs.',
+        tagline: 'We start by understanding your business requirements, goals, and target users.',
         description:
-            'We start with a quick call or chat to understand your brand, your customers, and what you want your website to achieve.',
+            'Through a focused discovery discussion, we clarify your business requirements, core objectives, and target users so every design and technical decision serves a real purpose.',
         deliverable: 'Clear Project Brief',
     },
     {
         number: '02',
         title: 'Plan',
-        tagline: 'You get a clear page plan and timeline before anything starts.',
+        tagline: 'A clear blueprint covering pages, features, architecture, and timeline.',
         description:
-            'We outline the pages, sections, and features your visitors need so you know exactly what is being built and when it will be ready.',
-        deliverable: 'Page Map & Timeline',
+            'We outline the pages, core features, application architecture, and realistic delivery timeline so you know exactly what is being built and when each milestone ships.',
+        deliverable: 'Architecture & Timeline',
     },
     {
         number: '03',
         title: 'Design',
-        tagline: 'See how your site will look and feel before we build it.',
+        tagline: 'Wireframes, intuitive UI/UX, and responsive layouts tailored to your brand.',
         description:
-            'We craft clean layouts, colors, and mobile screens tailored to your brand, and refine them with your feedback until it feels right.',
-        deliverable: 'Visual Design & Previews',
+            'We design clean wireframes, user-friendly UI/UX flows, and responsive layouts across desktop and mobile, refining screens with your feedback before coding begins.',
+        deliverable: 'Wireframes & UI/UX',
     },
     {
         number: '04',
         title: 'Develop',
-        tagline: 'Turning approved designs into a fast, working website.',
+        tagline: 'Building responsive frontends paired with backend systems, APIs, and databases.',
         description:
-            'We build every page with clean code, smooth motion, and working contact or booking forms that feel effortless for your customers.',
-        deliverable: 'Working Website Build',
+            'We develop clean frontend interfaces alongside backend logic, REST APIs, database integration, and secure authentication so both websites and full-stack apps work seamlessly.',
+        deliverable: 'Frontend & Backend Build',
     },
     {
         number: '05',
         title: 'Test',
-        tagline: 'Checked across phones, tablets, and laptops.',
+        tagline: 'Thoroughly verifying UI, functionality, APIs, database flows, and responsiveness.',
         description:
-            'Before going live, we test every button, form, image, and screen size so your visitors never run into broken links or awkward layouts.',
-        deliverable: 'Device & Speed Check',
+            'Before launch, we test every UI screen, feature workflow, backend API endpoint, database integration, and mobile/desktop breakpoint to catch issues early.',
+        deliverable: 'QA & Device Check',
     },
     {
         number: '06',
         title: 'Launch',
-        tagline: 'Go live smoothly, with support when you need updates.',
+        tagline: 'Smooth deployment, domain configuration, and final handover with ongoing support.',
         description:
-            'We handle hosting, domain connection, and basic SEO setup so your site goes live cleanly, and stay available whenever you want changes.',
-        deliverable: 'Live Site & Support',
+            'We handle production deployment, custom domain setup, and final project handover cleanly, while staying available for future updates and maintenance.',
+        deliverable: 'Deploy & Handover',
     },
 ];
 
-const ProcessStepRow = ({ step, idx, isSelected, onFocusStep }) => {
+const ProcessStepRow = memo(({ step, idx, isSelected, onFocusStep }) => {
     const rowRef = useRef(null);
     const isLeft = idx % 2 === 0;
     const enterX = isLeft ? -60 : 60;
@@ -124,10 +124,14 @@ const ProcessStepRow = ({ step, idx, isSelected, onFocusStep }) => {
             </motion.div>
         </div>
     );
-};
+});
 
 const ProcessSection = () => {
     const [activeIndex, setActiveIndex] = useState(0);
+
+    const handleFocusStep = useCallback((idx) => {
+        setActiveIndex((prev) => (prev === idx ? prev : idx));
+    }, []);
 
     const handleStepJump = (idx, number) => {
         setActiveIndex(idx);
@@ -140,12 +144,12 @@ const ProcessSection = () => {
     return (
         <section
             id="process"
-            className="w-full bg-[#0C0C0C] text-[#D7E2EA] relative z-20 py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.2)] overflow-x-clip"
+            className="w-full bg-[#0C0C0C] text-[#D7E2EA] relative z-20 py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-[rgba(182,0,168,0.2)] overflow-x-clip [contain:layout_style]"
         >
-            {/* Ambient Glow */}
+            {/* Pre-feathered Ambient Glow */}
             <div
-                className="absolute top-[20%] left-[-5%] w-[360px] h-[360px] rounded-full opacity-15 blur-[130px] pointer-events-none"
-                style={{ background: 'radial-gradient(circle, #7621B0 0%, transparent 70%)' }}
+                className="absolute top-[15%] left-[-5%] w-[460px] h-[460px] rounded-full opacity-25 pointer-events-none transform-gpu"
+                style={{ background: 'radial-gradient(circle, rgba(118,33,176,0.55) 0%, rgba(118,33,176,0.16) 40%, transparent 72%)' }}
             />
 
             <div className="max-w-7xl mx-auto relative z-10">
@@ -172,7 +176,7 @@ const ProcessSection = () => {
                         transition={{ duration: 0.6 }}
                         className="text-sm sm:text-base text-white/65 max-w-md font-medium leading-relaxed"
                     >
-                        Working with us is simple and transparent. Here is how we take your website from a first idea to launch day.
+                        From the first idea to a fully functional digital experience, we follow a clear and transparent development process.
                     </motion.p>
                 </div>
 
@@ -217,7 +221,7 @@ const ProcessSection = () => {
                                 step={step}
                                 idx={idx}
                                 isSelected={idx === activeIndex}
-                                onFocusStep={setActiveIndex}
+                                onFocusStep={handleFocusStep}
                             />
                         ))}
                     </div>

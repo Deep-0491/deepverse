@@ -12,11 +12,28 @@ export const Magnet = ({
 
     useEffect(() => {
         let rafId = null;
+        let isVisible = true;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                isVisible = entry.isIntersecting;
+                if (!isVisible && ref.current) {
+                    ref.current.style.transition = inactiveTransition;
+                    ref.current.style.transform = 'translate3d(0px, 0px, 0)';
+                }
+            },
+            { threshold: 0 }
+        );
+
+        if (ref.current) {
+            observer.observe(ref.current);
+        }
 
         const handleMouseMove = (e) => {
+            if (!isVisible) return;
             if (rafId) cancelAnimationFrame(rafId);
             rafId = requestAnimationFrame(() => {
-                if (!ref.current) return;
+                if (!ref.current || !isVisible) return;
                 const { left, top, width, height } = ref.current.getBoundingClientRect();
                 const centerX = left + width / 2;
                 const centerY = top + height / 2;
@@ -35,6 +52,7 @@ export const Magnet = ({
 
         window.addEventListener("mousemove", handleMouseMove, { passive: true });
         return () => {
+            observer.disconnect();
             window.removeEventListener("mousemove", handleMouseMove);
             if (rafId) cancelAnimationFrame(rafId);
         };

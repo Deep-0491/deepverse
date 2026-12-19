@@ -7,7 +7,9 @@ export const HeroSection = () => {
     const scrollToSection = (id) => {
         const section = document.getElementById(id);
         if (section) {
-            section.scrollIntoView({ behavior: 'smooth' });
+            const targetEl = section.closest('.pin-spacer') || section;
+            const top = window.scrollY + targetEl.getBoundingClientRect().top;
+            window.scrollTo({ top, behavior: 'smooth' });
         }
     };
 
@@ -15,29 +17,29 @@ export const HeroSection = () => {
         <section id="hero" className="h-screen w-full flex flex-col relative overflow-x-clip px-6 md:px-10 bg-[#0C0C0C]">
 
             {/* Top Studio Positioning & Headlines */}
-            <div className="pt-20 sm:pt-24 md:pt-20 w-full flex flex-col items-center text-center relative z-40 pointer-events-none">
+            <div className="pt-18 sm:pt-24 md:pt-20 w-full flex flex-col items-center text-center relative z-40 pointer-events-none">
                 <FadeIn delay={0.1} y={16} className="pointer-events-auto flex flex-col items-center">
-                    <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/[0.04] mb-2.5 sm:mb-3">
+                    <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/[0.04] mb-2 sm:mb-3">
                         <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF007F]">
                             Welcome to DeepVerse
                         </span>
                         <span className="text-white/30 text-[10px] hidden sm:inline">•</span>
-                        <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D7E2EA]/75 hidden sm:inline">
-                            Web Development · UI/UX Design
+                        <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D7E2EA]/75 hidden sm:inline">
+                            Web Development · Full-Stack Solutions · UI/UX Design
                         </span>
                     </div>
 
-                    <h2 className="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight">
-                        Ideas into Digital Experiences.
+                    <h2 className="text-base sm:text-2xl md:text-3xl font-bold tracking-tight text-white leading-tight max-w-2xl">
+                        We Build Digital Experiences That Work.
                     </h2>
-                    <p className="text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-[#D7E2EA]/70 mt-1">
-                        Designed. Developed. Delivered.
+                    <p className="text-[10.5px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-[#D7E2EA]/70 mt-1">
+                        Designed. Developed. Engineered.
                     </p>
                 </FadeIn>
             </div>
 
             {/* Hero Giant Heading */}
-            <div className="flex-1 flex flex-col justify-center w-full relative z-10 -mt-6 sm:-mt-8">
+            <div className="flex-1 flex flex-col justify-center w-full relative z-10 -mt-8 sm:-mt-8">
                 <div className="overflow-hidden w-full">
                     <FadeIn delay={0.15} y={40} className="w-full">
                         <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[11vw] sm:text-[12vw] md:text-[13vw] lg:text-[14.5vw] relative z-40">
@@ -48,20 +50,26 @@ export const HeroSection = () => {
             </div>
 
             {/* Hero Portrait */}
-            <FadeIn delay={0.6} y={30} className="absolute left-1/2 -translate-x-1/2 z-30 w-[250px] sm:w-[350px] md:w-[430px] lg:w-[500px] top-[52%] -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-none">
+            <FadeIn delay={0.6} y={30} className="absolute left-1/2 -translate-x-1/2 z-30 w-[235px] sm:w-[350px] md:w-[430px] lg:w-[500px] top-[48%] -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-none">
                 <Magnet className="w-full pointer-events-auto flex items-end justify-center">
-                    <img src="/deepu-removebg-preview.png" alt="Deep Portrait" className="w-full h-auto object-cover" />
+                    <img
+                        src="/deepu-removebg-preview.png"
+                        alt="Deep Portrait"
+                        decoding="async"
+                        fetchPriority="high"
+                        className="w-full h-auto object-cover"
+                    />
                 </Magnet>
             </FadeIn>
 
             {/* Bottom Founder Intro (Left) & Dual CTAs (Right) */}
-            <div className="absolute bottom-4 sm:bottom-7 md:bottom-9 inset-x-0 px-6 md:px-10 z-40 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3.5 sm:gap-4 pointer-events-none">
-                <FadeIn delay={0.75} y={20} className="pointer-events-auto text-center sm:text-left max-w-[320px] sm:max-w-[215px] lg:max-w-[300px] xl:max-w-[350px]">
-                    <p className="text-[#D7E2EA]/85 text-[11px] sm:text-xs font-medium leading-relaxed">
-                        I&apos;m <span className="text-white font-semibold">Deep Varkute</span>, founder of DeepVerse. I combine web development and UI/UX design to create meaningful digital experiences.
+            <div className="absolute bottom-4 sm:bottom-7 md:bottom-9 inset-x-0 px-5 sm:px-6 md:px-10 z-40 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 sm:gap-4 pointer-events-none">
+                <FadeIn delay={0.75} y={20} className="pointer-events-auto text-center sm:text-left max-w-[340px] sm:max-w-[215px] lg:max-w-[280px] xl:max-w-[350px] sm:border-l-2 sm:border-[#B600A8] sm:pl-3.5">
+                    <p className="text-[#D7E2EA]/85 text-[10.5px] sm:text-[11.5px] font-medium leading-relaxed sm:text-justify">
+                        I&apos;m <span className="text-white font-semibold">Deep Varkute</span>, Founder of DeepVerse and a Full-Stack Developer with an interest in UI/UX design. I build responsive websites, functional web applications and thoughtful digital experiences.
                     </p>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B600A8] mt-1 sm:hidden">
-                        Web Development · UI/UX Design
+                    <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#B600A8] mt-1.5 sm:hidden">
+                        Web Development · Full-Stack Solutions · UI/UX Design
                     </p>
                 </FadeIn>
 
@@ -77,7 +85,7 @@ export const HeroSection = () => {
                             outlineOffset: '-3px'
                         }}
                     >
-                        Explore Our Work
+                        Explore Projects
                     </button>
 
                     <button

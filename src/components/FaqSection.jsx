@@ -3,34 +3,44 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const FAQ_ITEMS = [
     {
-        question: 'How does pricing work for a website or UI/UX project?',
+        question: 'What services does DeepVerse offer?',
         answer:
-            'Pricing depends on what your website needs, such as a focused landing page, a multi-page business website, or a custom web application. After a quick discussion about your goals and pages, we share a clear fixed quote upfront with no surprise costs.',
+            'DeepVerse offers five core services: Website Development, UI/UX Design, Full-Stack Development, Custom Web Applications, and Website Maintenance & Redesign. Whether you need a modern business website, a Figma prototype, or an end-to-end web application, every project is built around clarity and usability.',
     },
     {
-        question: 'How long does it take to design and launch a website?',
+        question: 'Do you develop full-stack web applications?',
         answer:
-            'A single landing page usually takes around 5 to 7 days once your content and direction are ready. Full business websites or custom React web applications typically take 2 to 4 weeks from planning to launch.',
+            'Yes. Alongside frontend websites built with React.js, Tailwind CSS, and modern JavaScript or TypeScript, DeepVerse develops complete full-stack web applications with backend server logic, API endpoints, databases, admin dashboards, and user workflows.',
     },
     {
-        question: 'How many design or content revisions are included?',
+        question: 'Can you build custom backend systems and APIs?',
         answer:
-            'We share design previews before writing production code so you can review layouts, colors, and text early. Reasonable feedback rounds are included at both the design and pre-launch testing stages.',
+            'Yes. We build structured REST APIs and custom backend business logic using Node.js, Express.js, and FastAPI to power booking flows, enquiry systems, admin management panels, and automated workflows tailored to your requirements.',
     },
     {
-        question: 'Do you help with maintenance and updates after launch?',
+        question: 'Can you integrate databases and authentication?',
         answer:
-            'Yes. Once your website goes live, we stay available for text or image updates, adding new sections, performance checks, and hosting support whenever you need changes.',
+            'Yes. We design and integrate databases including MongoDB, MySQL, PostgreSQL, and Firebase, paired with secure user authentication and role-based access control using JWT or Firebase Auth so user and business data stays organized and protected.',
     },
     {
-        question: 'What do you need from me before we start?',
+        question: 'How much does a website or web application cost?',
         answer:
-            'Just your business idea, any logo or brand colors you already use, and a couple of websites whose look you like. If your text or structure is not ready yet, we help organize it together during the discovery step.',
+            'Pricing depends on project scope, number of pages, UI/UX requirements, and whether backend APIs or database integrations are needed. After a brief discovery call about your goals, we share a clear fixed-scope quote upfront with no hidden charges.',
     },
     {
-        question: 'Can recruiters or teams also reach out for roles or collaborations?',
+        question: 'How long does a project take?',
         answer:
-            'Yes. Whether you are hiring for a Frontend or Full Stack Developer role, or want to collaborate on a software product, simply choose Job Opportunity or Collaboration in the contact form below.',
+            'A focused landing page or simple business website typically takes 5 to 10 days once content and direction are finalized. Multi-page websites or full-stack web applications with custom backend features usually take 2 to 5 weeks depending on complexity.',
+    },
+    {
+        question: 'Do you provide website maintenance?',
+        answer:
+            'Yes. After launch, we provide ongoing website maintenance, UI/UX refreshes, speed and mobile fixes, bug resolution, and backend or database feature upgrades whenever your business needs updates.',
+    },
+    {
+        question: 'How can I start a project with DeepVerse?',
+        answer:
+            'Use the Contact section below to select your enquiry type, service required, and share a brief description of your idea, or message directly on WhatsApp. We review your requirements and get back quickly to schedule a short discovery discussion.',
     },
 ];
 

@@ -1,11 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PROJECT_FILTERS, projectsData } from '../data/projects';
 import { CustomCursor } from '../components/CustomCursor';
 
 const AllProjects = () => {
-    const [activeFilter, setActiveFilter] = useState('all');
+    const [searchParams] = useSearchParams();
+    const initialCategory = searchParams.get('category');
+    const validFilter = PROJECT_FILTERS.some((f) => f.id === initialCategory) ? initialCategory : 'all';
+    const [activeFilter, setActiveFilter] = useState(validFilter);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (initialCategory && PROJECT_FILTERS.some((f) => f.id === initialCategory)) {
+            setActiveFilter(initialCategory);
+        }
+    }, [initialCategory]);
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -49,12 +58,16 @@ const AllProjects = () => {
                 {/* Editorial Title & Subtitle */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-black/10">
                     <div>
+                        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#B600A8] block mb-2">
+                            Selected Work
+                        </span>
                         <h1 className="font-sans font-semibold tracking-tight leading-none text-[clamp(3.2rem,7vw,92px)] text-[#0C0C0C]">
                             Projects.
                         </h1>
                     </div>
                     <p className="text-sm sm:text-base text-[#0C0C0C]/65 max-w-md font-medium leading-relaxed">
-                        A curated showcase divided for recruiters and clients: full-stack engineering builds alongside modern website design concepts.
+                        {PROJECT_FILTERS.find((f) => f.id === activeFilter)?.description ||
+                            'A collection of development projects, digital experiences and creative concepts.'}
                     </p>
                 </div>
 
@@ -95,9 +108,11 @@ const AllProjects = () => {
                                 </div>
                                 <span
                                     className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full flex-shrink-0 ${
-                                        project.category === 'developer'
+                                        project.category === 'frontend'
                                             ? 'bg-[#0C0C0C]/10 text-[#0C0C0C]'
-                                            : 'bg-[#B600A8]/15 text-[#B600A8]'
+                                            : project.category === 'fullstack'
+                                                ? 'bg-[#7621B0]/15 text-[#7621B0]'
+                                                : 'bg-[#B600A8]/15 text-[#B600A8]'
                                     }`}
                                 >
                                     {project.badge}

@@ -73,9 +73,9 @@ const ResumeSection = () => {
                         />
                     </div>
 
-                    {/* Ambient Background Effects - Retained strictly to Multiply for White */}
-                    <div className="absolute top-[10%] right-[10%] w-64 h-64 bg-[#B600A8] rounded-full mix-blend-multiply filter blur-3xl opacity-15 z-0 transform-gpu transition-opacity duration-700 group-hover:opacity-35 pointer-events-none"></div>
-                    <div className="absolute bottom-[20%] left-[5%] w-80 h-80 bg-[#FF007F] rounded-full mix-blend-multiply filter blur-3xl opacity-10 z-0 transform-gpu transition-opacity duration-700 group-hover:opacity-20 pointer-events-none"></div>
+                    {/* Pre-feathered Ambient Background Effects */}
+                    <div className="absolute top-[8%] right-[6%] w-72 h-72 rounded-full opacity-25 z-0 transform-gpu transition-opacity duration-700 group-hover:opacity-45 pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.55) 0%, transparent 70%)' }}></div>
+                    <div className="absolute bottom-[15%] left-[3%] w-80 h-80 rounded-full opacity-20 z-0 transform-gpu transition-opacity duration-700 group-hover:opacity-35 pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(255,0,127,0.5) 0%, transparent 70%)' }}></div>
 
                     {/* Vertical Side Text */}
                     <div className="absolute top-1/4 right-0 z-20 hidden lg:block select-none pointer-events-none">

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { projectsData } from '../data/projects';
+import { projectsData, CATEGORY_LABELS } from '../data/projects';
 import { CustomCursor } from '../components/CustomCursor';
 
 const ProjectDetail = () => {
@@ -82,12 +82,17 @@ const ProjectDetail = () => {
                     transition={{ duration: 0.5 }}
                     className="flex flex-col gap-5"
                 >
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <span className="text-[11px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-[#B600A8]/20 text-[#FF007F] border border-[#B600A8]/40">
-                            {project.badge}
+                            {project.projectType || project.badge}
                         </span>
+                        {project.scopeLabel && (
+                            <span className="text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-white/[0.04] text-white/80 border border-white/15">
+                                {project.scopeLabel}
+                            </span>
+                        )}
                         <span className="text-xs font-semibold uppercase tracking-widest text-white/50">
-                            {project.category === 'developer' ? 'Developer Projects' : 'Studio Projects'}
+                            {CATEGORY_LABELS[project.category] || 'Selected Work'}
                         </span>
                         <span className="text-white/25">•</span>
                         <span className="text-xs font-semibold uppercase tracking-widest text-white/50">
@@ -106,7 +111,7 @@ const ProjectDetail = () => {
                     {/* Primary Links & Metadata */}
                     <div className="flex flex-wrap items-center justify-between gap-6 pt-3 pb-6 border-b border-white/10">
                         <div className="flex flex-wrap items-center gap-3">
-                            {project.liveUrl && (
+                            {project.liveUrl ? (
                                 <a
                                     href={project.liveUrl}
                                     target="_blank"
@@ -119,8 +124,12 @@ const ProjectDetail = () => {
                                         outlineOffset: '-3px',
                                     }}
                                 >
-                                    Visit Live Site ↗
+                                    Live Demo ↗
                                 </a>
+                            ) : (
+                                <span className="rounded-full px-5 py-3 text-[11px] font-bold uppercase tracking-widest text-white/60 bg-white/[0.03] border border-white/15">
+                                    Live Demo: Concept / Local Demo
+                                </span>
                             )}
 
                             {project.githubUrl && (
@@ -130,7 +139,7 @@ const ProjectDetail = () => {
                                     rel="noopener noreferrer"
                                     className="rounded-full px-6 py-3 text-xs font-bold uppercase tracking-widest text-white bg-white/5 border border-white/20 hover:border-white/50 hover:bg-white/10 transition-all"
                                 >
-                                    GitHub Profile ↗
+                                    GitHub Repository ↗
                                 </a>
                             )}
 
@@ -163,42 +172,68 @@ const ProjectDetail = () => {
                     />
                 </motion.div>
 
-                {/* Project Deep-Dive Details */}
-                <section className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
-                    <div className="lg:col-span-7 space-y-8">
-                        <div>
-                            <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF007F] mb-2">
-                                Overview
+                {/* Project Case Study Details */}
+                <section className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                    {/* Left Column: Narrative & Architecture */}
+                    <div className="lg:col-span-7 space-y-6">
+                        <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-7">
+                            <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF007F] mb-2.5">
+                                Project Overview
                             </h2>
                             <p className="text-white/85 text-base leading-relaxed font-medium">
                                 {project.overview}
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
-                                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-2">
-                                    The Challenge
-                                </h3>
-                                <p className="text-sm text-white/75 leading-relaxed">
-                                    {project.challenge}
-                                </p>
+                        <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-7">
+                            <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#B600A8] mb-2.5">
+                                Problem / Objective
+                            </h2>
+                            <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed">
+                                {project.problemObjective || project.challenge}
+                            </p>
+                        </div>
+
+                        <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-7">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF007F]">
+                                    My Role &amp; Contributions
+                                </h2>
+                                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/75">
+                                    {project.role}
+                                </span>
                             </div>
-                            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
-                                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#B600A8] mb-2">
-                                    The Solution
-                                </h3>
-                                <p className="text-sm text-white/75 leading-relaxed">
-                                    {project.solution}
-                                </p>
-                            </div>
+                            {project.contributions && project.contributions.length > 0 ? (
+                                <ul className="space-y-2.5">
+                                    {project.contributions.map((item, idx) => (
+                                        <li key={idx} className="flex items-start gap-3 text-sm text-white/85 leading-relaxed">
+                                            <span className="text-[#FF007F] text-xs mt-1 flex-shrink-0" aria-hidden="true">
+                                                ▶
+                                            </span>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="text-sm text-white/80 leading-relaxed">{project.solution}</p>
+                            )}
+                        </div>
+
+                        <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-7">
+                            <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#B600A8] mb-2.5">
+                                Design Approach
+                            </h2>
+                            <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed">
+                                {project.designApproach || project.solution}
+                            </p>
                         </div>
                     </div>
 
+                    {/* Right Column: Key Features & Stack Breakdown */}
                     <div className="lg:col-span-5 space-y-6">
                         <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
                             <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF007F] mb-4">
-                                Key Highlights
+                                Key Features
                             </h2>
                             <ul className="space-y-3">
                                 {project.highlights.map((item, idx) => (
@@ -212,10 +247,10 @@ const ProjectDetail = () => {
 
                         <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
                             <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#B600A8] mb-4">
-                                Tech Stack
+                                Frontend Technologies
                             </h2>
                             <div className="flex flex-wrap gap-2">
-                                {project.techStack.map((tech) => (
+                                {(project.frontendTech || project.techStack).map((tech) => (
                                     <span
                                         key={tech}
                                         className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-white/90"
@@ -225,14 +260,37 @@ const ProjectDetail = () => {
                                 ))}
                             </div>
                         </div>
+
+                        {project.backendDatabase && project.backendDatabase.length > 0 && (
+                            <div className="bg-white/[0.03] border border-[#B600A8]/30 rounded-2xl p-6">
+                                <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF007F] mb-3">
+                                    Backend &amp; Database
+                                </h2>
+                                <div className="flex flex-wrap gap-2">
+                                    {project.backendDatabase.map((item) => (
+                                        <span
+                                            key={item}
+                                            className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#B600A8]/15 border border-[#B600A8]/35 text-[#F3B6F0]"
+                                        >
+                                            {item}
+                                        </span>
+                                    ))}
+                                </div>
+                                {project.backendNote && (
+                                    <p className="text-xs text-white/65 leading-relaxed mt-3">
+                                        {project.backendNote}
+                                    </p>
+                                )}
+                            </div>
+                        )}
                     </div>
                 </section>
 
-                {/* Project Gallery */}
+                {/* Screenshots */}
                 <section className="mt-16">
                     <div className="flex items-center justify-between mb-6">
                         <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF007F]">
-                            Visual Showcase
+                            Screenshots
                         </h2>
                         <span className="text-xs text-white/40 uppercase tracking-widest">
                             {project.gallery.length} Frames

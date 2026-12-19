@@ -6,6 +6,12 @@ import { PROJECT_FILTERS, projectsData } from '../data/projects';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const BADGE_STYLES = {
+    frontend: 'bg-[#0C0C0C]/90 text-white border border-white/15',
+    fullstack: 'bg-[#7621B0]/90 text-white border border-white/20',
+    uiux: 'bg-white/95 text-[#B600A8] border border-[#B600A8]/30',
+};
+
 const ProjectCardGSAP = ({ project, onExplore }) => (
     <div
         onClick={() => onExplore(project.slug)}
@@ -26,9 +32,7 @@ const ProjectCardGSAP = ({ project, onExplore }) => (
             <div className="absolute top-4 left-4 md:top-5 md:left-5 z-10 flex items-center gap-2">
                 <span
                     className={`px-3 py-1 rounded-full text-[10px] md:text-[11px] font-bold uppercase tracking-wider shadow-sm ${
-                        project.category === 'developer'
-                            ? 'bg-[#0C0C0C]/90 text-white border border-white/15'
-                            : 'bg-white/95 text-[#B600A8] border border-[#B600A8]/30'
+                        BADGE_STYLES[project.category] || BADGE_STYLES.frontend
                     }`}
                 >
                     {project.badge}
@@ -73,6 +77,11 @@ export const ProjectsSection = () => {
         if (activeFilter === 'all') return projectsData;
         return projectsData.filter((project) => project.category === activeFilter);
     }, [activeFilter]);
+
+    const activeFilterMeta = useMemo(
+        () => PROJECT_FILTERS.find((f) => f.id === activeFilter) || PROJECT_FILTERS[0],
+        [activeFilter]
+    );
 
     useLayoutEffect(() => {
         let refreshTimer = null;
@@ -151,41 +160,99 @@ export const ProjectsSection = () => {
             <div ref={scrollRef} className="flex h-full items-center gap-16 md:gap-28 pl-8 md:pl-24 pr-12 md:pr-24 w-max will-change-transform transform-gpu">
 
                 {/* 1. TITLE BLOCK + AUDIENCE FILTERS */}
-                <div className="flex-shrink-0 w-[82vw] sm:w-[70vw] md:w-[42vw] flex flex-col justify-center h-full pt-10">
+                <div className="flex-shrink-0 w-[82vw] sm:w-[70vw] md:w-[44vw] flex flex-col justify-center h-full pt-10">
                     <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#B600A8] mb-3">
                         Selected Work
                     </span>
                     <h2 className="font-sans font-medium tracking-tight leading-[0.9] text-[clamp(3.6rem,7vw,108px)] text-[#0C0C0C] -ml-1">
                         Projects
                     </h2>
-                    <p className="mt-5 text-sm sm:text-base text-[#0C0C0C]/65 max-w-md font-medium leading-relaxed">
-                        Switch between Studio Projects crafted for client delivery and Developer Projects demonstrating engineering depth.
+                    <p className="mt-4 text-sm sm:text-base text-[#0C0C0C]/70 max-w-md font-medium leading-relaxed">
+                        {activeFilterMeta.description}
                     </p>
 
-                    {/* Dual Audience Filter Tabs */}
-                    <div className="mt-6 flex flex-wrap items-center gap-2 max-w-lg">
-                        {PROJECT_FILTERS.map((filter) => {
-                            const isActive = activeFilter === filter.id;
-                            return (
-                                <button
-                                    key={filter.id}
-                                    type="button"
-                                    onClick={() => handleFilterChange(filter.id)}
-                                    className={`px-4 py-2 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider cursor-pointer transition-all duration-300 ${
-                                        isActive
-                                            ? 'bg-[#0C0C0C] text-white shadow-md'
-                                            : 'bg-white text-[#0C0C0C]/70 border border-black/15 hover:border-[#B600A8] hover:text-[#0C0C0C]'
-                                    }`}
-                                >
-                                    {filter.label}
-                                </button>
-                            );
-                        })}
+                    {/* 4 Interactive Category Filter Boxes (2x2 Grid) */}
+                    <div className="mt-6 grid grid-cols-2 gap-2.5 max-w-lg">
+                        <button
+                            type="button"
+                            onClick={() => handleFilterChange('all')}
+                            className={`text-left rounded-xl px-3.5 py-3 border transition-all cursor-pointer ${
+                                activeFilter === 'all'
+                                    ? 'bg-[#0C0C0C] text-white border-[#0C0C0C] shadow-md'
+                                    : 'bg-white/75 text-[#0C0C0C] border-black/10 hover:bg-white hover:border-[#0C0C0C]/40'
+                            }`}
+                        >
+                            <span className="block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">
+                                All Projects ({projectsData.length})
+                            </span>
+                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'all' ? 'text-white/70' : 'text-[#0C0C0C]/60'}`}>
+                                Full code &amp; design showcase.
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => handleFilterChange('frontend')}
+                            className={`text-left rounded-xl px-3.5 py-3 border transition-all cursor-pointer ${
+                                activeFilter === 'frontend'
+                                    ? 'bg-[#0C0C0C] text-white border-[#0C0C0C] shadow-md'
+                                    : 'bg-white/75 text-[#0C0C0C] border-black/10 hover:bg-white hover:border-[#0C0C0C]/40'
+                            }`}
+                        >
+                            <span className="block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">
+                                Frontend (3)
+                            </span>
+                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'frontend' ? 'text-white/70' : 'text-[#0C0C0C]/60'}`}>
+                                Websites &amp; responsive UIs.
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => handleFilterChange('fullstack')}
+                            className={`text-left rounded-xl px-3.5 py-3 border transition-all cursor-pointer ${
+                                activeFilter === 'fullstack'
+                                    ? 'bg-[#7621B0] text-white border-[#7621B0] shadow-md'
+                                    : 'bg-white/75 text-[#0C0C0C] border-black/10 hover:bg-white hover:border-[#7621B0]/50'
+                            }`}
+                        >
+                            <span className={`block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap ${activeFilter === 'fullstack' ? 'text-white' : 'text-[#7621B0]'}`}>
+                                Full-Stack (3)
+                            </span>
+                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'fullstack' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
+                                APIs, logic &amp; databases.
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => handleFilterChange('uiux')}
+                            className={`text-left rounded-xl px-3.5 py-3 border transition-all cursor-pointer ${
+                                activeFilter === 'uiux'
+                                    ? 'bg-[#B600A8] text-white border-[#B600A8] shadow-md'
+                                    : 'bg-white/75 text-[#0C0C0C] border-black/10 hover:bg-white hover:border-[#B600A8]/50'
+                            }`}
+                        >
+                            <span className={`block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap ${activeFilter === 'uiux' ? 'text-white' : 'text-[#B600A8]'}`}>
+                                UI/UX (3)
+                            </span>
+                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'uiux' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
+                                Flows &amp; interface design.
+                            </span>
+                        </button>
+                    </div>
+
+                    {/* Engaging Explore Hook above View All Projects */}
+                    <div className="mt-6 flex items-center gap-2.5 text-xs font-medium text-[#0C0C0C]/70 max-w-lg">
+                        <span className="w-2 h-2 rounded-full bg-[#B600A8] flex-shrink-0" />
+                        <span>
+                            Scroll to glide through projects, or click any card for the full breakdown.
+                        </span>
                     </div>
 
                     <Link
                         to="/projects"
-                        className="mt-8 md:mt-10 uppercase tracking-widest text-xs font-bold text-[#0C0C0C]/55 hover:text-[#0C0C0C] border-b border-black/20 hover:border-black pb-1 inline-block w-max transition-colors"
+                        className="mt-4 uppercase tracking-widest text-xs font-bold text-[#0C0C0C]/60 hover:text-[#0C0C0C] border-b border-black/20 hover:border-black pb-1 inline-block w-max transition-colors"
                     >
                         View All Projects ({projectsData.length}) →
                     </Link>
