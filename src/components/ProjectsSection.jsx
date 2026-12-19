@@ -15,9 +15,9 @@ const BADGE_STYLES = {
 const ProjectCardGSAP = ({ project, onExplore }) => (
     <div
         onClick={() => onExplore(project.slug)}
-        className="project-card flex-shrink-0 w-[85vw] sm:w-[70vw] md:w-[58vw] lg:w-[44vw] flex flex-col group cursor-pointer justify-center h-full will-change-transform"
+        className="project-card flex-shrink-0 w-[85vw] sm:w-[70vw] md:w-[58vw] lg:w-[44vw] flex flex-col group cursor-pointer justify-start h-[64vh] min-h-[440px] max-h-[590px] will-change-transform"
     >
-        <div className="w-full relative overflow-hidden rounded-[20px] md:rounded-[30px] shadow-xl bg-gray-200 aspect-[16/10] transform-gpu">
+        <div className="w-full flex-shrink-0 relative overflow-hidden rounded-[20px] md:rounded-[30px] shadow-xl bg-gray-200 aspect-[16/10] transform-gpu">
             <img
                 src={project.imgUrl}
                 alt={project.name}
@@ -44,12 +44,12 @@ const ProjectCardGSAP = ({ project, onExplore }) => (
                 View
             </div>
         </div>
-        <div className="mt-6 md:mt-8 flex flex-col sm:flex-row justify-between items-start sm:items-end w-full gap-4 px-2">
-            <div>
-                <h3 className="text-[clamp(1.6rem,2.8vw,2.75rem)] font-medium tracking-tight text-[#0C0C0C]">
+        <div className="mt-5 md:mt-6 flex flex-col sm:flex-row justify-between items-start w-full gap-4 px-2">
+            <div className="min-w-0 flex-1">
+                <h3 className="text-[clamp(1.35rem,2.4vw,2.35rem)] font-medium tracking-tight leading-[1.15] text-[#0C0C0C]">
                     {project.name}
                 </h3>
-                <p className="mt-1.5 text-[#0C0C0C]/60 font-medium max-w-sm text-sm sm:text-base leading-relaxed">
+                <p className="mt-1.5 text-[#0C0C0C]/60 font-medium max-w-md text-sm sm:text-base leading-relaxed line-clamp-2">
                     {project.shortDescription}
                 </p>
             </div>
@@ -59,7 +59,7 @@ const ProjectCardGSAP = ({ project, onExplore }) => (
                     e.stopPropagation();
                     onExplore(project.slug);
                 }}
-                className="uppercase tracking-widest text-[#0C0C0C]/65 hover:text-[#B600A8] text-xs font-bold border-b border-[#0C0C0C]/20 hover:border-[#B600A8] pb-1 transition-all whitespace-nowrap cursor-pointer"
+                className="uppercase tracking-widest text-[#0C0C0C]/65 hover:text-[#B600A8] text-xs font-bold border-b border-[#0C0C0C]/20 hover:border-[#B600A8] pb-1 mt-1 sm:mt-2 transition-all whitespace-nowrap cursor-pointer flex-shrink-0"
             >
                 Explore Project <span className="ml-1">→</span>
             </button>
@@ -200,7 +200,7 @@ export const ProjectsSection = () => {
                             }`}
                         >
                             <span className="block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">
-                                Frontend (3)
+                                Frontend ({projectsData.filter((p) => p.category === 'frontend').length})
                             </span>
                             <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'frontend' ? 'text-white/70' : 'text-[#0C0C0C]/60'}`}>
                                 Websites &amp; responsive UIs.
@@ -217,7 +217,7 @@ export const ProjectsSection = () => {
                             }`}
                         >
                             <span className={`block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap ${activeFilter === 'fullstack' ? 'text-white' : 'text-[#7621B0]'}`}>
-                                Full-Stack (3)
+                                Full-Stack ({projectsData.filter((p) => p.category === 'fullstack').length})
                             </span>
                             <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'fullstack' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
                                 APIs, logic &amp; databases.
@@ -234,7 +234,7 @@ export const ProjectsSection = () => {
                             }`}
                         >
                             <span className={`block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap ${activeFilter === 'uiux' ? 'text-white' : 'text-[#B600A8]'}`}>
-                                UI/UX (3)
+                                UI/UX ({projectsData.filter((p) => p.category === 'uiux').length})
                             </span>
                             <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'uiux' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
                                 Flows &amp; interface design.

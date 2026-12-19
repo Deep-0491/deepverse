@@ -1,3 +1,17 @@
+import devopsCoverHeroImg from '../assets/projects/devops-club/01-cover-hero.jpg';
+import devopsHomeRedHatImg from '../assets/projects/devops-club/02-home-redhat.jpg';
+import devopsAboutPrinciplesImg from '../assets/projects/devops-club/03-about-principles.png';
+import devopsEventsBrochuresImg from '../assets/projects/devops-club/04-events-brochures.jpg';
+import devopsConnectPageImg from '../assets/projects/devops-club/05-connect-page.png';
+import devopsBulletinsPageImg from '../assets/projects/devops-club/06-bulletins-page.png';
+import devopsHackathonsPageImg from '../assets/projects/devops-club/07-hackathons-page.png';
+import devopsFooterSectionImg from '../assets/projects/devops-club/08-footer-section.png';
+import codeArmourCoverImg from '../assets/projects/codearmour-ai/01-cover-home.jpg';
+import codeArmourHomeImg from '../assets/projects/codearmour-ai/02-home-why-detect.png';
+import codeArmourScannerImg from '../assets/projects/codearmour-ai/03-scanner-results.jpg';
+import codeArmourHistoryImg from '../assets/projects/codearmour-ai/04-scan-history.png';
+import codeArmourAboutImg from '../assets/projects/codearmour-ai/05-about-workflow.jpg';
+
 export const PROJECT_FILTERS = [
     {
         id: 'all',
@@ -33,56 +47,168 @@ export const projectsData = [
     // ==========================================
     {
         slug: 'apsit-devops-club',
-        name: 'APSIT DevOps Club Website',
-        category: 'frontend',
-        projectType: 'Frontend Project',
-        scopeLabel: 'Team Contribution',
-        badge: 'Frontend Project · Team',
+        name: 'APSIT DevOps Club – Official Website',
+        category: 'fullstack',
+        projectType: 'Full-Stack Web Development',
+        scopeLabel: 'Team Collaborator',
+        badge: 'Full-Stack · Team',
         audience: 'Recruiter',
         year: '2025',
-        role: 'Frontend Developer (Club Web Team)',
+        role: 'Collaborator · Frontend & Firebase Integration',
         shortDescription:
-            'Official club platform with responsive React UI, reusable components, and Firebase registration integration.',
+            'Official digital platform for the APSIT DevOps Club featuring club initiatives, events, hackathons, bulletins, and dynamic admin content management.',
         overview:
-            'Contributed as part of the APSIT DevOps Club web team to launch the official club website used to showcase technical events, club initiatives, and live hackathon registrations.',
+            'An official digital platform for the APSIT DevOps Club, created to showcase club information, events, hackathons and bulletins. It also provides an administrative interface for managing dynamic website content.',
         problemObjective:
-            'The club needed a fast, mobile-friendly web portal to present club activities cleanly and support smooth event registrations for students without broken mobile forms.',
+            'The club needed a centralized online presence where students can explore technical events, annual brochures, hackathons, and bulletins while allowing authorized team members to keep content updated.',
         challenge:
             'The club needed an accessible, mobile-friendly portal to present club events cleanly while handling live registration forms without lag.',
         solution:
-            'Developed modular React UI components styled with Tailwind CSS and integrated Firebase form persistence for smooth mobile and desktop access.',
+            'Developed responsive React.js interface sections paired with Firebase integration and dynamic content flows across Events, Hackathons, Bulletins, and Connect pages.',
         contributions: [
-            'Developed responsive React.js section layouts and reusable Tailwind CSS UI components',
-            'Implemented frontend form validation and connected event registration forms to Firebase',
-            'Tested mobile and desktop breakpoints across event pages supporting 60+ live hackathon registrations',
+            'Collaborated within the APSIT DevOps Club web team on frontend website development using React.js and Tailwind CSS',
+            'Contributed to React UI components, responsive page layouts, and Connect / registration form flows integrated with Firebase',
+            'Helped verify multi-device layouts and registration submissions across desktop and mobile viewports',
         ],
         designApproach:
-            'Used a clean modular component structure with readable event cards, high-contrast typography, and clear registration touch targets tailored for students opening links on mobile.',
+            'Structured around a crisp engineering grid aesthetic with high-contrast navy-and-white typography, section index markers (01), and clean navigation between Home, About, Events, Connect, Bulletins, Hackathons, and Admin.',
         highlights: [
-            'Responsive React.js UI with modular, reusable section components',
-            'Frontend-to-Firebase integration supporting 60+ hackathon registrations',
-            'Clean event schedules and mobile-friendly navigation layout',
+            'Club Information & Red Hat Academy Partnership Showcase',
+            'Events Showcase with Search, Feedback & Annual Brochures',
+            'Dedicated Hackathons & Bulletins / Announcements Pages',
+            'Connect & Enquiry Form Flows with Firebase Integration',
+            'Administrative Interface for Managing Events, Hackathons & Bulletins',
         ],
         frontendTech: ['React.js', 'Tailwind CSS', 'JavaScript'],
-        backendDatabase: ['Firebase (Registration Data & Form Persistence)'],
-        backendNote: 'Connected club frontend registration forms directly to Firebase for reliable real-time submission storage.',
-        techStack: ['React.js', 'Tailwind CSS', 'JavaScript', 'Firebase'],
-        liveUrl: 'https://devopsclub.apsit.edu.in/',
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop',
+        backendDatabase: ['Firebase'],
+        toolsTech: ['Git', 'GitHub', 'Vercel'],
+        backendNote: 'Firebase integration supports dynamic club data and event registration/form persistence.',
+        techStack: ['React.js', 'Tailwind CSS', 'JavaScript', 'Firebase', 'Vercel'],
+        liveUrl: 'https://devopsapsit.vercel.app/',
+        githubUrl: 'https://github.com/vinay-suryarao/DevOps',
+        imgUrl: devopsCoverHeroImg,
         gallery: [
             {
-                url: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Frontend Component Architecture & Event Showcase',
+                id: 'cover-hero',
+                section: 'Cover & Homepage Hero',
+                url: devopsCoverHeroImg,
+                caption: 'Homepage Hero — Navigation bar, DevOps Club introduction, Events/Connect CTAs, and CI/CD ticker.',
             },
             {
-                url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Hackathon Registration Flow & Community Hub',
+                id: 'home-redhat',
+                section: 'Homepage Showcase',
+                url: devopsHomeRedHatImg,
+                caption: 'Homepage Showcase — APSIT Red Hat Academy premier academic partnership & program highlights.',
             },
             {
-                url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Responsive Layout Across Devices',
+                id: 'about-principles',
+                section: 'About Page',
+                url: devopsAboutPrinciplesImg,
+                caption: 'About Page — Club guiding principles covering Vision, Mission, and Core Values.',
+            },
+            {
+                id: 'events-brochures',
+                section: 'Events Page',
+                url: devopsEventsBrochuresImg,
+                caption: 'Events Page — Event search, feedback prompt, and annual brochure & magazine downloads.',
+            },
+            {
+                id: 'connect-page',
+                section: 'Connect Page',
+                url: devopsConnectPageImg,
+                caption: 'Connect Page — Official email, WhatsApp, Instagram, LinkedIn channels, and Send a Message form.',
+            },
+            {
+                id: 'bulletins-page',
+                section: 'Bulletins Page',
+                url: devopsBulletinsPageImg,
+                caption: 'Bulletins Page — DevOps announcements interface with title search and date filtering.',
+            },
+            {
+                id: 'hackathons-page',
+                section: 'Hackathons Page',
+                url: devopsHackathonsPageImg,
+                caption: 'Hackathons Page — Dedicated upcoming hackathons schedule and event presentation.',
+            },
+            {
+                id: 'footer-section',
+                section: 'Footer Architecture',
+                url: devopsFooterSectionImg,
+                caption: 'Footer — Quick links, club contact details, GitHub/LinkedIn network links, and Back to Top.',
+            },
+        ],
+    },
+    {
+        slug: 'codearmour-ai',
+        name: 'CodeArmour AI',
+        category: 'fullstack',
+        projectType: 'AI-Powered Application Security | Static Application Security Testing (SAST)',
+        scopeLabel: 'Frontend & UI/UX Contribution',
+        badge: 'Full-Stack · AI Security',
+        audience: 'Recruiter',
+        year: '2025',
+        role: 'Frontend Developer & UI/UX Designer',
+        shortDescription:
+            'AI-powered Static Application Security Testing platform designed to analyze source code and identify potential security vulnerabilities using deep learning.',
+        overview:
+            'CodeArmour AI focuses on improving source code security through AI-assisted vulnerability analysis. Users can enter code or upload a file, select a programming language, run a security scan and review the resulting findings with severity levels. The platform also provides scan history to access previously analyzed code submissions.',
+        problemObjective:
+            'Developers need an accessible interface to paste or upload source code, inspect potential security vulnerabilities with clear severity indicators, and track past scans without complex CLI setup.',
+        challenge:
+            'Presenting code editing, multi-language scanning controls, severity-ranked findings, and cloud scan history in one intuitive security workflow.',
+        solution:
+            'Helped shape the user-facing React + Tailwind interface pairing a Monaco-based code scanner with clear severity buckets, English/Hindi language support, Light/Dark themes, and structured history tracking.',
+        contributions: [
+            'Contributed to frontend interface development using React.',
+            'Worked on UI components and visual presentation.',
+            'Focused on interface usability and user experience.',
+            'Contributed to the design and frontend experience of the platform.',
+        ],
+        designApproach:
+            'Focused on clear visual hierarchy, high-contrast dark security aesthetics with focused red severity accents, intuitive editor-to-results split layout, and bilingual English/Hindi + Light/Dark theme accessibility.',
+        highlights: [
+            'Code Editor powered by Monaco Editor & File Upload',
+            'Multiple Programming Language Selection & Security Scanning',
+            'Severity-Based Vulnerability Findings (Critical, High, Medium, Low, Info)',
+            'Cloud-Based Scan History Management with Refresh & Clear Controls',
+            'English & Hindi Interface alongside Light & Dark Theme Support',
+        ],
+        frontendTech: ['React', 'Tailwind CSS', 'Monaco Editor'],
+        backendDatabase: ['FastAPI', 'Firebase / Cloud Firestore'],
+        techStack: ['React', 'Tailwind CSS', 'Monaco Editor', 'FastAPI', 'CodeBERT', 'PyTorch', 'Firebase'],
+        liveUrl: 'https://code-armour-ai.vercel.app/',
+        githubUrl: null,
+        imgUrl: codeArmourCoverImg,
+        gallery: [
+            {
+                id: 'home-hero',
+                section: 'Home Page · Hero & Navigation',
+                url: codeArmourCoverImg,
+                caption: 'Home Hero — AI-Powered Security Scanner introduction, navigation bar, Start Scanning CTA, and Learn More entry.',
+            },
+            {
+                id: 'home-overview',
+                section: 'Home Page · Capabilities & Vulnerabilities',
+                url: codeArmourHomeImg,
+                caption: 'Platform Overview — Why CodeArmour AI? pillars and supported vulnerability categories.',
+            },
+            {
+                id: 'scanner-results',
+                section: 'Security Scanner & Analysis Results',
+                url: codeArmourScannerImg,
+                caption: 'Security Scanner — Monaco code editor, language selection, Upload/Clear/Scan Code actions, and SQL Injection & Hardcoded Credentials findings.',
+            },
+            {
+                id: 'scan-history',
+                section: 'Cloud Scan History',
+                url: codeArmourHistoryImg,
+                caption: 'Scan History — Previously scanned files with timestamps, language, line counts, severity counts, Refresh, and Clear History.',
+            },
+            {
+                id: 'about-workflow',
+                section: 'About & Workflow Architecture',
+                url: codeArmourAboutImg,
+                caption: 'About CodeArmour AI — Three-step Input Code → AI Analysis → Get Results workflow and full Technology Stack.',
             },
         ],
     },

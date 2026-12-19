@@ -3,6 +3,8 @@ import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { projectsData, CATEGORY_LABELS } from '../data/projects';
 import { CustomCursor } from '../components/CustomCursor';
+import DevOpsClubCaseStudy from '../components/DevOpsClubCaseStudy';
+import CodeArmourCaseStudy from '../components/CodeArmourCaseStudy';
 
 const ProjectDetail = () => {
     const { slug } = useParams();
@@ -33,6 +35,26 @@ const ProjectDetail = () => {
 
     const nextProject = projectsData[(currentIndex + 1) % projectsData.length];
     const prevProject = projectsData[(currentIndex - 1 + projectsData.length) % projectsData.length];
+
+    if (project.slug === 'apsit-devops-club') {
+        return (
+            <DevOpsClubCaseStudy
+                project={project}
+                prevProject={prevProject}
+                nextProject={nextProject}
+            />
+        );
+    }
+
+    if (project.slug === 'codearmour-ai') {
+        return (
+            <CodeArmourCaseStudy
+                project={project}
+                prevProject={prevProject}
+                nextProject={nextProject}
+            />
+        );
+    }
 
     return (
         <main className="min-h-screen bg-[#0C0C0C] text-[#D7E2EA] font-sans relative overflow-x-clip">
