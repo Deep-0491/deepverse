@@ -13,6 +13,8 @@ const AllProjects = () => {
     useEffect(() => {
         if (initialCategory && PROJECT_FILTERS.some((f) => f.id === initialCategory)) {
             setActiveFilter(initialCategory);
+        } else {
+            setActiveFilter('all');
         }
     }, [initialCategory]);
 
@@ -95,24 +97,30 @@ const AllProjects = () => {
                 {/* Browser-Framed Project Grid */}
                 <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                     {filteredProjects.map((project) => (
-                        <Link
+                        <article
                             key={project.slug}
-                            to={`/projects/${project.slug}`}
-                            className="bg-white rounded-[22px] p-3.5 border border-black/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group"
+                            className={`bg-white rounded-[22px] p-3.5 border shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group ${
+                                project.isFeatured ? 'border-[#B600A8]/45 ring-1 ring-[#B600A8]/20' : 'border-black/10'
+                            }`}
                         >
                             {/* Browser-style card top bar */}
-                            <div className="flex items-center justify-between px-2 pb-3 text-xs">
+                            <div className="flex items-center justify-between px-2 pb-3 text-xs gap-2">
                                 <div className="flex items-center gap-2 min-w-0">
-                                    <span className="font-bold text-[#0C0C0C] truncate">{project.name}</span>
-                                    <span className="text-[#0C0C0C]/40 font-semibold">/{project.year}</span>
+                                    <Link
+                                        to={`/projects/${project.slug}`}
+                                        className="font-bold text-[#0C0C0C] hover:text-[#B600A8] truncate transition-colors"
+                                    >
+                                        {project.name}
+                                    </Link>
+                                    <span className="text-[#0C0C0C]/40 font-semibold flex-shrink-0">/{project.year}</span>
                                 </div>
                                 <span
                                     className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full flex-shrink-0 ${
-                                        project.category === 'frontend'
-                                            ? 'bg-[#0C0C0C]/10 text-[#0C0C0C]'
+                                        project.isFeatured
+                                            ? 'bg-gradient-to-r from-[#7621B0] via-[#B600A8] to-[#FF007F] text-white'
                                             : project.category === 'fullstack'
                                                 ? 'bg-[#7621B0]/15 text-[#7621B0]'
-                                                : 'bg-[#B600A8]/15 text-[#B600A8]'
+                                                : 'bg-[#0C0C0C]/10 text-[#0C0C0C]'
                                     }`}
                                 >
                                     {project.badge}
@@ -120,38 +128,76 @@ const AllProjects = () => {
                             </div>
 
                             {/* Cover Image */}
-                            <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-gray-200 relative">
+                            <Link
+                                to={`/projects/${project.slug}`}
+                                className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-gray-200 relative block"
+                            >
                                 <img
                                     src={project.imgUrl}
-                                    alt={project.name}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                    alt={`${project.name} screenshot`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                                 />
                                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
-                            </div>
+                            </Link>
 
-                            {/* Info & CTA */}
+                            {/* Info, Tech Stack & Actions */}
                             <div className="px-2 pt-4 pb-2 flex flex-col flex-grow justify-between gap-4">
-                                <p className="text-xs sm:text-sm text-[#0C0C0C]/65 font-medium leading-relaxed">
-                                    {project.shortDescription}
-                                </p>
+                                <div className="space-y-3">
+                                    <p className="text-xs sm:text-sm text-[#0C0C0C]/65 font-medium leading-relaxed line-clamp-3">
+                                        {project.shortDescription}
+                                    </p>
 
-                                <div className="flex items-center justify-between pt-2 border-t border-black/5">
                                     <div className="flex flex-wrap gap-1.5">
-                                        {project.techStack.slice(0, 2).map((tech) => (
+                                        {project.techStack.slice(0, 5).map((tech) => (
                                             <span
                                                 key={tech}
-                                                className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#f5f5f5] text-[#0C0C0C]/70"
+                                                className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#f5f5f5] text-[#0C0C0C]/75"
                                             >
                                                 {tech}
                                             </span>
                                         ))}
+                                        {project.techStack.length > 5 && (
+                                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-black/5 text-[#0C0C0C]/55">
+                                                +{project.techStack.length - 5}
+                                            </span>
+                                        )}
                                     </div>
-                                    <span className="text-xs font-bold uppercase tracking-wider text-[#0C0C0C] group-hover:text-[#B600A8] transition-colors">
-                                        Explore →
-                                    </span>
+                                </div>
+
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-black/5">
+                                    <div className="flex items-center gap-2">
+                                        {project.liveUrl && (
+                                            <a
+                                                href={project.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0C0C0C] text-white hover:bg-[#B600A8] transition-colors"
+                                            >
+                                                Live Demo ↗
+                                            </a>
+                                        )}
+                                        {project.githubUrl && (
+                                            <a
+                                                href={project.githubUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-black/15 text-[#0C0C0C]/80 hover:border-black/45 hover:text-[#0C0C0C] transition-colors"
+                                            >
+                                                GitHub ↗
+                                            </a>
+                                        )}
+                                    </div>
+                                    <Link
+                                        to={`/projects/${project.slug}`}
+                                        className="text-xs font-bold uppercase tracking-wider text-[#0C0C0C] hover:text-[#B600A8] transition-colors"
+                                    >
+                                        View Project →
+                                    </Link>
                                 </div>
                             </div>
-                        </Link>
+                        </article>
                     ))}
                 </div>
             </section>

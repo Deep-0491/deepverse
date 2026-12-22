@@ -507,7 +507,7 @@ const DevOpsClubCaseStudy = ({ project, prevProject, nextProject }) => {
                         </div>
 
                         <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed">
-                            I contributed as a <strong className="text-white">collaborator on the APSIT DevOps Club web development team</strong> rather than the founder or sole developer of the platform. My verified work focused on frontend implementation in React.js and Firebase integration:
+                            I contributed as a <strong className="text-white">club team member on the APSIT DevOps Club platform</strong>—progressing through <strong className="text-white">Volunteer, Student Coordinator, and Photography &amp; Cinematography Head</strong>—rather than as founder or sole developer of the entire system. My website contributions focused on:
                         </p>
 
                         <ul className="space-y-2.5">

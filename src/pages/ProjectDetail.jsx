@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { projectsData, CATEGORY_LABELS } from '../data/projects';
 import { CustomCursor } from '../components/CustomCursor';
 import DevOpsClubCaseStudy from '../components/DevOpsClubCaseStudy';
@@ -9,13 +9,31 @@ import CodeArmourCaseStudy from '../components/CodeArmourCaseStudy';
 const ProjectDetail = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
+    const [lightboxIndex, setLightboxIndex] = useState(null);
 
     const currentIndex = projectsData.findIndex((p) => p.slug === slug);
     const project = currentIndex >= 0 ? projectsData[currentIndex] : null;
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'instant' });
+        setLightboxIndex(null);
     }, [slug]);
+
+    const galleryLength = project?.gallery?.length || 0;
+    useEffect(() => {
+        if (lightboxIndex === null || !galleryLength) return;
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                setLightboxIndex(null);
+            } else if (e.key === 'ArrowRight') {
+                setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % galleryLength));
+            } else if (e.key === 'ArrowLeft') {
+                setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + galleryLength) % galleryLength));
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [lightboxIndex, galleryLength]);
 
     if (!project) {
         return (
@@ -190,7 +208,7 @@ const ProjectDetail = () => {
                     <img
                         src={project.imgUrl}
                         alt={project.name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                     />
                 </motion.div>
 
@@ -321,21 +339,30 @@ const ProjectDetail = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {project.gallery.map((frame, idx) => (
-                            <div
+                            <button
                                 key={idx}
-                                className="rounded-2xl overflow-hidden bg-[#151515] border border-white/10 flex flex-col group"
+                                type="button"
+                                onClick={() => setLightboxIndex(idx)}
+                                className="rounded-2xl overflow-hidden bg-[#151515] border border-white/10 hover:border-[#B600A8]/60 flex flex-col group text-left cursor-pointer transition-colors"
                             >
-                                <div className="aspect-[16/10] overflow-hidden">
+                                <div className="aspect-[16/10] w-full overflow-hidden bg-[#0A0B10] relative">
                                     <img
                                         src={frame.url}
                                         alt={`${project.name} - ${frame.caption}`}
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        loading="lazy"
+                                        decoding="async"
+                                        className={`w-full h-full ${
+                                            frame.isMobile ? 'object-contain py-1.5' : 'object-cover object-top'
+                                        } group-hover:scale-105 transition-transform duration-700`}
                                     />
                                 </div>
-                                <div className="px-4 py-3 border-t border-white/5">
+                                <div className="px-4 py-3 border-t border-white/5 flex items-center justify-between gap-2 w-full">
                                     <p className="text-xs font-medium text-white/75">{frame.caption}</p>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-white/40 group-hover:text-[#FF007F] flex-shrink-0">
+                                        ⤢
+                                    </span>
                                 </div>
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </section>
@@ -367,6 +394,75 @@ const ProjectDetail = () => {
                     </Link>
                 </nav>
             </article>
+
+            {/* Full-Size Screenshot Lightbox */}
+            <AnimatePresence>
+                {lightboxIndex !== null && project.gallery[lightboxIndex] && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setLightboxIndex(null)}
+                        className="fixed inset-0 z-[130] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${project.name} screenshot preview`}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.2 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="w-full max-w-5xl rounded-2xl bg-[#121016] border border-white/20 overflow-hidden shadow-2xl flex flex-col"
+                        >
+                            <div className="px-4 sm:px-6 py-3 bg-[#1A1722] border-b border-white/10 flex items-center justify-between gap-4">
+                                <span className="text-xs font-bold uppercase tracking-widest text-[#FF007F]">
+                                    {project.name} ({lightboxIndex + 1}/{project.gallery.length})
+                                </span>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setLightboxIndex((lightboxIndex - 1 + project.gallery.length) % project.gallery.length)
+                                        }
+                                        aria-label="Previous screenshot"
+                                        className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-white cursor-pointer"
+                                    >
+                                        ←
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setLightboxIndex((lightboxIndex + 1) % project.gallery.length)}
+                                        aria-label="Next screenshot"
+                                        className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-white cursor-pointer"
+                                    >
+                                        →
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setLightboxIndex(null)}
+                                        aria-label="Close screenshot preview"
+                                        className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 text-white flex items-center justify-center text-xs cursor-pointer"
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="bg-[#090B10] max-h-[75vh] overflow-auto flex items-center justify-center p-3">
+                                <img
+                                    src={project.gallery[lightboxIndex].url}
+                                    alt={project.gallery[lightboxIndex].caption}
+                                    className="max-w-full h-auto max-h-[70vh] object-contain mx-auto"
+                                />
+                            </div>
+                            <div className="px-5 py-3 border-t border-white/10 text-xs sm:text-sm text-white/80 font-medium">
+                                {project.gallery[lightboxIndex].caption}
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </main>
     );
 };

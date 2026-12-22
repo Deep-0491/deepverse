@@ -9,63 +9,128 @@ gsap.registerPlugin(ScrollTrigger);
 const BADGE_STYLES = {
     frontend: 'bg-[#0C0C0C]/90 text-white border border-white/15',
     fullstack: 'bg-[#7621B0]/90 text-white border border-white/20',
-    uiux: 'bg-white/95 text-[#B600A8] border border-[#B600A8]/30',
+    featured: 'bg-gradient-to-r from-[#7621B0] via-[#B600A8] to-[#FF007F] text-white border border-white/25',
 };
 
-const ProjectCardGSAP = ({ project, onExplore }) => (
-    <div
-        onClick={() => onExplore(project.slug)}
-        className="project-card flex-shrink-0 w-[85vw] sm:w-[70vw] md:w-[58vw] lg:w-[44vw] flex flex-col group cursor-pointer justify-start h-[64vh] min-h-[440px] max-h-[590px] will-change-transform"
-    >
-        <div className="w-full flex-shrink-0 relative overflow-hidden rounded-[20px] md:rounded-[30px] shadow-xl bg-gray-200 aspect-[16/10] transform-gpu">
-            <img
-                src={project.imgUrl}
-                alt={project.name}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform"
-            />
-            {/* Dark overlay on hover */}
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+const ProjectCardGSAP = ({ project, onExplore }) => {
+    const visibleTechs = (project.techStack || []).slice(0, 4);
+    const extraTechCount = Math.max((project.techStack || []).length - visibleTechs.length, 0);
 
-            {/* Category / Concept Label */}
-            <div className="absolute top-4 left-4 md:top-5 md:left-5 z-10 flex items-center gap-2">
-                <span
-                    className={`px-3 py-1 rounded-full text-[10px] md:text-[11px] font-bold uppercase tracking-wider shadow-sm ${
-                        BADGE_STYLES[project.category] || BADGE_STYLES.frontend
-                    }`}
-                >
-                    {project.badge}
-                </span>
-            </div>
-
-            {/* Fake cursor / View button on hover over image */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-white/95 rounded-full flex items-center justify-center font-bold text-xs uppercase tracking-widest scale-0 group-hover:scale-100 transition-transform duration-300 shadow-xl pointer-events-none text-[#0C0C0C]">
-                View
-            </div>
-        </div>
-        <div className="mt-5 md:mt-6 flex flex-col sm:flex-row justify-between items-start w-full gap-4 px-2">
-            <div className="min-w-0 flex-1">
-                <h3 className="text-[clamp(1.35rem,2.4vw,2.35rem)] font-medium tracking-tight leading-[1.15] text-[#0C0C0C]">
-                    {project.name}
-                </h3>
-                <p className="mt-1.5 text-[#0C0C0C]/60 font-medium max-w-md text-sm sm:text-base leading-relaxed line-clamp-2">
-                    {project.shortDescription}
-                </p>
-            </div>
-            <button
-                type="button"
-                onClick={(e) => {
-                    e.stopPropagation();
-                    onExplore(project.slug);
-                }}
-                className="uppercase tracking-widest text-[#0C0C0C]/65 hover:text-[#B600A8] text-xs font-bold border-b border-[#0C0C0C]/20 hover:border-[#B600A8] pb-1 mt-1 sm:mt-2 transition-all whitespace-nowrap cursor-pointer flex-shrink-0"
+    return (
+        <div
+            onClick={() => onExplore(project.slug)}
+            className="project-card flex-shrink-0 w-[85vw] sm:w-[70vw] md:w-[58vw] lg:w-[44vw] flex flex-col group cursor-pointer justify-start h-[72vh] min-h-[490px] max-h-[650px] will-change-transform"
+        >
+            <div
+                className={`w-full flex-shrink-0 relative overflow-hidden rounded-[20px] md:rounded-[30px] shadow-xl bg-gray-200 aspect-[16/10] transform-gpu ${
+                    project.isFeatured ? 'ring-2 ring-[#B600A8]/55 shadow-[0_20px_50px_rgba(182,0,168,0.18)]' : ''
+                }`}
             >
-                Explore Project <span className="ml-1">→</span>
-            </button>
+                <img
+                    src={project.imgUrl}
+                    alt={`${project.name} - ${project.projectType || project.badge}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] will-change-transform"
+                />
+                {/* Dark overlay on hover */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
+
+                {/* Category / Featured Label */}
+                <div className="absolute top-4 left-4 md:top-5 md:left-5 z-10 flex items-center gap-2">
+                    <span
+                        className={`px-3 py-1 rounded-full text-[10px] md:text-[11px] font-bold uppercase tracking-wider shadow-sm ${
+                            project.isFeatured
+                                ? BADGE_STYLES.featured
+                                : BADGE_STYLES[project.category] || BADGE_STYLES.frontend
+                        }`}
+                    >
+                        {project.badge}
+                    </span>
+                </div>
+
+                {/* Fake cursor / View button on hover over image */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-white/95 rounded-full flex items-center justify-center font-bold text-xs uppercase tracking-widest scale-0 group-hover:scale-100 transition-transform duration-300 shadow-xl pointer-events-none text-[#0C0C0C]">
+                    View
+                </div>
+            </div>
+
+            <div className="mt-4 md:mt-5 flex flex-col justify-between flex-1 w-full gap-3 px-2 min-h-0">
+                <div>
+                    <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="text-[clamp(1.3rem,2.3vw,2.2rem)] font-medium tracking-tight leading-[1.15] text-[#0C0C0C] truncate">
+                            {project.name}
+                        </h3>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#0C0C0C]/45 whitespace-nowrap flex-shrink-0">
+                            {project.projectType}
+                        </span>
+                    </div>
+                    <p className="mt-1 text-[#0C0C0C]/65 font-medium text-xs sm:text-sm leading-relaxed line-clamp-2">
+                        {project.shortDescription}
+                    </p>
+
+                    {/* Verified Technology Badges */}
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                        {visibleTechs.map((tech) => (
+                            <span
+                                key={tech}
+                                className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-[#0C0C0C]/80"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                        {extraTechCount > 0 && (
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 text-[#0C0C0C]/55">
+                                +{extraTechCount} more
+                            </span>
+                        )}
+                    </div>
+                </div>
+
+                {/* Live Demo, Verified GitHub & View Project Links */}
+                <div className="pt-2 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                        {project.liveUrl && (
+                            <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`Open live demo for ${project.name}`}
+                                className="text-[11px] font-extrabold uppercase tracking-wider text-white bg-[#0C0C0C] hover:bg-[#B600A8] px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
+                            >
+                                Live Demo ↗
+                            </a>
+                        )}
+                        {project.githubUrl && (
+                            <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`Open GitHub repository for ${project.name}`}
+                                className="text-[11px] font-bold uppercase tracking-wider text-[#0C0C0C]/75 hover:text-[#0C0C0C] border border-black/15 hover:border-black/40 bg-white px-3 py-1.5 rounded-full transition-colors whitespace-nowrap"
+                            >
+                                GitHub ↗
+                            </a>
+                        )}
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onExplore(project.slug);
+                        }}
+                        className="uppercase tracking-widest text-[#0C0C0C]/75 hover:text-[#B600A8] text-xs font-bold border-b border-[#0C0C0C]/25 hover:border-[#B600A8] pb-0.5 transition-all whitespace-nowrap cursor-pointer flex-shrink-0"
+                    >
+                        View Project <span className="ml-1">→</span>
+                    </button>
+                </div>
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 export const ProjectsSection = () => {
     const sectionRef = useRef(null);
@@ -171,8 +236,8 @@ export const ProjectsSection = () => {
                         {activeFilterMeta.description}
                     </p>
 
-                    {/* 4 Interactive Category Filter Boxes (2x2 Grid) */}
-                    <div className="mt-6 grid grid-cols-2 gap-2.5 max-w-lg">
+                    {/* 3 Interactive Category Filter Boxes */}
+                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-xl">
                         <button
                             type="button"
                             onClick={() => handleFilterChange('all')}
@@ -186,24 +251,7 @@ export const ProjectsSection = () => {
                                 All Projects ({projectsData.length})
                             </span>
                             <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'all' ? 'text-white/70' : 'text-[#0C0C0C]/60'}`}>
-                                Full code &amp; design showcase.
-                            </span>
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => handleFilterChange('frontend')}
-                            className={`text-left rounded-xl px-3.5 py-3 border transition-all cursor-pointer ${
-                                activeFilter === 'frontend'
-                                    ? 'bg-[#0C0C0C] text-white border-[#0C0C0C] shadow-md'
-                                    : 'bg-white/75 text-[#0C0C0C] border-black/10 hover:bg-white hover:border-[#0C0C0C]/40'
-                            }`}
-                        >
-                            <span className="block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">
-                                Frontend ({projectsData.filter((p) => p.category === 'frontend').length})
-                            </span>
-                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'frontend' ? 'text-white/70' : 'text-[#0C0C0C]/60'}`}>
-                                Websites &amp; responsive UIs.
+                                Featured portfolio work.
                             </span>
                         </button>
 
@@ -220,24 +268,24 @@ export const ProjectsSection = () => {
                                 Full-Stack ({projectsData.filter((p) => p.category === 'fullstack').length})
                             </span>
                             <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'fullstack' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
-                                APIs, logic &amp; databases.
+                                Auth, DBs &amp; cloud apps.
                             </span>
                         </button>
 
                         <button
                             type="button"
-                            onClick={() => handleFilterChange('uiux')}
+                            onClick={() => handleFilterChange('frontend')}
                             className={`text-left rounded-xl px-3.5 py-3 border transition-all cursor-pointer ${
-                                activeFilter === 'uiux'
+                                activeFilter === 'frontend'
                                     ? 'bg-[#B600A8] text-white border-[#B600A8] shadow-md'
                                     : 'bg-white/75 text-[#0C0C0C] border-black/10 hover:bg-white hover:border-[#B600A8]/50'
                             }`}
                         >
-                            <span className={`block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap ${activeFilter === 'uiux' ? 'text-white' : 'text-[#B600A8]'}`}>
-                                UI/UX ({projectsData.filter((p) => p.category === 'uiux').length})
+                            <span className={`block text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap ${activeFilter === 'frontend' ? 'text-white' : 'text-[#B600A8]'}`}>
+                                Frontend ({projectsData.filter((p) => p.category === 'frontend').length})
                             </span>
-                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'uiux' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
-                                Flows &amp; interface design.
+                            <span className={`block text-[10.5px] mt-0.5 leading-snug ${activeFilter === 'frontend' ? 'text-white/80' : 'text-[#0C0C0C]/60'}`}>
+                                Brand websites &amp; UI.
                             </span>
                         </button>
                     </div>

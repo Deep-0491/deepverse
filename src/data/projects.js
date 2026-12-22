@@ -1,3 +1,22 @@
+import apnaHomeDesktopImg from '../assets/projects/apnabasket/home-desktop.png';
+import apnaShopCatalogImg from '../assets/projects/apnabasket/shop-catalog.png';
+import apnaProductDetailImg from '../assets/projects/apnabasket/product-detail.png';
+import apnaCartGuestImg from '../assets/projects/apnabasket/cart-guest.png';
+import apnaMobileResponsiveImg from '../assets/projects/apnabasket/mobile-responsive.png';
+
+import fitflowHomeDesktopImg from '../assets/projects/fitflow/home-desktop.png';
+import fitflowProgramsDesktopImg from '../assets/projects/fitflow/programs-desktop.png';
+import fitflowTrainersDesktopImg from '../assets/projects/fitflow/trainers-desktop.png';
+import fitflowMembershipDesktopImg from '../assets/projects/fitflow/membership-desktop.png';
+import fitflowMobileResponsiveImg from '../assets/projects/fitflow/mobile-responsive.png';
+
+import savoreHomeDesktopImg from '../assets/projects/savore/home-desktop.png';
+import savoreStoryDesktopImg from '../assets/projects/savore/story-desktop.png';
+import savoreMenuDesktopImg from '../assets/projects/savore/menu-desktop.png';
+import savoreGalleryDesktopImg from '../assets/projects/savore/gallery-desktop.png';
+import savoreReservationsDesktopImg from '../assets/projects/savore/reservations-desktop.png';
+import savoreMobileResponsiveImg from '../assets/projects/savore/mobile-responsive.png';
+
 import devopsCoverHeroImg from '../assets/projects/devops-club/01-cover-hero.jpg';
 import devopsHomeRedHatImg from '../assets/projects/devops-club/02-home-redhat.jpg';
 import devopsAboutPrinciplesImg from '../assets/projects/devops-club/03-about-principles.png';
@@ -6,6 +25,7 @@ import devopsConnectPageImg from '../assets/projects/devops-club/05-connect-page
 import devopsBulletinsPageImg from '../assets/projects/devops-club/06-bulletins-page.png';
 import devopsHackathonsPageImg from '../assets/projects/devops-club/07-hackathons-page.png';
 import devopsFooterSectionImg from '../assets/projects/devops-club/08-footer-section.png';
+
 import codeArmourCoverImg from '../assets/projects/codearmour-ai/01-cover-home.jpg';
 import codeArmourHomeImg from '../assets/projects/codearmour-ai/02-home-why-detect.png';
 import codeArmourScannerImg from '../assets/projects/codearmour-ai/03-scanner-results.jpg';
@@ -16,59 +36,274 @@ export const PROJECT_FILTERS = [
     {
         id: 'all',
         label: 'All Projects',
-        description: 'Selected work across frontend engineering, full-stack web apps, and UI/UX design.',
-    },
-    {
-        id: 'frontend',
-        label: 'Frontend',
-        description: 'Responsive websites, component systems, and clean user-facing builds.',
+        description: 'Selected work across full-stack engineering and frontend web concepts.',
     },
     {
         id: 'fullstack',
         label: 'Full-Stack',
-        description: 'End-to-end applications powered by backend APIs, logic, and databases.',
+        description: 'End-to-end applications powered by authentication, APIs, cloud databases, and admin tooling.',
     },
     {
-        id: 'uiux',
-        label: 'UI/UX',
-        description: 'User journeys, wireframes, and interface design concepts and case studies.',
+        id: 'frontend',
+        label: 'Frontend',
+        description: 'Responsive brand websites, interactive showcases, and modern UI engineering.',
     },
 ];
 
 export const CATEGORY_LABELS = {
-    frontend: 'Frontend Projects',
-    fullstack: 'Full-Stack Projects',
-    uiux: 'UI/UX Projects',
+    frontend: 'Frontend Development',
+    fullstack: 'Full-Stack Development',
 };
 
 export const projectsData = [
     // ==========================================
-    // FRONTEND PROJECTS
+    // 1. APNABASKET (Primary Full-Stack Featured Project)
+    // ==========================================
+    {
+        slug: 'apnabasket',
+        name: 'ApnaBasket',
+        category: 'fullstack',
+        projectType: 'Full-Stack Development',
+        scopeLabel: 'Featured Full-Stack Demo',
+        badge: 'Full-Stack · Featured',
+        isFeatured: true,
+        audience: 'Recruiter & Client',
+        year: '2026',
+        role: 'Full-Stack Developer',
+        shortDescription:
+            'A single-store grocery e-commerce and Click & Collect platform featuring customer authentication, product browsing, product variants, shopping cart, wishlist, pickup scheduling, order management and a comprehensive admin dashboard.',
+        overview:
+            'ApnaBasket is a portfolio/software demonstration application modeled as a single-store grocery e-commerce and Click & Collect platform. Customers can authenticate, browse categorized groceries, select product variants, manage a shopping cart and wishlist, schedule store pickup slots, and place simulated Pay at Store orders alongside an admin dashboard for store management.',
+        problemObjective:
+            'Build a cohesive single-store Click & Collect grocery software demo demonstrating end-to-end customer ordering state, pickup scheduling, Cloud Firestore synchronization, and administrative product and order workflows.',
+        challenge:
+            'Synchronizing multi-variant catalog browsing, persistent cart and wishlist state, pickup slot scheduling, and admin order tracking across Firebase and Cloudflare edge infrastructure.',
+        solution:
+            'Engineered a TypeScript React frontend using Zustand and React Router backed by Firebase Authentication, Cloud Firestore, and Cloudflare Workers deployed on Cloudflare Pages with simulated Pay at Store checkout.',
+        contributions: [
+            'Developed the customer storefront, variant selector, cart, wishlist, and Click & Collect pickup scheduling interface in React, TypeScript, and Tailwind CSS',
+            'Integrated Firebase Authentication and Cloud Firestore for user sessions, catalog products, wishlist persistence, and order management',
+            'Built admin dashboard workflows for single-store product and order management, paired with Cloudflare Workers & Cloudflare Pages deployment',
+        ],
+        designApproach:
+            'Structured a clear grocery storefront hierarchy with visual category browsing, instant variant switching, persistent cart visibility, and mobile-responsive layouts across desktop and phone viewports.',
+        highlights: [
+            'Single-store Click & Collect grocery demo with simulated Pay at Store checkout',
+            'Customer authentication, product variants, persistent shopping cart, and wishlist',
+            'Pickup scheduling and customer order tracking backed by Cloud Firestore',
+            'Admin dashboard for catalog, inventory, and order management workflows',
+        ],
+        frontendTech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'React Router'],
+        backendDatabase: ['Firebase Authentication', 'Cloud Firestore', 'Cloudflare Workers', 'Cloudflare Pages'],
+        backendNote:
+            'Uses Firebase Authentication and Cloud Firestore for auth/data storage alongside Cloudflare Workers & Cloudflare Pages; checkout is simulated Pay at Store for portfolio demonstration.',
+        techStack: [
+            'React',
+            'TypeScript',
+            'Vite',
+            'Tailwind CSS',
+            'Firebase Authentication',
+            'Cloud Firestore',
+            'Cloudflare Workers',
+            'Cloudflare Pages',
+            'Zustand',
+            'React Router',
+        ],
+        liveUrl: 'https://apnabasket.pages.dev',
+        githubUrl: 'https://github.com/Deep-0491/apnabasket',
+        imgUrl: apnaHomeDesktopImg,
+        gallery: [
+            {
+                url: apnaHomeDesktopImg,
+                caption: 'Desktop Homepage — Single-Store Grocery Storefront & Categories',
+            },
+            {
+                url: apnaShopCatalogImg,
+                caption: 'Shop Catalog — Product Grid, Filtering & Browsing',
+            },
+            {
+                url: apnaProductDetailImg,
+                caption: 'Product Detail — Variant Selection & Item Information',
+            },
+            {
+                url: apnaCartGuestImg,
+                caption: 'Cart Workflow — Shopping Bag & Simulated Pay at Store Click & Collect Flow',
+            },
+            {
+                url: apnaMobileResponsiveImg,
+                caption: 'Mobile Responsive View — Adaptive Storefront on Small Screens',
+                isMobile: true,
+            },
+        ],
+    },
+
+    // ==========================================
+    // 2. FITFLOW STRENGTH CLUB (Frontend Development)
+    // ==========================================
+    {
+        slug: 'fitflow-strength-club',
+        name: 'FitFlow Strength Club',
+        category: 'frontend',
+        projectType: 'Frontend Development',
+        scopeLabel: 'Frontend Concept Showcase',
+        badge: 'Frontend Development',
+        audience: 'Client & Recruiter',
+        year: '2026',
+        role: 'Frontend Developer & UI Designer',
+        shortDescription:
+            'A modern fitness club website concept showcasing a fitness-focused digital experience with responsive layouts and visually engaging sections.',
+        overview:
+            'FitFlow Strength Club is a frontend website concept for a strength and conditioning studio, built with dark obsidian surfaces, crimson lighting accents, training zone showcases, a coaching collective, interactive membership billing toggles, a filterable gallery lightbox, and client-side enquiry modals.',
+        problemObjective:
+            'Present high-energy gym branding, training tracks, trainer spotlights, and transparent membership billing comparisons in one fast, responsive frontend showcase.',
+        challenge:
+            'Organizing multiple fitness programs, sample coach profiles, pricing cadences, and media galleries on a dark interface without cluttering desktop or mobile viewports.',
+        solution:
+            'Built a modular React and TypeScript interface styled with Tailwind CSS v4 and Framer Motion, adding interactive Monthly/Quarterly/Yearly pricing calculators, gallery category filters, and Zod-validated client-side demo enquiry forms.',
+        contributions: [
+            'Built the multi-section dark fitness UI using React, TypeScript, Vite, and Tailwind CSS',
+            'Implemented smooth section animations with Framer Motion, gallery category filters, lightbox viewing, and Member Portal preview / Membership Enquiry UI dialogs',
+            'Added client-side form validation with React Hook Form and Zod for the concept enquiry form',
+        ],
+        designApproach:
+            'Paired bold display typography (Oswald, Space Grotesk, Inter, Manrope) with obsidian surfaces (#090909 / #111111) and crisp crimson (#E32636) accents to highlight training zones and membership tiers cleanly.',
+        highlights: [
+            'Training zones, specialized fitness tracks, and sample coaching collective cards',
+            'Interactive Monthly / Quarterly / Yearly membership billing switcher & enquiry UI modal',
+            'Filterable 9-item Visual Atmosphere gallery with full-screen lightbox',
+            'Client-side validated demo contact form (React Hook Form + Zod, frontend-only showcase)',
+        ],
+        frontendTech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'React Hook Form', 'Zod'],
+        backendDatabase: [],
+        backendNote: '',
+        techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'React Hook Form', 'Zod'],
+        liveUrl: 'https://fitflow-strength-club.vercel.app/',
+        githubUrl: 'https://github.com/Deep-0491/FitFlow-Strength-Club',
+        imgUrl: fitflowHomeDesktopImg,
+        gallery: [
+            {
+                url: fitflowHomeDesktopImg,
+                caption: 'Homepage Hero (1440×1000) — Shape Your Dream Body & Training Zones',
+            },
+            {
+                url: fitflowProgramsDesktopImg,
+                caption: 'Training Architecture — Specialized Fitness Programs Showcase',
+            },
+            {
+                url: fitflowTrainersDesktopImg,
+                caption: 'Coaching Collective — Trainer Profiles & Specialties',
+            },
+            {
+                url: fitflowMembershipDesktopImg,
+                caption: 'Membership Plans — Interactive Billing Cycle Comparison',
+            },
+            {
+                url: fitflowMobileResponsiveImg,
+                caption: 'Mobile Responsive Layout (390×844) — Compact Navigation & Hero',
+                isMobile: true,
+            },
+        ],
+    },
+
+    // ==========================================
+    // 3. SAVORÉ RESTAURANT (Frontend Development)
+    // ==========================================
+    {
+        slug: 'savore-restaurant',
+        name: 'SAVORÉ Restaurant',
+        category: 'frontend',
+        projectType: 'Frontend Development',
+        scopeLabel: 'Frontend Concept Showcase',
+        badge: 'Frontend Development',
+        audience: 'Client & Recruiter',
+        year: '2026',
+        role: 'Frontend Developer & UI Designer',
+        shortDescription:
+            'A visually engaging restaurant website concept designed to showcase restaurant branding, food presentation, menu browsing and a refined user experience.',
+        overview:
+            'SAVORÉ Restaurant is a modern dining website concept crafted around warm ivory tones, editorial serif typography, live multilingual switching (English, Hindi, Marathi), a categorized signature menu, chef tasting courses, a gallery lightbox, and a client-side table reservation UI/demo form.',
+        problemObjective:
+            'Deliver an inviting editorial hospitality experience where visitors can switch languages seamlessly, filter seasonal dishes cleanly, explore culinary photography, and preview a reservation UI across desktop and mobile.',
+        challenge:
+            'Balancing fine-dining visual storytelling, 3-language content switching, multi-category menu browsing, and interactive form validation inside a purely frontend codebase.',
+        solution:
+            'Developed a React and TypeScript interface with Tailwind CSS v4, Framer Motion transitions, Context-driven EN/हिन्दी/मराठी translations, interactive dish/gallery filters, and a Zod-validated frontend reservation UI/demo.',
+        contributions: [
+            'Built the editorial dining experience using React, TypeScript, Vite, Tailwind CSS, and Framer Motion',
+            'Implemented live English, Hindi, and Marathi switching, Signature Menu category filtering, Chef Tasting course selector, and Visual Archive lightbox',
+            'Created the frontend table reservation UI/demo with client-side React Hook Form and Zod validation',
+        ],
+        designApproach:
+            'Combined warm linen (#F6F3EC) and charcoal (#141311) contrast surfaces with brushed gold (#B8924E) accents and Cormorant Garamond + Plus Jakarta Sans + Noto Devanagari typography.',
+        highlights: [
+            'Live multilingual UI switcher across English, Hindi (हिन्दी), and Marathi (मराठी)',
+            'Categorized 12-item Signature Menu (Starters, Main Course, Desserts, Beverages) & Chef Tasting Table',
+            '6-frame Visual Archive with interactive keyboard-accessible lightbox',
+            'Frontend-only Table Reservation UI/Demo with React Hook Form + Zod validation',
+        ],
+        frontendTech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'React Hook Form', 'Zod'],
+        backendDatabase: [],
+        backendNote: '',
+        techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'React Hook Form', 'Zod'],
+        liveUrl: 'https://savor-restaurant-website.vercel.app/',
+        githubUrl: 'https://github.com/Deep-0491/SAVOR-RESTAURANT-WEBSITE',
+        imgUrl: savoreHomeDesktopImg,
+        gallery: [
+            {
+                url: savoreHomeDesktopImg,
+                caption: 'Homepage Hero (1440×1000) — SAVORÉ Dining Showcase & Language Switcher',
+            },
+            {
+                url: savoreStoryDesktopImg,
+                caption: 'Our Story & Philosophy — Culinary Heritage & Studio Highlights',
+            },
+            {
+                url: savoreMenuDesktopImg,
+                caption: 'Signature Menu — Category Tabs & Seasonal Dish Cards',
+            },
+            {
+                url: savoreGalleryDesktopImg,
+                caption: 'Visual Archive — Curated Dining Photography Grid & Lightbox',
+            },
+            {
+                url: savoreReservationsDesktopImg,
+                caption: 'Reservations UI/Demo — Client-Side Table Request Form & Seating Details',
+            },
+            {
+                url: savoreMobileResponsiveImg,
+                caption: 'Mobile Responsive Layout (390×844) — Compact Header & Mobile Switcher',
+                isMobile: true,
+            },
+        ],
+    },
+
+    // ==========================================
+    // 4. APSIT DEVOPS CLUB (Preserved Full-Stack Club Platform)
     // ==========================================
     {
         slug: 'apsit-devops-club',
-        name: 'APSIT DevOps Club – Official Website',
+        name: 'APSIT DevOps Club',
         category: 'fullstack',
         projectType: 'Full-Stack Web Development',
-        scopeLabel: 'Team Collaborator',
-        badge: 'Full-Stack · Team',
+        scopeLabel: 'Club Team Member',
+        badge: 'Full-Stack · Club Platform',
         audience: 'Recruiter',
         year: '2025',
-        role: 'Collaborator · Frontend & Firebase Integration',
+        role: 'Club Team Member (Volunteer → Student Coordinator → Photography & Cinematography Head)',
         shortDescription:
-            'Official digital platform for the APSIT DevOps Club featuring club initiatives, events, hackathons, bulletins, and dynamic admin content management.',
+            'A React and Firebase-powered community website for DevOps Club, featuring events, hackathons, bulletins and an admin interface.',
         overview:
-            'An official digital platform for the APSIT DevOps Club, created to showcase club information, events, hackathons and bulletins. It also provides an administrative interface for managing dynamic website content.',
+            'A React and Firebase-powered community website for the APSIT DevOps Club, created to showcase club information, events, hackathons and bulletins alongside an administrative interface for managing dynamic website content.',
         problemObjective:
-            'The club needed a centralized online presence where students can explore technical events, annual brochures, hackathons, and bulletins while allowing authorized team members to keep content updated.',
+            'The club needed a centralized online presence where students can explore technical events, annual brochures, hackathons, and bulletins while allowing team coordinators to keep content updated.',
         challenge:
             'The club needed an accessible, mobile-friendly portal to present club events cleanly while handling live registration forms without lag.',
         solution:
             'Developed responsive React.js interface sections paired with Firebase integration and dynamic content flows across Events, Hackathons, Bulletins, and Connect pages.',
         contributions: [
-            'Collaborated within the APSIT DevOps Club web team on frontend website development using React.js and Tailwind CSS',
-            'Contributed to React UI components, responsive page layouts, and Connect / registration form flows integrated with Firebase',
-            'Helped verify multi-device layouts and registration submissions across desktop and mobile viewports',
+            'Contributed as a club team member and progressed through Volunteer, Student Coordinator, and Photography & Cinematography Head',
+            'Collaborated within the club web team on React.js and Tailwind CSS frontend UI components and responsive page layouts',
+            'Contributed to Connect and registration form flows integrated with Firebase and verified layouts across desktop and mobile viewports',
         ],
         designApproach:
             'Structured around a crisp engineering grid aesthetic with high-contrast navy-and-white typography, section index markers (01), and clean navigation between Home, About, Events, Connect, Bulletins, Hackathons, and Admin.',
@@ -138,6 +373,10 @@ export const projectsData = [
             },
         ],
     },
+
+    // ==========================================
+    // 5. CODEARMOUR AI (Preserved AI Code Security Platform)
+    // ==========================================
     {
         slug: 'codearmour-ai',
         name: 'CodeArmour AI',
@@ -149,7 +388,7 @@ export const projectsData = [
         year: '2025',
         role: 'Frontend Developer & UI/UX Designer',
         shortDescription:
-            'AI-powered Static Application Security Testing platform designed to analyze source code and identify potential security vulnerabilities using deep learning.',
+            'An AI-powered code security analysis platform designed to help identify potential security vulnerabilities in code.',
         overview:
             'CodeArmour AI focuses on improving source code security through AI-assisted vulnerability analysis. Users can enter code or upload a file, select a programming language, run a security scan and review the resulting findings with severity levels. The platform also provides scan history to access previously analyzed code submissions.',
         problemObjective:
@@ -212,457 +451,9 @@ export const projectsData = [
             },
         ],
     },
-    {
-        slug: 'restaurant-website-concept',
-        name: 'Restaurant Website Concept',
-        category: 'frontend',
-        projectType: 'Concept Project',
-        scopeLabel: 'Frontend Concept',
-        badge: 'Concept Project',
-        audience: 'Client',
-        year: '2025',
-        role: 'Frontend Developer & UI Designer',
-        shortDescription:
-            'Modern responsive restaurant frontend with interactive menu tabs, dish gallery, and table booking UI.',
-        overview:
-            'A responsive frontend website concept designed for restaurants and cafes to make digital menu discovery, dish galleries, and table enquiries effortless on every device.',
-        problemObjective:
-            'Many local restaurant websites rely on static PDF menus that break on phones and bury reservation actions, hurting diner trust and booking conversions.',
-        challenge:
-            'Traditional restaurant sites often use static PDFs that break mobile layouts and hide key reservation actions.',
-        solution:
-            'Built an interactive React and Tailwind CSS frontend with category-filtered menus, warm visual typography, and quick booking sections.',
-        contributions: [
-            'Designed and built the complete responsive React.js + Tailwind CSS frontend concept',
-            'Implemented interactive category tabs for quick dish filtering without page reloads',
-            'Structured mobile-first table booking CTA, timings, and location sections',
-        ],
-        designApproach:
-            'Focused on editorial food photography paired with warm contrast, scannable menu cards, and sticky thumb-friendly reservation actions for diners browsing on mobile.',
-        highlights: [
-            'Category-filtered digital menu replacing static PDF downloads',
-            'Smooth responsive animations built for mobile diners',
-            'Clear location, timings, and direct WhatsApp table enquiry UI',
-        ],
-        frontendTech: ['React.js', 'Tailwind CSS', 'Framer Motion', 'JavaScript'],
-        backendDatabase: [],
-        backendNote: '',
-        techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Responsive UI'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Dining Ambiance & Hero Layout',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Interactive Dish & Menu Section',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Mobile Table Enquiry & Location View',
-            },
-        ],
-    },
-    {
-        slug: 'gym-website-concept',
-        name: 'Gym Website Concept',
-        category: 'frontend',
-        projectType: 'Concept Project',
-        scopeLabel: 'Frontend Concept',
-        badge: 'Concept Project',
-        audience: 'Client',
-        year: '2025',
-        role: 'Frontend Developer & UI Designer',
-        shortDescription:
-            'High-energy fitness website frontend with training program cards, coach sections, and membership plans.',
-        overview:
-            'A responsive frontend website concept tailored for gyms and fitness studios to highlight workout programs, certified trainers, and transparent membership plans with crisp motion.',
-        problemObjective:
-            'Fitness studio sites often overwhelm new visitors with cluttered layouts while hiding transparent plan pricing and trial booking options.',
-        challenge:
-            'Fitness studio sites often clutter visitors with slow pages instead of presenting plans and trial options clearly.',
-        solution:
-            'Developed a clean, high-contrast React frontend featuring plan comparison cards, coach spotlights, and one-tap trial pass prompts.',
-        contributions: [
-            'Built the full responsive React.js interface with modular program, trainer, and pricing sections',
-            'Crafted interactive hover transitions and lightweight GSAP scroll reveals',
-            'Designed clear membership tier cards and trial pass enquiry touchpoints',
-        ],
-        designApproach:
-            'Combined bold athletic typography and dark-and-accent contrast with uncluttered comparison cards so visitors can evaluate programs and plans in seconds.',
-        highlights: [
-            'Clean membership plan comparison with clear pricing tiers',
-            'Interactive workout program and trainer spotlight sections',
-            'Fast-loading responsive layout built for mobile signups',
-        ],
-        frontendTech: ['React.js', 'Tailwind CSS', 'GSAP', 'JavaScript'],
-        backendDatabase: [],
-        backendNote: '',
-        techStack: ['React.js', 'Tailwind CSS', 'GSAP', 'Responsive UI'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Fitness Brand Hero & Trial CTA',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Strength & Conditioning Program Cards',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Membership Tiers & Trainer Section',
-            },
-        ],
-    },
-
-    // ==========================================
-    // FULL-STACK PROJECTS
-    // ==========================================
-    {
-        slug: 'smart-habit-tracker',
-        name: 'Smart Habit Tracker',
-        category: 'fullstack',
-        projectType: 'Full-Stack Project',
-        scopeLabel: 'Personal Full-Stack Build',
-        badge: 'Full-Stack Project',
-        audience: 'Recruiter',
-        year: '2025',
-        role: 'Full-Stack Developer (Solo Build)',
-        shortDescription:
-            'Full-stack productivity web app with REST APIs, MongoDB persistence, daily streaks, and progress tracking.',
-        overview:
-            'A full-stack habit tracking application built end-to-end to help users log daily routines, maintain accurate consistency streaks, and inspect weekly completion trends.',
-        problemObjective:
-            'Client-only habit checklists lose progress when storage resets; the objective was building a fast daily check-in interface backed by persistent REST APIs and streak logic.',
-        challenge:
-            'Habit trackers need fast daily check-ins paired with reliable backend persistence so user streaks stay accurate across sessions.',
-        solution:
-            'Connected a React.js frontend to Node.js and Express.js REST APIs with MongoDB storage for CRUD habit management and automated streak calculations.',
-        contributions: [
-            'Designed and built the responsive React.js + Tailwind CSS daily tracker and weekly stats view',
-            'Implemented RESTful API routes in Node.js and Express.js for habit CRUD and check-in history',
-            'Modeled MongoDB schemas and server-side streak calculation logic for reliable multi-session state',
-        ],
-        designApproach:
-            'Prioritized frictionless one-tap daily check-ins, clear streak counters, and distraction-free cards so logging habits takes under five seconds.',
-        highlights: [
-            'Full CRUD REST APIs built with Node.js, Express.js, and MongoDB',
-            'Automatic streak calculation and weekly completion tracking',
-            'Responsive frontend dashboard for quick daily check-ins',
-        ],
-        frontendTech: ['React.js', 'Tailwind CSS', 'JavaScript'],
-        backendDatabase: ['Node.js', 'Express.js', 'REST APIs', 'MongoDB'],
-        backendNote: 'Express.js REST endpoints handle habit creation, daily check-in logs, streak computation, and MongoDB persistence.',
-        techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Daily Habit Logging & Streak Tracker',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Weekly Progress & Consistency Charts',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Routine Organization & Backend Sync',
-            },
-        ],
-    },
-    {
-        slug: 'restaurant-booking-system-demo',
-        name: 'Restaurant Booking System',
-        category: 'fullstack',
-        projectType: 'Full-Stack Project',
-        scopeLabel: 'Full-Stack Demo',
-        badge: 'Full-Stack Project',
-        audience: 'Client & Recruiter',
-        year: '2025',
-        role: 'Full-Stack Developer (Solo Demo)',
-        shortDescription:
-            'Full-stack table reservation demo featuring time-slot checks, guest booking forms, and admin status management.',
-        overview:
-            'A full-stack restaurant reservation demo built to streamline table bookings for guests while giving restaurant staff an organized dashboard to confirm, seat, or update upcoming reservations.',
-        problemObjective:
-            'Manual phone and WhatsApp table bookings easily lead to double-booked slots and missed peak-hour requests; the goal was creating a structured booking flow with live admin control.',
-        challenge:
-            'Manual phone and message bookings often lead to double-booked tables and missed peak-hour requests.',
-        solution:
-            'Engineered a structured booking flow with date/time slot validation, guest count handling, and an admin reservation board backed by Node.js and database storage.',
-        contributions: [
-            'Built the guest table booking form with date, time-slot, and party size validation in React.js',
-            'Developed backend API endpoints in Node.js and Express.js for reservation storage and status updates',
-            'Created an admin reservation board to confirm, reschedule, or mark guest arrivals',
-        ],
-        designApproach:
-            'Separated the clean 3-step guest booking interface from a high-clarity staff queue view so diners book smoothly while staff scan upcoming reservations effortlessly.',
-        highlights: [
-            'Interactive guest reservation form with date, time-slot, and party size checks',
-            'Staff management view to confirm, seat, or update booking statuses',
-            'Clean API and database structure ready for real hospitality workflows',
-        ],
-        frontendTech: ['React.js', 'Tailwind CSS', 'JavaScript'],
-        backendDatabase: ['Node.js', 'Express.js', 'REST APIs', 'MongoDB'],
-        backendNote: 'Node.js + Express REST APIs manage time-slot validation, reservation creation, and MongoDB booking status persistence.',
-        techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Guest Table Reservation & Slot Selector',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Dining Floor & Time-Slot Availability',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Staff Reservation Queue & Status Controls',
-            },
-        ],
-    },
-    {
-        slug: 'business-management-dashboard-demo',
-        name: 'Business Management Dashboard',
-        category: 'fullstack',
-        projectType: 'Full-Stack Project',
-        scopeLabel: 'Full-Stack Demo',
-        badge: 'Full-Stack Project',
-        audience: 'Client & Recruiter',
-        year: '2025',
-        role: 'Full-Stack Developer (Solo Demo)',
-        shortDescription:
-            'Full-stack operations dashboard demo for tracking client orders, inventory records, and role-based workflows.',
-        overview:
-            'A full-stack business management dashboard demo created to help small teams track customer records, service orders, and daily operational activity inside one unified portal.',
-        problemObjective:
-            'Growing small businesses often track orders, clients, and inventory across disconnected spreadsheets; the objective was unifying operational records inside one searchable dashboard.',
-        challenge:
-            'Growing businesses often rely on scattered spreadsheets across sales, inventory, and client follow-ups.',
-        solution:
-            'Built a modular React dashboard connected to RESTful backend endpoints for searchable records, status updates, and clean operational summaries.',
-        contributions: [
-            'Designed and built searchable operational tables, KPI summary cards, and order forms in React.js',
-            'Implemented REST API routes in Node.js and Express.js for orders, client records, and status updates',
-            'Structured relational/document database schemas designed for clean business reporting',
-        ],
-        designApproach:
-            'Used clean data-table density, clear status pills, and consistent sidebar navigation so operators can search records and update order states without clutter.',
-        highlights: [
-            'Centralized records view for orders, clients, and inventory items',
-            'Filterable tables with instant status updates and form validation',
-            'Structured backend API design with clean role-ready architecture',
-        ],
-        frontendTech: ['React.js', 'Tailwind CSS', 'JavaScript'],
-        backendDatabase: ['Node.js', 'Express.js', 'REST APIs', 'MySQL / MongoDB'],
-        backendNote: 'REST API layer handles searchable operational records, order status transitions, and structured database storage.',
-        techStack: ['React.js', 'Node.js', 'Express.js', 'MySQL / MongoDB', 'Tailwind CSS'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Operations Overview & Activity Summary',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Searchable Order & Client Management Tables',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Team Workflow & Record Controls',
-            },
-        ],
-    },
-
-    // ==========================================
-    // UI/UX PROJECTS
-    // ==========================================
-    {
-        slug: 'restaurant-ui-ux-case-study',
-        name: 'Restaurant UI/UX Case Study',
-        category: 'uiux',
-        projectType: 'UI/UX Case Study',
-        scopeLabel: 'UI/UX Research & Prototype',
-        badge: 'UI/UX Case Study',
-        audience: 'Client & Recruiter',
-        year: '2025',
-        role: 'UI/UX Designer (Solo Case Study)',
-        shortDescription:
-            'End-to-end UI/UX case study redesigning mobile menu discovery, visual hierarchy, and table booking flow.',
-        overview:
-            'A focused UI/UX case study analyzing why restaurant visitors abandon mobile websites and redesigning the complete journey from menu browsing to table reservation.',
-        problemObjective:
-            'Diners on smartphones face pinching/zooming on PDF menus, slow navigation, and hidden reservation forms; the objective was simplifying discovery to a clear 3-step booking flow.',
-        challenge:
-            'Diners on mobile struggle with tiny multi-column PDFs, slow navigation, and unclear booking steps.',
-        solution:
-            'Mapped a simplified 3-step diner journey in Figma featuring thumb-friendly dish categories, clear dietary tags, and a persistent reservation action.',
-        contributions: [
-            'Audited mobile diner friction points and mapped an end-to-end 3-step reservation user flow',
-            'Created low-fidelity wireframes and high-fidelity Figma screens with mobile typography scales',
-            'Built a reusable component library for dish cards, dietary tags, and sticky booking CTAs',
-        ],
-        designApproach:
-            'Prioritized thumb-zone ergonomics on mobile viewports, high-contrast menu readability, and minimal form fields to convert browsing visitors into table bookings.',
-        highlights: [
-            'User flow mapping from landing screen to completed table request',
-            'Wireframes and high-contrast mobile menu typography system',
-            'Reusable UI components designed for instant developer handoff',
-        ],
-        frontendTech: ['Figma', 'Wireframing', 'User Flows', 'Design Systems', 'Prototyping'],
-        backendDatabase: [],
-        backendNote: '',
-        techStack: ['Figma', 'Wireframing', 'User Flows', 'Design Systems'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Visual Direction & Dish Card Hierarchy',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Figma Wireframes & User Journey Mapping',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Mobile Reservation Flow Prototype',
-            },
-        ],
-    },
-    {
-        slug: 'gym-website-ui-ux',
-        name: 'Gym Website UI/UX',
-        category: 'uiux',
-        projectType: 'UI/UX Case Study',
-        scopeLabel: 'Concept Case Study',
-        badge: 'UI/UX Case Study',
-        audience: 'Client',
-        year: '2025',
-        role: 'UI/UX Designer (Solo Concept)',
-        shortDescription:
-            'Fitness interface concept built around clear membership comparison, class schedules, and trial conversion.',
-        overview:
-            'A UI/UX design case study for fitness studios focused on simplifying membership tier comparison, weekly timetable scanning, and introductory trial bookings.',
-        problemObjective:
-            'Prospective gym members get confused when membership fees, timings, and trainer details sit on separate buried pages; the objective was clear single-scroll decision clarity.',
-        challenge:
-            'Prospective gym members feel overwhelmed when pricing, timings, and trainer details are buried across multiple pages.',
-        solution:
-            'Structured clean comparison cards, scannable weekly class tabs, and clear typography that balances high-energy visuals with readable pricing.',
-        contributions: [
-            'Restructured membership pricing comparison cards for faster tier evaluation',
-            'Designed mobile-friendly weekly workout timetable tabs and trainer showcase blocks',
-            'Built interactive Figma prototype screens with consistent spacing tokens and contrast',
-        ],
-        designApproach:
-            'Paired bold athletic headings with structured pricing grids and clean visual separation so first-time visitors immediately see program value and trial booking CTAs.',
-        highlights: [
-            'Comparison-first membership layout reducing decision friction',
-            'Clean weekly timetable pattern designed for mobile screens',
-            'Consistent dark-and-accent visual language across components',
-        ],
-        frontendTech: ['Figma', 'UI Systems', 'Prototyping', 'Responsive Design'],
-        backendDatabase: [],
-        backendNote: '',
-        techStack: ['Figma', 'UI Systems', 'Prototyping', 'Responsive Design'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Hero Visual Hierarchy & Trial CTA',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Membership Comparison & Trainer Cards',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Mobile Class Timetable Prototype',
-            },
-        ],
-    },
-    {
-        slug: 'coaching-platform-ui-ux',
-        name: 'Coaching Platform UI/UX',
-        category: 'uiux',
-        projectType: 'UI/UX Case Study',
-        scopeLabel: 'Concept Case Study',
-        badge: 'UI/UX Case Study',
-        audience: 'Client',
-        year: '2025',
-        role: 'UI/UX Designer (Solo Concept)',
-        shortDescription:
-            'Clean education & coaching UI/UX concept organizing courses, batch schedules, and student demo booking.',
-        overview:
-            'A student-and-parent friendly UI/UX case study for coaching institutes and learning platforms to simplify course discovery, faculty evaluation, and demo class registration.',
-        problemObjective:
-            'Students and parents often struggle with dense text walls on coaching websites when comparing batches, schedules, and faculty; the goal was structured clarity.',
-        challenge:
-            'Parents and students often get lost in text-heavy coaching portals when comparing batches, syllabus details, and schedules.',
-        solution:
-            'Designed structured course cards, concise faculty credibility blocks, and a distraction-free demo booking flow built for clarity on mobile and desktop.',
-        contributions: [
-            'Organized course, syllabus, and batch schedule hierarchy into clean scannable cards',
-            'Designed faculty credibility blocks and trust-building student enquiry screens',
-            'Created interactive Figma flows covering mobile course browsing to demo class booking',
-        ],
-        designApproach:
-            'Focused on calm, structured academic typography, clear batch cards, and a low-friction enquiry flow tailored for both parents and students.',
-        highlights: [
-            'Scannable course and batch cards built for quick parent & student comparison',
-            'Clear faculty and curriculum layout establishing immediate trust',
-            'Streamlined demo class and admission enquiry interface',
-        ],
-        frontendTech: ['Figma', 'Wireframing', 'Design Systems', 'Prototyping'],
-        backendDatabase: [],
-        backendNote: '',
-        techStack: ['Figma', 'Wireframing', 'Design Systems', 'Prototyping'],
-        liveUrl: null,
-        githubUrl: 'https://github.com/Deep-0491',
-        imgUrl:
-            'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000&auto=format&fit=crop',
-        gallery: [
-            {
-                url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Course Discovery & Hero Information Hierarchy',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Batch Schedules & Faculty Spotlight Layouts',
-            },
-            {
-                url: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1000&auto=format&fit=crop',
-                caption: 'Demo Class Booking & Admission Enquiry Flow',
-            },
-        ],
-    },
 ];
 
-// Preserved previous showcase items (kept intact without deletion)
+// Preserved previous showcase items (kept intact in file without deleting code)
 export const legacyProjects = [
     {
         slug: 'codearmour-ai',
