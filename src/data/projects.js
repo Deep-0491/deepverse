@@ -251,7 +251,7 @@ export const projectsData = [
         gallery: [
             {
                 url: savoreHomeDesktopImg,
-                caption: 'Homepage Hero (1440×1000) — SAVORÉ Dining Showcase & Language Switcher',
+                caption: 'Homepage Hero (1440×900) — SAVORÉ Dining Showcase & Language Switcher',
             },
             {
                 url: savoreStoryDesktopImg,

@@ -14,7 +14,7 @@ export const HeroSection = () => {
     };
 
     return (
-        <section id="hero" className="h-screen w-full flex flex-col relative overflow-x-clip px-6 md:px-10 bg-[#0C0C0C]">
+        <section id="hero" className="min-h-screen sm:h-screen w-full flex flex-col justify-between sm:justify-start relative overflow-x-clip px-6 md:px-10 pb-5 sm:pb-0 bg-[#0C0C0C]">
 
             {/* Top Studio Positioning & Headlines */}
             <div className="pt-18 sm:pt-24 md:pt-20 w-full flex flex-col items-center text-center relative z-40 pointer-events-none">
@@ -39,7 +39,7 @@ export const HeroSection = () => {
             </div>
 
             {/* Hero Giant Heading */}
-            <div className="flex-1 flex flex-col justify-center w-full relative z-10 -mt-8 sm:-mt-8">
+            <div className="mt-4 sm:mt-0 sm:flex-1 flex flex-col justify-center w-full relative z-10 sm:-mt-8">
                 <div className="overflow-hidden w-full">
                     <FadeIn delay={0.15} y={40} className="w-full">
                         <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[11vw] sm:text-[12vw] md:text-[13vw] lg:text-[14.5vw] relative z-40">
@@ -50,7 +50,7 @@ export const HeroSection = () => {
             </div>
 
             {/* Hero Portrait */}
-            <FadeIn delay={0.6} y={30} className="absolute left-1/2 -translate-x-1/2 z-30 w-[235px] sm:w-[350px] md:w-[430px] lg:w-[500px] top-[48%] -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-none">
+            <FadeIn delay={0.6} y={30} className="relative mx-auto my-2 sm:my-0 sm:absolute sm:left-1/2 sm:-translate-x-1/2 z-30 w-[195px] sm:w-[350px] md:w-[430px] lg:w-[500px] sm:top-auto sm:translate-y-0 sm:bottom-0 pointer-events-none">
                 <Magnet className="w-full pointer-events-auto flex items-end justify-center">
                     <img
                         src="/deepu-removebg-preview.png"
@@ -63,7 +63,7 @@ export const HeroSection = () => {
             </FadeIn>
 
             {/* Bottom Founder Intro (Left) & Dual CTAs (Right) */}
-            <div className="absolute bottom-4 sm:bottom-7 md:bottom-9 inset-x-0 px-5 sm:px-6 md:px-10 z-40 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 sm:gap-4 pointer-events-none">
+            <div className="relative sm:absolute sm:bottom-7 md:bottom-9 sm:inset-x-0 px-0 sm:px-6 md:px-10 z-40 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-3 sm:gap-4 pointer-events-none">
                 <FadeIn delay={0.75} y={20} className="pointer-events-auto text-center sm:text-left max-w-[340px] sm:max-w-[215px] lg:max-w-[280px] xl:max-w-[350px] sm:border-l-2 sm:border-[#B600A8] sm:pl-3.5">
                     <p className="text-[#D7E2EA]/85 text-[10.5px] sm:text-[11.5px] font-medium leading-relaxed sm:text-justify">
                         I&apos;m <span className="text-white font-semibold">Deep Varkute</span>, Founder of DeepVerse and a Full-Stack Developer with an interest in UI/UX design. I build responsive websites, functional web applications and thoughtful digital experiences.
