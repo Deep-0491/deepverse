@@ -218,19 +218,18 @@ const FooterSection = ({ onSelectService }) => {
                                 <span className="text-white/35 group-hover:text-[#FF007F] transition-colors">↗</span>
                             </a>
 
-                            <span
-                                aria-disabled="true"
-                                title="Instagram profile URL not linked yet"
-                                className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-white/45 w-max select-none"
+                            <a
+                                href="https://www.instagram.com/deepverse_studio?dmpr=MTZqeHZsbnlycXJncg=="
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-white/75 hover:text-white group transition-colors w-max"
                             >
-                                <span className="w-7 h-7 rounded-lg bg-white/[0.02] border border-white/10 flex items-center justify-center">
+                                <span className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/10 group-hover:border-[#B600A8]/70 group-hover:bg-[#B600A8]/20 flex items-center justify-center transition-all">
                                     <InstagramIcon />
                                 </span>
                                 <span>Instagram</span>
-                                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/45">
-                                    Soon
-                                </span>
-                            </span>
+                                <span className="text-white/35 group-hover:text-[#FF007F] transition-colors">↗</span>
+                            </a>
 
                             <a
                                 href="mailto:hello.deepverse@gmail.com"
