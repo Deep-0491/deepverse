@@ -3,12 +3,11 @@ import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } fr
 
 const QUICK_NAV_LINKS = [
     { label: 'Home', targetId: 'hero' },
-    { label: 'About Me', targetId: 'about' },
+    { label: 'About', targetId: 'about' },
     { label: 'Services', targetId: 'services' },
     { label: 'Projects', targetId: 'projects-horizontal-track' },
     { label: 'Process', targetId: 'process' },
     { label: 'Tech', targetId: 'tech' },
-    { label: 'Resume', targetId: 'resume' },
     { label: 'FAQ', targetId: 'faq' },
     { label: 'Contact', targetId: 'contact' },
 ];
@@ -147,7 +146,7 @@ const FooterSection = ({ onSelectService }) => {
                         </p>
                     </div>
 
-                    {/* 2. Quick Links (all 9 existing navigation destinations) */}
+                    {/* 2. Quick Links (all 8 navigation destinations) */}
                     <div className="lg:col-span-3">
                         <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/45 mb-3.5">
                             Quick Links

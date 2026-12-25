@@ -2,6 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useMotionValue, useTransform, useMotionValueEvent } from 'framer-motion';
 import { FadeIn } from './FadeIn';
 import deeepImg from '../assets/deeep.jpeg';
+import DeepResume from '../assets/deep(resume).jpg';
+
+const DownloadIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" x2="12" y1="15" y2="3" />
+    </svg>
+);
 
 export const AboutSection = () => {
     // Shared motion values for drag physics
@@ -120,7 +129,7 @@ export const AboutSection = () => {
                     Meet The Founder · Deep Varkute &amp; DeepVerse
                 </p>
                 <h2 className="font-black uppercase leading-none tracking-tight text-center text-[clamp(2.5rem,8vw,100px)] text-[#D7E2EA] font-sans">
-                    About <span className="text-[#B600A8]">Me</span>
+                    About <span className="text-[#B600A8]">DeepVerse</span>
                 </h2>
             </motion.div>
 
@@ -128,7 +137,7 @@ export const AboutSection = () => {
             <div className="w-full max-w-[1200px] min-h-[60vh] flex flex-col md:flex-row relative z-20 mt-4 rounded-[30px] sm:rounded-[50px] border border-white/10 bg-[#151218]/90 p-5 sm:p-8 lg:p-12 overflow-hidden shadow-2xl">
 
                 {/* LEFT SIDE: Lanyard & Draggable ID */}
-                <div className="w-full md:w-1/2 flex items-start justify-center relative h-full min-h-[450px]">
+                <div className="w-full md:w-1/2 flex items-start justify-center relative h-full min-h-[480px]">
 
                     <div className="absolute top-[-20px] text-white/40 text-xs sm:text-sm font-bold uppercase tracking-widest text-center pointer-events-none z-0">
                         <span className="block mb-2 text-white/70">DRAG OR CLICK TO REVEAL</span>
@@ -194,9 +203,20 @@ export const AboutSection = () => {
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
                             </div>
 
-                            <div className="flex flex-col items-center text-center pb-2 text-[#0C0C0C]">
+                            <div className="flex flex-col items-center text-center pb-1 text-[#0C0C0C]">
                                 <h3 className="hero-heading font-black text-[14px] uppercase whitespace-nowrap tracking-tight">Deep Sadanand Varkute</h3>
-                                <p className="text-[11px] font-bold text-[#BE4C00] uppercase tracking-wider mt-1 whitespace-nowrap">Web &amp; Full Stack Developer</p>
+                                <p className="text-[11px] font-bold text-[#BE4C00] uppercase tracking-wider mt-1 whitespace-nowrap">Founder – DeepVerse</p>
+
+                                <a
+                                    href={DeepResume}
+                                    download="Deep_Varkute_Resume.jpg"
+                                    onPointerDown={(e) => e.stopPropagation()}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0C0C0C] hover:bg-[#B600A8] text-white text-[9.5px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 shadow-sm cursor-pointer"
+                                >
+                                    <DownloadIcon />
+                                    <span>Download Resume</span>
+                                </a>
                             </div>
                         </div>
                     </motion.div>
@@ -217,29 +237,29 @@ export const AboutSection = () => {
                                     <li className="flex items-baseline gap-2.5">
                                         <span className="text-[#FF007F] text-xs shrink-0" aria-hidden="true">▶</span>
                                         <div>
-                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Full-Stack Developer</span>
-                                            <span className="block text-[12px] text-white/65">Frontend interfaces, REST APIs &amp; backend systems</span>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Software &amp; Full-Stack Developer</span>
+                                            <span className="block text-[12px] text-white/65">Website Development, REST APIs &amp; backend systems</span>
                                         </div>
                                     </li>
                                     <li className="flex items-baseline gap-2.5">
                                         <span className="text-[#FF007F] text-xs shrink-0" aria-hidden="true">▶</span>
                                         <div>
-                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">UI/UX Design Enthusiast</span>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">UI/UX Design Specialist</span>
                                             <span className="block text-[12px] text-white/65">Clean layouts, clarity &amp; human-friendly flows</span>
                                         </div>
                                     </li>
                                     <li className="flex items-baseline gap-2.5">
                                         <span className="text-[#B600A8] text-xs shrink-0" aria-hidden="true">▶</span>
                                         <div>
-                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Founder @ DeepVerse</span>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Founder – DeepVerse</span>
                                             <span className="block text-[12px] text-white/65">Turning ideas into functional digital products</span>
                                         </div>
                                     </li>
                                     <li className="flex items-baseline gap-2.5">
                                         <span className="text-[#B600A8] text-xs shrink-0" aria-hidden="true">▶</span>
                                         <div>
-                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">Complete Product Builder</span>
-                                            <span className="block text-[12px] text-white/65">From interface design to database &amp; deployment</span>
+                                            <span className="font-black text-base sm:text-lg text-white tracking-tight">&ldquo;More Than Clients. One Family.&rdquo;</span>
+                                            <span className="block text-[12px] text-white/65">Built on trust, transparency &amp; long-term care</span>
                                         </div>
                                     </li>
                                 </ul>
@@ -247,7 +267,7 @@ export const AboutSection = () => {
 
                             <div className="pt-2 border-t border-white/10">
                                 <p className="text-[11.5px] text-white/60 leading-relaxed">
-                                    Full breakdown of my background, DeepVerse Studio, and my engineering approach is right below.
+                                    Explore the founder profile, DeepVerse Studio, and engineering principles below.
                                 </p>
                             </div>
                         </div>
@@ -259,32 +279,32 @@ export const AboutSection = () => {
             <div className="w-full max-w-[1200px] relative z-20 mt-8 space-y-6">
                 {/* Part 1 & Part 2 */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* PART 1: About Deep Varkute */}
+                    {/* PART 1: The Engineer */}
                     <div className="rounded-[28px] border border-white/10 bg-[#151218]/95 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
                         <div>
                             <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
                                 <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF007F]">
-                                    Part 01 · The Engineer
+                                    Part 01 – The Engineer
                                 </span>
                                 <span className="text-[10px] font-mono uppercase tracking-widest text-white/45">
-                                    Personal Profile
+                                    Founder Profile
                                 </span>
                             </div>
                             <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-4">
-                                About Deep Varkute
+                                Deep Sadanand Varkute
                             </h3>
                             <p className="text-xs font-bold uppercase tracking-wider text-[#B600A8] mt-1">
-                                Full-Stack Developer &amp; UI/UX Design Enthusiast
+                                Founder – DeepVerse · Full-Stack Developer &amp; UI/UX Designer
                             </p>
                             <p className="text-[13px] sm:text-sm text-white/80 leading-relaxed mt-3">
-                                I&apos;m an IT Engineering student and Full-Stack Developer with a deep interest in UI/UX design. I work across both frontend and backend development, connecting responsive React and Tailwind interfaces with Node.js, Express, FastAPI, REST APIs, and databases like MongoDB, MySQL, PostgreSQL, and Firebase.
+                                I&apos;m a Software and Full-Stack Developer focused on Website Development, UI/UX Design, and scalable web engineering. I build responsive React and Tailwind CSS interfaces backed by Node.js, Express, FastAPI, REST APIs, and databases including MongoDB, MySQL, PostgreSQL, and Firebase.
                             </p>
                             <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed mt-3">
-                                I genuinely enjoy problem-solving and building practical applications that people can actually rely on. My goal is to keep growing as a full-stack product engineer while building impactful software and scaling DeepVerse with teams and clients who value thoughtful engineering.
+                                Driven by clean architecture, thoughtful user journeys, and practical problem-solving, I enjoy creating dependable software applications that bridge sharp interface design with real-world engineering.
                             </p>
                         </div>
                         <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
-                            {['Full-Stack Dev', 'UI/UX Design', 'Frontend & Backend', 'Problem-Solving', 'Practical Apps'].map((item) => (
+                            {['Website Development', 'UI/UX Design', 'Full-Stack Dev', 'Software Engineering', 'Product Architecture'].map((item) => (
                                 <span
                                     key={item}
                                     className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-white/80"
@@ -295,12 +315,12 @@ export const AboutSection = () => {
                         </div>
                     </div>
 
-                    {/* PART 2: About DeepVerse */}
+                    {/* PART 2: The Studio */}
                     <div className="rounded-[28px] border border-white/10 bg-[#151218]/95 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
                         <div>
                             <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
                                 <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B600A8]">
-                                    Part 02 · The Studio
+                                    Part 02 – The Studio
                                 </span>
                                 <span className="text-[10px] font-mono uppercase tracking-widest text-white/45">
                                     Digital Studio
@@ -310,17 +330,17 @@ export const AboutSection = () => {
                                 About DeepVerse
                             </h3>
                             <p className="text-xs font-bold uppercase tracking-wider text-[#FF007F] mt-1">
-                                Vision: Turning Ideas into Functional Digital Products
+                                Philosophy: &ldquo;More Than Clients. One Family.&rdquo;
                             </p>
                             <p className="text-[13px] sm:text-sm text-white/80 leading-relaxed mt-3">
-                                DeepVerse is a digital studio founded by Deep Varkute to bridge modern interface design and full-stack software engineering. Instead of delivering static templates, DeepVerse builds custom business websites, UI/UX systems, landing pages, website redesigns, and complete full-stack web applications.
+                                DeepVerse is a digital studio founded by Deep Varkute, delivering Website Development, UI/UX Design, Full-Stack Development, Custom Web Applications, and Website Maintenance &amp; Redesign. We pair modern interface craft with reliable backend systems built for real-world performance.
                             </p>
                             <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed mt-3">
-                                We partner with startups, founders, small businesses, local brands, and creators who want an online presence that looks sharp, communicates clearly, and works seamlessly with real backend workflows, forms, authentication, and databases.
+                                Our vision is to transform ambitious ideas into functional digital reality. Guided by our philosophy—&ldquo;More Than Clients. One Family.&rdquo;—we partner closely with startups, businesses, and creators through transparent collaboration, shared ownership, and long-term care.
                             </p>
                         </div>
                         <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
-                            {['Full-Stack Web Apps', 'Business Websites', 'UI/UX Design', 'Startups & Founders', 'Small Businesses'].map((item) => (
+                            {['Website Development', 'UI/UX Design', 'Full-Stack Web Apps', 'Custom Web Apps', 'Redesign & Support'].map((item) => (
                                 <span
                                     key={item}
                                     className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#B600A8]/15 border border-[#B600A8]/35 text-[#F3B6F0]"

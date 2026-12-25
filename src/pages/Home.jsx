@@ -9,7 +9,6 @@ import ProcessSection from '../components/ProcessSection';
 import TechStackSection from '../components/TechStackSection';
 import { CustomCursor } from '../components/CustomCursor';
 import { Navbar } from '../components/Navbar';
-import ResumeSection from '../components/ResumeSection';
 import FaqSection from '../components/FaqSection';
 import ContactSection from '../components/ContactSection';
 import FooterSection from '../components/FooterSection';
@@ -88,16 +87,13 @@ const Home = () => {
             {/* 6. TECHNOLOGIES - Interactive 3D Toolkit */}
             <TechStackSection />
 
-            {/* 7. EXPERIENCE & RESUME */}
-            <ResumeSection />
-
-            {/* 8. FAQ */}
+            {/* 7. FAQ */}
             <FaqSection />
 
-            {/* 9. CONTACT */}
+            {/* 8. CONTACT */}
             <ContactSection selectedService={selectedService} />
 
-            {/* 10. FOOTER */}
+            {/* 9. FOOTER */}
             <FooterSection onSelectService={setSelectedService} />
 
         </main>

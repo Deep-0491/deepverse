@@ -6,12 +6,11 @@ export const HoverMenu = () => {
 
     const menuItems = [
         { name: "HOME", link: "hero" },
-        { name: "ABOUT ME", link: "about" },
+        { name: "ABOUT", link: "about" },
         { name: "SERVICES", link: "services" },
         { name: "PROJECTS", link: "projects-horizontal-track" },
         { name: "PROCESS", link: "process" },
         { name: "TECH", link: "tech" },
-        { name: "RESUME", link: "resume" },
         { name: "FAQ", link: "faq" },
         { name: "CONTACT", link: "contact" }
     ];
