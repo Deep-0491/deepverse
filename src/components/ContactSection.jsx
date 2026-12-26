@@ -72,7 +72,7 @@ const ContactSection = ({ selectedService = '' }) => {
         }
     }, [selectedService]);
 
-    const PHONE_NUMBER = "919699413814"; // Defaulting to India country code 91
+    const PHONE_NUMBER = "919225575669"; // Defaulting to India country code 91
     const EMAIL_ADDRESS = "hello.deepverse@gmail.com";
     const LINKEDIN_URL = "https://linkedin.com/in/deepvarkute04";
 
@@ -212,7 +212,7 @@ const ContactSection = ({ selectedService = '' }) => {
                                 <div>
                                     <span className="block text-xs font-bold text-white/50 uppercase tracking-wider">WhatsApp / Call</span>
                                     <span className="text-sm font-semibold text-white group-hover:text-[#25D366] transition-colors">
-                                        +91 9699413814
+                                        +91 9225575669
                                     </span>
                                 </div>
                             </a>
@@ -264,7 +264,7 @@ const ContactSection = ({ selectedService = '' }) => {
                         </span>
                     </div>
                     <p className="text-[#888888] text-xs sm:text-sm mb-6 font-medium">
-                        Fill in your details below — opens directly in WhatsApp on +91 9699413814.
+                        Fill in your details below — opens directly in WhatsApp on +91 9225575669.
                     </p>
 
                     <form onSubmit={handleWhatsAppSubmit} className="flex flex-col gap-4">
